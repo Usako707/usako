@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --bg-900: #0b0a18;
+  --bg-800: #120f26;
+  --bg-700: #1e1140;
+  --accent-1: #a45cff;
+  --accent-2: #5ce1ff;
+  --accent-3: #ff7ab6;
+  --text-100: #f5f7ff;
+  --text-300: #c9d0ea;
+  --card: rgba(255, 255, 255, 0.04);
+  --stroke: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--bg-900);
+  --color-foreground: var(--text-100);
+  --font-sans: var(--font-sora);
+  --font-heading: var(--font-sora);
+  --font-body: var(--font-space-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  background: var(--bg-900);
+  color: var(--text-100);
+}
+
+.glass-card {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 10px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.halo {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #a45cff 0%, #5ce1ff 100%);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #ff7ab6 0%, #5ce1ff 100%);
+}

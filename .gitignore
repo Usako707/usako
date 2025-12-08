@@ -1,0 +1,33 @@
+# Root ignores for mono-repo (backend + front)
+
+# Dependencies
+node_modules/
+/backend/node_modules/
+/usako/node_modules/
+
+# Build artifacts
+/backend/dist/
+/backend/build/
+/usako/.next/
+/usako/out/
+coverage/
+
+# Environment / secrets
+.env
+.env.*
+/backend/.env*
+/usako/.env*
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Misc
+.vercel
+*.tsbuildinfo
