@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Sora, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { Footer } from "@/app/_components/Footer";
+import { CookieBanner } from "@/app/_components/CookieBanner";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -15,9 +17,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Deux intelligences. Une seule vision.",
+  title: "Usako — Création de sites web sur mesure",
   description:
-    "Landing page de co-création web : créatrice humaine + IA Lumi, design et développement sur-mesure.",
+    "Développeuse web freelance — sites vitrines, landing pages et e-commerce sur mesure en Next.js. Design, développement et IA.",
 };
 
 export default function RootLayout({
@@ -27,9 +29,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${sora.variable} ${spaceGrotesk.variable}`}>
-      <body className="antialiased bg-gradient-to-br from-[#0B0A18] via-[#120F26] to-[#1E1140] text-slate-100">
-        <div className="min-h-screen bg-[radial-gradient(circle_at_20%_20%,rgba(164,92,255,0.16),transparent_30%),radial-gradient(circle_at_80%_0%,rgba(92,225,255,0.12),transparent_28%),radial-gradient(circle_at_50%_90%,rgba(255,122,182,0.12),transparent_32%)]">
+      <body className="antialiased bg-gradient-to-br from-[#070b14] via-[#0b1424] to-[#0b1c30] text-slate-100">
+        <div className="min-h-screen bg-[radial-gradient(circle_at_16%_18%,rgba(92,225,255,0.16),transparent_32%),radial-gradient(circle_at_82%_12%,rgba(92,225,255,0.12),transparent_28%),radial-gradient(circle_at_50%_88%,rgba(92,225,255,0.08),transparent_34%)]">
           {children}
+          <Footer />
+          <CookieBanner />
         </div>
       </body>
     </html>

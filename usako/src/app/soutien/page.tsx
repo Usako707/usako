@@ -1,0 +1,231 @@
+"use client";
+
+import { useState } from "react";
+import { loadStripe } from "@stripe/stripe-js";
+import {
+  Elements,
+  PaymentElement,
+  useStripe,
+  useElements,
+} from "@stripe/react-stripe-js";
+import { Heart } from "lucide-react";
+import { HomeHeader } from "@/app/_components/home/HomeHeader";
+
+const stripePromise = loadStripe(
+  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!,
+);
+
+function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!stripe || !elements) return;
+
+    setLoading(true);
+    setError(null);
+
+    const { error: submitError } = await stripe.confirmPayment({
+      elements,
+      redirect: "if_required",
+    });
+
+    if (submitError) {
+      setError(submitError.message ?? "Une erreur est survenue.");
+      setLoading(false);
+    } else {
+      onSuccess();
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <PaymentElement
+        options={{
+          layout: "tabs",
+        }}
+      />
+      {error && <p className="text-sm text-rose-400">{error}</p>}
+      <button
+        type="submit"
+        disabled={!stripe || loading}
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#5ce1ff] px-5 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55] disabled:opacity-50"
+      >
+        {loading ? "Traitement..." : "Confirmer le paiement"}
+      </button>
+      <p className="text-center text-xs text-slate-400/70">
+        Paiement sécurisé par Stripe. Vos données bancaires ne transitent jamais
+        par notre serveur.
+      </p>
+    </form>
+  );
+}
+
+export default function SoutienPage() {
+  const [amount, setAmount] = useState("");
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  const presets = [5, 10, 25, 50];
+
+  async function handleNext() {
+    const value = parseFloat(amount);
+    if (!value || value < 1) {
+      setError("Le montant minimum est de 1 €.");
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: value }),
+    });
+
+    const data = await res.json();
+
+    if (data.clientSecret) {
+      setClientSecret(data.clientSecret);
+    } else {
+      setError(data.error || "Une erreur est survenue.");
+    }
+    setLoading(false);
+  }
+
+  return (
+    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="halo left-[-6%] top-10 h-56 w-56 bg-[#5ce1ff33]" />
+      </div>
+
+      <HomeHeader />
+
+      <main className="mx-auto mt-14 max-w-lg space-y-10">
+        {success && (
+          <div className="rounded-2xl border border-[#5ce1ff55] bg-[#5ce1ff12] px-5 py-4 text-sm text-[#d9f7ff]">
+            Merci beaucoup pour votre soutien !
+          </div>
+        )}
+
+        <div className="space-y-4 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#5ce1ff40] bg-[#5ce1ff14] text-[#5ce1ff]">
+            <Heart className="h-7 w-7" />
+          </div>
+          <h1 className="text-3xl font-semibold text-white">Soutien libre</h1>
+          <p className="text-slate-300/80">
+            Vous donnez ce que vous pouvez, je fais de mon mieux.
+          </p>
+        </div>
+
+        <div className="glass-card space-y-6 rounded-3xl border border-white/10 p-6 shadow-xl shadow-black/30 sm:p-8">
+          {!clientSecret && !success && (
+            <>
+              <div className="flex flex-wrap justify-center gap-3">
+                {presets.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setAmount(String(preset));
+                      setError(null);
+                    }}
+                    className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
+                      amount === String(preset)
+                        ? "border-[#5ce1ff] bg-[#5ce1ff14] text-[#5ce1ff]"
+                        : "border-white/10 text-slate-300 hover:border-[#5ce1ff55] hover:text-white"
+                    }`}
+                  >
+                    {preset} €
+                  </button>
+                ))}
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm text-slate-300">
+                  Ou saisissez un montant libre
+                </label>
+                <div className="relative">
+                  <input
+                    type="number"
+                    min="1"
+                    step="0.01"
+                    placeholder="0.00"
+                    value={amount}
+                    onChange={(e) => {
+                      setAmount(e.target.value);
+                      setError(null);
+                    }}
+                    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 pr-10 text-lg text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                  />
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+                    €
+                  </span>
+                </div>
+              </div>
+
+              {error && <p className="text-sm text-rose-400">{error}</p>}
+
+              <button
+                type="button"
+                onClick={handleNext}
+                disabled={loading}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#5ce1ff] px-5 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55] disabled:opacity-50"
+              >
+                {loading ? "Chargement..." : "Continuer"}
+              </button>
+            </>
+          )}
+
+          {clientSecret && !success && (
+            <Elements
+              stripe={stripePromise}
+              options={{
+                clientSecret,
+                appearance: {
+                  theme: "night",
+                  variables: {
+                    colorPrimary: "#5ce1ff",
+                    colorBackground: "#0b1424",
+                    colorText: "#e2e8f0",
+                    colorTextSecondary: "#94a3b8",
+                    borderRadius: "16px",
+                    fontFamily: "var(--font-space-grotesk), system-ui, sans-serif",
+                  },
+                },
+              }}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between text-sm">
+                  <button
+                    type="button"
+                    onClick={() => setClientSecret(null)}
+                    className="text-[#5ce1ff] transition hover:text-[#7fe7ff]"
+                  >
+                    &larr; Modifier le montant
+                  </button>
+                  <span className="text-xl font-semibold text-white">
+                    {amount} €
+                  </span>
+                </div>
+                <CheckoutForm onSuccess={() => setSuccess(true)} />
+              </div>
+            </Elements>
+          )}
+
+          {success && (
+            <p className="text-center text-slate-300/80">
+              Le paiement a été confirmé. Merci du fond du coeur !
+            </p>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
