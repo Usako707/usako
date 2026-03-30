@@ -1,14 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { prisma } from "../../../../../../lib/prisma";
+import { isAuthenticated } from "../../../../../../lib/auth";
 import { generateInvoicePdf } from "../../../../../../lib/generateInvoicePdf";
 
 export const runtime = "nodejs";
-
-async function isAuthenticated() {
-  const cookieStore = await cookies();
-  return cookieStore.get("admin-token")?.value === process.env.ADMIN_SECRET;
-}
 
 export async function GET(
   _request: NextRequest,

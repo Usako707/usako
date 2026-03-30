@@ -1,16 +1,11 @@
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
 import Link from "next/link";
 import { prisma } from "../../lib/prisma";
+import { isAuthenticated } from "../../lib/auth";
 import {
   CreateInvoiceButton,
   DownloadInvoiceButton,
 } from "./_components/PaymentActions";
-
-async function isAuthenticated() {
-  const cookieStore = await cookies();
-  return cookieStore.get("admin-token")?.value === process.env.ADMIN_SECRET;
-}
 
 export default async function AdminPage() {
   if (!(await isAuthenticated())) {
