@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ProjectStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  CANCELLED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  name         String?
+  role         Role      @default(USER)
+  projects     Project[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Client {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  name      String?
+  company   String?
+  phone     String?
+  notes     String?   @db.Text
+  stripeId  String?   @unique
+  projects  Project[]
+  invoices  Invoice[]
+  payments  Payment[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Project {
+  id          Int           @id @default(autoincrement())
+  title       String
+  slug        String        @unique
+  summary     String?
+  status      ProjectStatus @default(DRAFT)
+  owner       User          @relation(fields: [ownerId], references: [id])
+  ownerId     Int
+  client      Client?       @relation(fields: [clientId], references: [id])
+  clientId    Int?
+  invoices    Invoice[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Invoice {
+  id          Int           @id @default(autoincrement())
+  number      String        @unique
+  status      InvoiceStatus @default(DRAFT)
+  amount      Int
+  description String?
+  client      Client        @relation(fields: [clientId], references: [id])
+  clientId    Int
+  project     Project?      @relation(fields: [projectId], references: [id])
+  projectId   Int?
+  paidAt      DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Payment {
+  id              Int      @id @default(autoincrement())
+  amount          Int
+  stripePaymentId String   @unique
+  email           String
+  client          Client?  @relation(fields: [clientId], references: [id])
+  clientId        Int?
+  createdAt       DateTime @default(now())
+}

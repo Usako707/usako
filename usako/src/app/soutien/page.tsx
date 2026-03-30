@@ -28,15 +28,23 @@ function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
     setLoading(true);
     setError(null);
 
-    const { error: submitError } = await stripe.confirmPayment({
+    const result = await stripe.confirmPayment({
       elements,
       redirect: "if_required",
     });
 
-    if (submitError) {
-      setError(submitError.message ?? "Une erreur est survenue.");
+    if (result.error) {
+      setError(result.error.message ?? "Une erreur est survenue.");
       setLoading(false);
     } else {
+      // Record payment in database
+      await fetch("/api/checkout/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paymentIntentId: result.paymentIntent?.id,
+        }),
+      });
       onSuccess();
     }
   }
@@ -66,6 +74,7 @@ function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
 
 export default function SoutienPage() {
   const [amount, setAmount] = useState("");
+  const [email, setEmail] = useState("");
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +88,10 @@ export default function SoutienPage() {
       setError("Le montant minimum est de 1 €.");
       return;
     }
+    if (!email) {
+      setError("L'adresse email est requise pour le reçu.");
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -86,7 +99,7 @@ export default function SoutienPage() {
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: value }),
+      body: JSON.stringify({ amount: value, email }),
     });
 
     const data = await res.json();
@@ -168,6 +181,22 @@ export default function SoutienPage() {
                     €
                   </span>
                 </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm text-slate-300">
+                  Votre email (pour le reçu)
+                </label>
+                <input
+                  type="email"
+                  placeholder="nom@exemple.fr"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setError(null);
+                  }}
+                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                />
               </div>
 
               {error && <p className="text-sm text-rose-400">{error}</p>}
