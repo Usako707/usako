@@ -6,10 +6,14 @@ export const runtime = "nodejs";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(request: NextRequest) {
-  const { amount, email } = (await request.json()) as {
-    amount: number;
-    email: string;
-  };
+  const { amount, email, fullName, company, address } =
+    (await request.json()) as {
+      amount: number;
+      email: string;
+      fullName?: string;
+      company?: string;
+      address?: string;
+    };
 
   if (!amount || amount < 1) {
     return NextResponse.json(
@@ -27,9 +31,18 @@ export async function POST(request: NextRequest) {
 
   // Find or create Stripe customer by email
   const existing = await stripe.customers.list({ email, limit: 1 });
-  const customer =
-    existing.data[0] ??
-    (await stripe.customers.create({ email }));
+  const customerData: Stripe.CustomerCreateParams = {
+    email,
+    name: fullName || undefined,
+    metadata: {
+      company: company || "",
+      address: address || "",
+    },
+  };
+
+  const customer = existing.data[0]
+    ? await stripe.customers.update(existing.data[0].id, customerData)
+    : await stripe.customers.create(customerData);
 
   const paymentIntent = await stripe.paymentIntents.create({
     amount: Math.round(amount * 100),
@@ -37,6 +50,11 @@ export async function POST(request: NextRequest) {
     customer: customer.id,
     description: "Soutien libre — Usako",
     receipt_email: email,
+    metadata: {
+      fullName: fullName || "",
+      company: company || "",
+      address: address || "",
+    },
   });
 
   return NextResponse.json({ clientSecret: paymentIntent.client_secret });

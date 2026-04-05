@@ -6,6 +6,7 @@ type InvoiceData = {
   clientName: string;
   clientEmail: string;
   clientCompany?: string;
+  clientAddress?: string;
   description: string;
   amount: number; // in cents
   paidAt?: string;
@@ -68,6 +69,12 @@ export function generateInvoicePdf(data: InvoiceData): Buffer {
     clientY += 5;
   }
   doc.text(data.clientEmail, 25, clientY);
+  if (data.clientAddress) {
+    clientY += 5;
+    doc.setFontSize(9);
+    doc.setTextColor(100, 100, 100);
+    doc.text(data.clientAddress, 25, clientY, { maxWidth: 80 });
+  }
 
   // Table header
   const tableTop = 120;

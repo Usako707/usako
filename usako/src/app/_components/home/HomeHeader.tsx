@@ -11,12 +11,20 @@ export function HomeHeader() {
           Usako
         </div>
       </Link>
-      <Link
-        href="/contact"
-        className="rounded-full border border-[#5ce1ff40] px-4 py-1.5 text-sm text-[#d9f7ff] transition hover:border-[#5ce1ff66] hover:bg-[#5ce1ff14]"
-      >
-        Contact
-      </Link>
+      <nav className="flex items-center gap-3">
+        <Link
+          href="/"
+          className="text-sm text-slate-300/90 transition hover:text-white"
+        >
+          Accueil
+        </Link>
+        <Link
+          href="/contact"
+          className="rounded-full border border-[#5ce1ff40] px-4 py-1.5 text-sm text-[#d9f7ff] transition hover:border-[#5ce1ff66] hover:bg-[#5ce1ff14]"
+        >
+          Contact
+        </Link>
+      </nav>
     </header>
   );
 }

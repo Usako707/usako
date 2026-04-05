@@ -22,18 +22,29 @@ export async function POST(request: NextRequest) {
   }
 
   const email = paymentIntent.receipt_email ?? "";
+  const fullName = paymentIntent.metadata.fullName || null;
+  const company = paymentIntent.metadata.company || null;
+  const address = paymentIntent.metadata.address || null;
 
   // Find or create client in our DB
   const client = await prisma.client.upsert({
     where: { email },
-    update: { stripeId: paymentIntent.customer as string },
+    update: {
+      stripeId: paymentIntent.customer as string,
+      name: fullName || undefined,
+      company: company || undefined,
+      address: address || undefined,
+    },
     create: {
       email,
       stripeId: paymentIntent.customer as string,
+      name: fullName,
+      company,
+      address,
     },
   });
 
-  // Record payment (idempotent — skip if already recorded)
+  // Record payment (idempotent)
   await prisma.payment.upsert({
     where: { stripePaymentId: paymentIntent.id },
     update: {},

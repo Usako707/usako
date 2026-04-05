@@ -121,3 +121,25 @@ export const plans: HomePlan[] = [
     items: ["Boutique complète", "Paiement Stripe", "Gestion produits", "Accompagnement"],
   },
 ];
+
+export type HomeSupportPlan = {
+  name: string;
+  price: string;
+  duration: string;
+  items: string[];
+};
+
+export const supportPlans: HomeSupportPlan[] = [
+  {
+    name: "Support Light",
+    price: "250 €",
+    duration: "3 mois",
+    items: ["4 heures de modifications", "Corrections mineures", "Ajustements légers"],
+  },
+  {
+    name: "Support Confort",
+    price: "450 €",
+    duration: "3 mois",
+    items: ["10 heures de modifications", "Corrections & évolutions", "Priorité de traitement"],
+  },
+];

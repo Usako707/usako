@@ -30,6 +30,7 @@ export async function GET(
     clientName: invoice.client.name ?? "",
     clientEmail: invoice.client.email,
     clientCompany: invoice.client.company ?? undefined,
+    clientAddress: invoice.client.address ?? undefined,
     description: invoice.description ?? "Prestation web",
     amount: invoice.amount,
     paidAt: invoice.paidAt?.toLocaleDateString("fr-FR"),

@@ -75,6 +75,9 @@ function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
 export default function SoutienPage() {
   const [amount, setAmount] = useState("");
   const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [company, setCompany] = useState("");
+  const [address, setAddress] = useState("");
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -99,7 +102,7 @@ export default function SoutienPage() {
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: value, email }),
+      body: JSON.stringify({ amount: value, email, fullName, company, address }),
     });
 
     const data = await res.json();
@@ -185,7 +188,7 @@ export default function SoutienPage() {
 
               <div className="space-y-2">
                 <label className="text-sm text-slate-300">
-                  Votre email (pour le reçu)
+                  Votre email * (pour le reçu)
                 </label>
                 <input
                   type="email"
@@ -195,6 +198,50 @@ export default function SoutienPage() {
                     setEmail(e.target.value);
                     setError(null);
                   }}
+                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                />
+              </div>
+
+              <p className="text-xs text-slate-400/70">
+                Facultatif — pour recevoir une facture détaillée :
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <label className="text-sm text-slate-300">
+                    Nom & prénom
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Jean Dupont"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm text-slate-300">
+                    Société
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Nom de l'entreprise"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm text-slate-300">
+                  Adresse
+                </label>
+                <input
+                  type="text"
+                  placeholder="12 rue des Lilas, 75001 Paris"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
                   className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
                 />
               </div>

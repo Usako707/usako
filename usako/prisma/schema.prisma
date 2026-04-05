@@ -42,6 +42,7 @@ model Client {
   email     String    @unique
   name      String?
   company   String?
+  address   String?
   phone     String?
   notes     String?   @db.Text
   stripeId  String?   @unique
@@ -80,6 +81,20 @@ model Invoice {
   paidAt      DateTime?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+}
+
+model Work {
+  id          Int      @id @default(autoincrement())
+  brand       String
+  title       String
+  description String
+  tags        String   // comma-separated: "Design,Dev,IA"
+  imageSrc    String?
+  link        String?
+  position    Int      @default(0)
+  visible     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Payment {

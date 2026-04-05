@@ -1,22 +1,52 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
-import { works } from "@/app/_content/home";
+type Work = {
+  id: number;
+  brand: string;
+  title: string;
+  description: string;
+  tags: string;
+  imageSrc: string | null;
+  link: string | null;
+};
 
 export function WorksSection() {
+  const [works, setWorks] = useState<Work[]>([]);
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
+
+  useEffect(() => {
+    fetch("/api/works")
+      .then((r) => r.json())
+      .then(setWorks);
+  }, []);
 
   function go(dir: number) {
     setDirection(dir);
     setCurrent((prev) => (prev + dir + works.length) % works.length);
   }
 
+  if (works.length === 0) {
+    return (
+      <section className="space-y-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-300">
+            Réalisations
+          </p>
+          <h2 className="text-2xl font-semibold text-white">Mes projets</h2>
+        </div>
+        <p className="text-sm text-slate-300/70">Bientôt disponible.</p>
+      </section>
+    );
+  }
+
   const work = works[current];
+  const tags = work.tags.split(",").map((t) => t.trim()).filter(Boolean);
 
   return (
     <section className="space-y-4">
@@ -74,16 +104,22 @@ export function WorksSection() {
             className="grid md:grid-cols-2"
           >
             <div className="relative h-64 md:h-80">
-              <Image
-                src={work.imageSrc}
-                alt={work.title}
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
+              {work.imageSrc ? (
+                <Image
+                  src={work.imageSrc}
+                  alt={work.title}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center bg-white/[0.02]">
+                  <span className="text-slate-500">Pas d'image</span>
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/20 md:bg-gradient-to-r md:from-transparent md:to-black/40" />
               <div className="absolute left-4 top-4 flex gap-2">
-                {work.tags.map((tag) => (
+                {tags.map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full border border-[#5ce1ff33] bg-black/40 px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] text-[#d6f6ff] backdrop-blur-sm"
@@ -102,9 +138,22 @@ export function WorksSection() {
                 {work.title}
               </h3>
               <p className="text-slate-300/85">{work.description}</p>
-              <span className="mt-2 w-fit rounded-full border border-[#5ce1ff33] bg-[#5ce1ff0f] px-3 py-1.5 text-xs text-[#d6f6ff]">
-                Sur mesure
-              </span>
+              <div className="mt-2 flex items-center gap-3">
+                <span className="rounded-full border border-[#5ce1ff33] bg-[#5ce1ff0f] px-3 py-1.5 text-xs text-[#d6f6ff]">
+                  Sur mesure
+                </span>
+                {work.link && (
+                  <a
+                    href={work.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-sm text-[#5ce1ff] transition hover:text-[#7fe7ff]"
+                  >
+                    Voir le site
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>
