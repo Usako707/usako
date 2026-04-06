@@ -20,6 +20,9 @@ export function Footer() {
           >
             Confidentialité
           </Link>
+          <Link href="/a-propos" className="transition hover:text-[#5ce1ff]">
+            À propos
+          </Link>
           <Link href="/contact" className="transition hover:text-[#5ce1ff]">
             Contact
           </Link>

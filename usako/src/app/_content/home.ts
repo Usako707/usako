@@ -39,18 +39,36 @@ export type HomePlan = {
 export const plans: HomePlan[] = [
   {
     name: "Landing page",
-    price: "À partir de 500 €",
-    items: ["Page unique optimisée", "Design sur mesure", "Livraison 72 h"],
+    price: "À partir de 850 €",
+    items: [
+      "Page unique optimisée pour la conversion",
+      "Design moderne et sur mesure",
+      "SEO de base + responsive mobile",
+      "Livraison en 72 h",
+      "1 round de corrections inclus",
+    ],
   },
   {
     name: "Site vitrine",
-    price: "À partir de 1 200 €",
-    items: ["Jusqu'à 5 pages", "Animations légères", "SEO & responsive", "Support 30 j"],
+    price: "À partir de 1 750 €",
+    items: [
+      "Jusqu'à 5 pages",
+      "Design sur mesure + animations soignées",
+      "SEO technique + responsive",
+      "Formulaire de contact",
+      "Support 30 jours inclus",
+    ],
   },
   {
     name: "E-commerce",
-    price: "À partir de 3 000 €",
-    items: ["Boutique complète", "Paiement Stripe", "Gestion produits", "Accompagnement"],
+    price: "À partir de 3 800 €",
+    items: [
+      "Boutique complète (Stripe)",
+      "Gestion produits + paiements sécurisés",
+      "SEO + optimisation vitesse",
+      "Accompagnement personnalisé",
+      "Support 30 jours inclus",
+    ],
   },
 ];
 

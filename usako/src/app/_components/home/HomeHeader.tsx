@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Home, Mail, Settings } from "lucide-react";
+import { Home, Mail, Settings, User } from "lucide-react";
 
 async function isAdmin() {
   const cookieStore = await cookies();
@@ -27,6 +27,13 @@ export async function HomeHeader() {
           title="Accueil"
         >
           <Home className="h-4 w-4" />
+        </Link>
+        <Link
+          href="/a-propos"
+          className="rounded-full border border-white/10 p-1.5 text-slate-400 transition hover:border-[#5ce1ff55] hover:text-[#5ce1ff]"
+          title="À propos"
+        >
+          <User className="h-4 w-4" />
         </Link>
         <Link
           href="/contact"

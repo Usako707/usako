@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { HomeHeader } from "@/app/_components/home/HomeHeader";
+
+export const metadata: Metadata = {
+  title: "À propos - Usako",
+  description:
+    "Développeuse web freelance, je crée des sites sur mesure avec Next.js et React. Pas de templates, du code propre et pensé pour durer.",
+};
+
+export default function AProposPage() {
+  return (
+    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="halo left-[-6%] top-10 h-56 w-56 bg-[#5ce1ff33]" />
+      </div>
+
+      <HomeHeader />
+
+      <main className="mx-auto mt-14 max-w-3xl space-y-16">
+        <header className="space-y-4">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-300/80">
+            à propos
+          </p>
+          <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
+            Je m'appelle Usako.
+          </h1>
+        </header>
+
+        <div className="space-y-8 text-lg leading-relaxed text-slate-300/85">
+          <p>
+            Je crée des sites web sur mesure avec{" "}
+            <span className="text-white">Next.js et React</span>.
+          </p>
+
+          <p>
+            Pas de templates, pas de sites génériques. Chaque projet est
+            développé spécifiquement pour vous, avec du{" "}
+            <span className="text-white">
+              code propre, rapide et pensé pour durer
+            </span>
+            .
+          </p>
+
+          <p>
+            Je travaille uniquement par message, je suis réactive et
+            transparente.
+          </p>
+
+          <p>
+            Je livre des sites dont vous êtes propriétaire à 100 % (code source
+            inclus) et je reste disponible après la livraison.
+          </p>
+        </div>
+
+        <div className="glass-card rounded-3xl border border-white/10 p-8 shadow-xl shadow-black/30">
+          <h2 className="text-xl font-semibold text-white">
+            Ma façon de travailler
+          </h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
+                <h3 className="font-semibold text-white">Sur mesure</h3>
+              </div>
+              <p className="text-sm text-slate-300/85">
+                Pas de WordPress, pas de thèmes prêts à l'emploi. Du code écrit
+                pour votre projet, optimisé pour la performance et le SEO.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
+                <h3 className="font-semibold text-white">Par message</h3>
+              </div>
+              <p className="text-sm text-slate-300/85">
+                Tout se fait par écrit. Des échanges réfléchis, une trace de
+                chaque décision, à votre rythme.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
+                <h3 className="font-semibold text-white">Assistée par IA</h3>
+              </div>
+              <p className="text-sm text-slate-300/85">
+                J'utilise l'intelligence artificielle pour aller plus vite et
+                plus loin, sans compromis sur la qualité.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
+                <h3 className="font-semibold text-white">Disponible</h3>
+              </div>
+              <p className="text-sm text-slate-300/85">
+                Support inclus après livraison, packs de maintenance. Je reste
+                joignable pour vos questions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-3 text-center">
+          <p className="text-lg text-white">
+            Vous voulez qu'on discute de votre projet ?
+          </p>
+          <p className="text-slate-300/70">Je suis là.</p>
+          <div className="pt-2">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#5ce1ff] px-6 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55]"
+            >
+              Parlons de votre projet
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
