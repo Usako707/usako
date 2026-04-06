@@ -36,7 +36,7 @@ export async function GET(
     paidAt: invoice.paidAt?.toLocaleDateString("fr-FR"),
   });
 
-  return new NextResponse(pdf, {
+  return new NextResponse(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${invoice.number}.pdf"`,
