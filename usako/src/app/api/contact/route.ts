@@ -47,7 +47,7 @@ const isConfigValid = (config: ReturnType<typeof getEnv>) =>
 
 export async function POST(request: Request) {
   const config = getEnv();
-  const baseUrl = new URL(request.url);
+  const baseUrl = new URL(process.env.SITE_URL || "https://usako.fr");
 
   if (!isConfigValid(config)) {
     return NextResponse.redirect(
