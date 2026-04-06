@@ -20,7 +20,7 @@ export function HeroSection() {
           </h1>
           <p className="max-w-[520px] text-lg text-slate-300/80">
             Je conçois et développe des expériences web qui racontent votre
-            histoire et performent — avec l'aide de l'IA pour aller plus vite,
+            histoire et performent, avec l'aide de l'IA pour aller plus vite,
             sans compromis.
           </p>
         </div>

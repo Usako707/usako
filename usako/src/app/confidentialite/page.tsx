@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — Usako",
+  title: "Politique de confidentialité - Usako",
 };
 
 export default function ConfidentialitePage() {
@@ -29,10 +29,10 @@ export default function ConfidentialitePage() {
             Responsable du traitement
           </h2>
           <div className="text-sm leading-relaxed text-slate-300/85">
-            <p>Nom : <span className="text-white">[Ton nom complet]</span></p>
+            <p>Nom : <span className="text-white">Usako Bourdon</span></p>
             <p>
               Email :{" "}
-              <span className="text-white">[ton@email.fr]</span>
+              <span className="text-white">contact@usako.fr</span>
             </p>
           </div>
         </section>
@@ -41,22 +41,47 @@ export default function ConfidentialitePage() {
           <h2 className="text-xl font-semibold text-white">
             Données collectées
           </h2>
-          <p className="text-sm leading-relaxed text-slate-300/85">
-            Les seules données personnelles collectées sont celles que vous
-            fournissez volontairement via le formulaire de contact : nom,
-            adresse email, société (facultatif) et message.
-          </p>
+          <div className="space-y-3 text-sm leading-relaxed text-slate-300/85">
+            <p>
+              Les données personnelles collectées sont celles que vous
+              fournissez volontairement :
+            </p>
+            <ul className="ml-4 space-y-1 list-disc">
+              <li>
+                <span className="text-white">Formulaire de contact :</span> nom,
+                adresse email, société (facultatif), message.
+              </li>
+              <li>
+                <span className="text-white">Paiement en ligne :</span> adresse
+                email, nom et prénom (facultatif), société (facultatif), adresse
+                postale (facultatif).
+              </li>
+            </ul>
+            <p>
+              Les données de paiement (numéro de carte, etc.) sont traitées
+              exclusivement par notre prestataire{" "}
+              <span className="text-white">Stripe</span> et ne transitent
+              jamais par nos serveurs.
+            </p>
+          </div>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-white">
             Finalité du traitement
           </h2>
-          <p className="text-sm leading-relaxed text-slate-300/85">
-            Vos données sont utilisées uniquement pour répondre à votre demande
-            de contact et vous proposer un devis. Elles ne sont ni vendues, ni
-            transmises à des tiers.
-          </p>
+          <div className="space-y-3 text-sm leading-relaxed text-slate-300/85">
+            <ul className="ml-4 space-y-1 list-disc">
+              <li>Répondre à votre demande de contact et vous proposer un devis.</li>
+              <li>Traiter vos paiements et émettre les factures correspondantes.</li>
+              <li>Gérer la relation client (suivi de projet, support).</li>
+            </ul>
+            <p>
+              Vos données sont stockées dans une base de données sécurisée et
+              ne sont ni vendues, ni transmises à des tiers, à l'exception de
+              Stripe pour le traitement des paiements.
+            </p>
+          </div>
         </section>
 
         <section className="space-y-4">
@@ -74,10 +99,13 @@ export default function ConfidentialitePage() {
           <h2 className="text-xl font-semibold text-white">
             Durée de conservation
           </h2>
-          <p className="text-sm leading-relaxed text-slate-300/85">
-            Les données issues du formulaire de contact sont conservées pendant
-            une durée maximale de 12 mois, puis supprimées.
-          </p>
+          <div className="space-y-2 text-sm leading-relaxed text-slate-300/85">
+            <ul className="ml-4 space-y-1 list-disc">
+              <li>Données de contact : 3 ans à compter du dernier échange.</li>
+              <li>Données de facturation : 10 ans (obligation légale comptable).</li>
+              <li>Données de paiement : conservées par Stripe selon leur propre politique.</li>
+            </ul>
+          </div>
         </section>
 
         <section className="space-y-4">

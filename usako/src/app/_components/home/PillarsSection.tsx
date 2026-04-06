@@ -9,7 +9,7 @@ export function PillarsSection() {
             ce que je vous apporte
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-white">
-            Élever chaque conversation en ligne
+            Du design au déploiement
           </h2>
         </div>
         <div className="hidden max-w-xs text-sm text-slate-300/70 sm:block">

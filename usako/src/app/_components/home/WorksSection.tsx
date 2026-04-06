@@ -17,13 +17,16 @@ type Work = {
 
 export function WorksSection() {
   const [works, setWorks] = useState<Work[]>([]);
+  const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
 
   useEffect(() => {
     fetch("/api/works")
       .then((r) => r.json())
-      .then(setWorks);
+      .then(setWorks)
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   function go(dir: number) {
@@ -31,7 +34,7 @@ export function WorksSection() {
     setCurrent((prev) => (prev + dir + works.length) % works.length);
   }
 
-  if (works.length === 0) {
+  if (loading) {
     return (
       <section className="space-y-4">
         <div>
@@ -40,9 +43,13 @@ export function WorksSection() {
           </p>
           <h2 className="text-2xl font-semibold text-white">Mes projets</h2>
         </div>
-        <p className="text-sm text-slate-300/70">Bientôt disponible.</p>
+        <div className="h-64 animate-pulse rounded-2xl border border-white/10 bg-white/[0.04] md:h-80" />
       </section>
     );
+  }
+
+  if (works.length === 0) {
+    return null;
   }
 
   const work = works[current];

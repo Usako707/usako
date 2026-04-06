@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
 
 export const metadata: Metadata = {
-  title: "Mentions légales — Usako",
+  title: "Mentions légales - Usako",
 };
 
 export default function MentionsLegalesPage() {
@@ -26,13 +26,13 @@ export default function MentionsLegalesPage() {
             Éditeur du site
           </h2>
           <div className="text-sm leading-relaxed text-slate-300/85">
-            <p>Nom : <span className="text-white">[Ton nom complet]</span></p>
+            <p>Nom : <span className="text-white">Usako Bourdon</span></p>
             <p>Statut : Micro-entrepreneur</p>
-            <p>SIRET : <span className="text-white">[Ton numéro SIRET]</span></p>
-            <p>Adresse : <span className="text-white">[Ton adresse]</span></p>
+            <p>SIRET : <span className="text-white">989 210 521 00013</span></p>
+            <p>Adresse : <span className="text-white">Sillingy, France</span></p>
             <p>
               Email :{" "}
-              <span className="text-white">[ton@email.fr]</span>
+              <span className="text-white">contact@usako.fr</span>
             </p>
           </div>
         </section>
@@ -40,9 +40,9 @@ export default function MentionsLegalesPage() {
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-white">Hébergement</h2>
           <div className="text-sm leading-relaxed text-slate-300/85">
-            <p>Hébergeur : <span className="text-white">[Nom de l'hébergeur]</span></p>
-            <p>Adresse : <span className="text-white">[Adresse de l'hébergeur]</span></p>
-            <p>Site web : <span className="text-white">[URL de l'hébergeur]</span></p>
+            <p>Hébergeur : <span className="text-white">o2switch</span></p>
+            <p>Adresse : <span className="text-white">222 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France</span></p>
+            <p>Site web : <span className="text-white">https://www.o2switch.fr</span></p>
           </div>
         </section>
 

@@ -16,10 +16,40 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const siteUrl = "https://usako.fr";
+
 export const metadata: Metadata = {
-  title: "Usako — Création de sites web sur mesure",
+  title: "Usako - Création de sites web sur mesure",
   description:
-    "Développeuse web freelance — sites vitrines, landing pages et e-commerce sur mesure en Next.js. Design, développement et IA.",
+    "Développeuse web freelance - sites vitrines, landing pages et e-commerce sur mesure en Next.js. Design, développement et IA.",
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Usako - Création de sites web sur mesure",
+    description:
+      "Développeuse web freelance - sites vitrines, landing pages et e-commerce sur mesure en Next.js.",
+    url: siteUrl,
+    siteName: "Usako",
+    locale: "fr_FR",
+    type: "website",
+    images: [
+      {
+        url: "/assets/img.png",
+        width: 1200,
+        height: 630,
+        alt: "Usako - Création web sur mesure",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Usako - Création de sites web sur mesure",
+    description:
+      "Développeuse web freelance - sites vitrines, landing pages et e-commerce sur mesure.",
+    images: ["/assets/img.png"],
+  },
 };
 
 export default function RootLayout({

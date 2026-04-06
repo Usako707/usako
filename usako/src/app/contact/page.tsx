@@ -143,8 +143,8 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                       Choisir une fourchette
                     </option>
                     <option value="moins-2k">Moins de 2k</option>
-                    <option value="2-5k">2k — 5k</option>
-                    <option value="5-10k">5k — 10k</option>
+                    <option value="2-5k">2k - 5k</option>
+                    <option value="5-10k">5k - 10k</option>
                     <option value="10k+">10k+</option>
                     <option value="a-definir">À définir</option>
                   </select>

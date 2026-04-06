@@ -203,7 +203,7 @@ export default function SoutienPage() {
               </div>
 
               <p className="text-xs text-slate-400/70">
-                Facultatif — pour recevoir une facture détaillée :
+                Facultatif, pour recevoir une facture détaillée :
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">

@@ -70,7 +70,7 @@ export default function NewProjectPage() {
             Titre du projet *
             <input
               name="title"
-              placeholder="Site vitrine — Mon Client"
+              placeholder="Site vitrine - Mon Client"
               required
               className={inputClass}
             />

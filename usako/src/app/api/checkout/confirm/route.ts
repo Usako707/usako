@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { prisma } from "../../../../lib/prisma";
+import { generateInvoicePdf } from "../../../../lib/generateInvoicePdf";
+import { sendMail } from "../../../../lib/sendMail";
 
 export const runtime = "nodejs";
 
@@ -26,7 +28,7 @@ export async function POST(request: NextRequest) {
   const company = paymentIntent.metadata.company || null;
   const address = paymentIntent.metadata.address || null;
 
-  // Find or create client in our DB
+  // Find or create client
   const client = await prisma.client.upsert({
     where: { email },
     update: {
@@ -44,17 +46,84 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  // Record payment (idempotent)
-  await prisma.payment.upsert({
+  // Record payment
+  const payment = await prisma.payment.upsert({
     where: { stripePaymentId: paymentIntent.id },
     update: {},
     create: {
       amount: paymentIntent.amount,
+      description: paymentIntent.description ?? "Soutien libre",
       stripePaymentId: paymentIntent.id,
       email,
       clientId: client.id,
     },
   });
+
+  // Auto-create invoice
+  const existingInvoice = await prisma.invoice.findFirst({
+    where: {
+      clientId: client.id,
+      amount: payment.amount,
+      paidAt: payment.createdAt,
+    },
+  });
+
+  if (!existingInvoice) {
+    const year = new Date().getFullYear();
+    const count = await prisma.invoice.count({
+      where: { number: { startsWith: `USAKO-${year}` } },
+    });
+    const invoiceNumber = `USAKO-${year}-${String(count + 1).padStart(3, "0")}`;
+    const now = new Date();
+
+    const invoice = await prisma.invoice.create({
+      data: {
+        number: invoiceNumber,
+        amount: payment.amount,
+        status: "PAID",
+        description: payment.description,
+        clientId: client.id,
+        paidAt: now,
+      },
+    });
+
+    // Generate PDF and send email
+    const pdf = generateInvoicePdf({
+      number: invoice.number,
+      date: now.toLocaleDateString("fr-FR"),
+      clientName: client.name ?? "",
+      clientEmail: client.email,
+      clientCompany: client.company ?? undefined,
+      clientAddress: client.address ?? undefined,
+      description: payment.description,
+      amount: invoice.amount,
+      paidAt: now.toLocaleDateString("fr-FR"),
+    });
+
+    try {
+      await sendMail({
+        to: email,
+        subject: `Facture ${invoice.number} - Usako`,
+        html: `
+          <div style="font-family: sans-serif; color: #333;">
+            <h2>Merci pour votre soutien !</h2>
+            <p>Bonjour${client.name ? ` ${client.name}` : ""},</p>
+            <p>Veuillez trouver ci-joint votre facture <strong>${invoice.number}</strong>
+            d'un montant de <strong>${(invoice.amount / 100).toFixed(2)} €</strong>.</p>
+            <p>Merci pour votre confiance.</p>
+            <br>
+            <p>Usako Bourdon<br>
+            contact@usako.fr</p>
+          </div>
+        `,
+        attachments: [
+          { filename: `${invoice.number}.pdf`, content: pdf },
+        ],
+      });
+    } catch {
+      console.error("Failed to send invoice email");
+    }
+  }
 
   return NextResponse.json({ ok: true });
 }

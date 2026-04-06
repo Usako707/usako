@@ -1,48 +1,126 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "../../../../lib/prisma";
 import { isAuthenticated } from "../../../../lib/auth";
+import { generateInvoicePdf } from "../../../../lib/generateInvoicePdf";
+import { sendMail } from "../../../../lib/sendMail";
 
 export const runtime = "nodejs";
 
-// Create invoice from a payment
 export async function POST(request: NextRequest) {
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { paymentId, description } = (await request.json()) as {
-    paymentId: number;
-    description?: string;
-  };
+  const { clientId, description, amount, status, paymentId, sendEmail } =
+    (await request.json()) as {
+      clientId?: number;
+      description?: string;
+      amount?: number;
+      status?: string;
+      paymentId?: number;
+      sendEmail?: boolean;
+    };
 
-  const payment = await prisma.payment.findUnique({
-    where: { id: paymentId },
-    include: { client: true },
-  });
+  let finalClientId = clientId;
+  let finalAmount = amount;
+  let finalDescription = description || "Prestation web";
+  let paidAt: Date | null = null;
 
-  if (!payment) {
-    return NextResponse.json({ error: "Payment not found" }, { status: 404 });
+  // If created from a payment
+  if (paymentId) {
+    const payment = await prisma.payment.findUnique({
+      where: { id: paymentId },
+      include: { client: true },
+    });
+
+    if (!payment) {
+      return NextResponse.json({ error: "Payment not found" }, { status: 404 });
+    }
+
+    finalClientId = payment.clientId!;
+    finalAmount = payment.amount;
+    finalDescription = payment.description || "Soutien libre";
+    paidAt = payment.createdAt;
   }
 
-  // Generate invoice number: USAKO-YYYY-NNN
+  if (!finalClientId || !finalAmount) {
+    return NextResponse.json(
+      { error: "Client et montant requis." },
+      { status: 400 },
+    );
+  }
+
+  const client = await prisma.client.findUnique({
+    where: { id: finalClientId },
+  });
+
+  if (!client) {
+    return NextResponse.json({ error: "Client introuvable." }, { status: 404 });
+  }
+
+  // Generate invoice number
   const year = new Date().getFullYear();
   const count = await prisma.invoice.count({
-    where: {
-      number: { startsWith: `USAKO-${year}` },
-    },
+    where: { number: { startsWith: `USAKO-${year}` } },
   });
   const number = `USAKO-${year}-${String(count + 1).padStart(3, "0")}`;
+
+  const finalStatus =
+    (status as "DRAFT" | "SENT" | "PAID") || (paymentId ? "PAID" : "SENT");
+  const now = new Date();
 
   const invoice = await prisma.invoice.create({
     data: {
       number,
-      amount: payment.amount,
-      status: "PAID",
-      description: description || "Soutien libre — Usako",
-      clientId: payment.clientId!,
-      paidAt: payment.createdAt,
+      amount: finalAmount,
+      status: finalStatus,
+      description: finalDescription,
+      clientId: finalClientId,
+      paidAt: finalStatus === "PAID" ? (paidAt || now) : null,
     },
   });
+
+  // Send email if requested or if created from payment
+  if (sendEmail !== false) {
+    const pdf = generateInvoicePdf({
+      number: invoice.number,
+      date: now.toLocaleDateString("fr-FR"),
+      clientName: client.name ?? "",
+      clientEmail: client.email,
+      clientCompany: client.company ?? undefined,
+      clientAddress: client.address ?? undefined,
+      description: finalDescription,
+      amount: finalAmount,
+      paidAt: invoice.paidAt?.toLocaleDateString("fr-FR"),
+    });
+
+    try {
+      await sendMail({
+        to: client.email,
+        subject: `Facture ${invoice.number} - Usako`,
+        html: `
+          <div style="font-family: sans-serif; color: #333;">
+            <h2>Votre facture</h2>
+            <p>Bonjour${client.name ? ` ${client.name}` : ""},</p>
+            <p>Veuillez trouver ci-joint votre facture <strong>${invoice.number}</strong>
+            d'un montant de <strong>${(finalAmount / 100).toFixed(2)} €</strong>.</p>
+            ${finalStatus === "PAID" ? "<p>Cette facture est marquée comme payée.</p>" : "<p>Merci de procéder au règlement selon les modalités convenues.</p>"}
+            <br>
+            <p>Usako Bourdon<br>
+            contact@usako.fr</p>
+          </div>
+        `,
+        attachments: [
+          {
+            filename: `${invoice.number}.pdf`,
+            content: pdf,
+          },
+        ],
+      });
+    } catch {
+      console.error("Failed to send invoice email");
+    }
+  }
 
   return NextResponse.json(invoice);
 }

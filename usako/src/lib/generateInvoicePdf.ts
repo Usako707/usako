@@ -143,7 +143,7 @@ export function generateInvoicePdf(data: InvoiceData): Buffer {
     { align: "center" },
   );
   doc.text(
-    "Usako — contact@usako.fr — SIRET 989 210 521 00013",
+    "Usako - contact@usako.fr - SIRET 989 210 521 00013",
     pageWidth / 2,
     280,
     { align: "center" },

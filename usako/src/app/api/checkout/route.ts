@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
     amount: Math.round(amount * 100),
     currency: "eur",
     customer: customer.id,
-    description: "Soutien libre — Usako",
+    description: "Soutien libre - Usako",
     receipt_email: email,
     metadata: {
       fullName: fullName || "",

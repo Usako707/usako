@@ -8,6 +8,7 @@ import {
 } from "./_components/PaymentActions";
 import { ProjectStatusSelect } from "./_components/ProjectStatusSelect";
 import { AdminTabs } from "./_components/AdminTabs";
+import { LogoutButton } from "./_components/LogoutButton";
 
 export default async function AdminPage() {
   if (!(await isAuthenticated())) {
@@ -73,11 +74,18 @@ export default async function AdminPage() {
               + Réalisation
             </Link>
             <Link
+              href="/admin/invoices/new"
+              className="rounded-full bg-[#5ce1ff] px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-[#7fe7ff]"
+            >
+              + Facture
+            </Link>
+            <Link
               href="/"
               className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:border-white/20"
             >
               Retour au site
             </Link>
+            <LogoutButton />
           </div>
         </header>
 
@@ -145,8 +153,13 @@ export default async function AdminPage() {
                             key={client.id}
                             className="border-b border-white/5 text-slate-200 transition hover:bg-white/[0.02]"
                           >
-                            <td className="px-4 py-3 font-medium text-white">
-                              {client.name || "—"}
+                            <td className="px-4 py-3 font-medium">
+                              <Link
+                                href={`/admin/clients/${client.id}`}
+                                className="text-white underline underline-offset-2 decoration-white/20 transition hover:decoration-[#5ce1ff] hover:text-[#5ce1ff]"
+                              >
+                                {client.name || client.email}
+                              </Link>
                             </td>
                             <td className="px-4 py-3">{client.email}</td>
                             <td className="px-4 py-3">
@@ -323,6 +336,7 @@ export default async function AdminPage() {
                           <th className="px-4 py-3">Date</th>
                           <th className="px-4 py-3">Email</th>
                           <th className="px-4 py-3">Client</th>
+                          <th className="px-4 py-3">Motif</th>
                           <th className="px-4 py-3 text-right">Montant</th>
                           <th className="px-4 py-3 text-right">Action</th>
                         </tr>
@@ -340,7 +354,19 @@ export default async function AdminPage() {
                             </td>
                             <td className="px-4 py-3">{payment.email}</td>
                             <td className="px-4 py-3">
-                              {payment.client?.name || "—"}
+                              {payment.clientId ? (
+                                <Link
+                                  href={`/admin/clients/${payment.clientId}`}
+                                  className="text-white underline underline-offset-2 decoration-white/20 transition hover:decoration-[#5ce1ff] hover:text-[#5ce1ff]"
+                                >
+                                  {payment.client?.name || payment.email}
+                                </Link>
+                              ) : (
+                                "—"
+                              )}
+                            </td>
+                            <td className="px-4 py-3 text-slate-300/70">
+                              {payment.description}
                             </td>
                             <td className="px-4 py-3 text-right font-medium text-white">
                               {(payment.amount / 100).toFixed(2)} €
@@ -390,7 +416,12 @@ export default async function AdminPage() {
                               ).toLocaleDateString("fr-FR")}
                             </td>
                             <td className="px-4 py-3">
-                              {invoice.client.name || invoice.client.email}
+                              <Link
+                                href={`/admin/clients/${invoice.clientId}`}
+                                className="text-white underline underline-offset-2 decoration-white/20 transition hover:decoration-[#5ce1ff] hover:text-[#5ce1ff]"
+                              >
+                                {invoice.client.name || invoice.client.email}
+                              </Link>
                             </td>
                             <td className="px-4 py-3 text-slate-300/70">
                               {invoice.description}

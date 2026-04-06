@@ -15,7 +15,7 @@ export const pillars: HomePillar[] = [
   },
   {
     title: "Design + Dev unifiés",
-    desc: "De la maquette au déploiement : UX, UI, front, SEO, performance — tout en un seul interlocuteur.",
+    desc: "De la maquette au déploiement : UX, UI, front, SEO, performance, tout en un seul interlocuteur.",
     icon: Wand2,
   },
   {
@@ -27,74 +27,6 @@ export const pillars: HomePillar[] = [
     title: "Fiable et sécurisé",
     desc: "Stack moderne (Next.js, React), revue qualité, surveillance et support sur mesure.",
     icon: Shield,
-  },
-];
-
-export type HomeStep = {
-  label: string;
-  copy: string;
-};
-
-export const steps: HomeStep[] = [
-  {
-    label: "Brief & écoute",
-    copy: "On clarifie ensemble votre besoin, votre ton de voix et vos priorités business.",
-  },
-  {
-    label: "Prototype rapide",
-    copy: "Je crée une première version en 72 h, vous validez et on ajuste.",
-  },
-  {
-    label: "Développement & QA",
-    copy: "Développement Next.js optimisé, tests, accessibilité et SEO.",
-  },
-  {
-    label: "Lancement & support",
-    copy: "Mise en production, analytics, itérations continues.",
-  },
-];
-
-export type HomeWork = {
-  id: number;
-  brand: string;
-  title: string;
-  description: string;
-  tags: string[];
-  imageSrc: string;
-};
-
-export const works: HomeWork[] = [
-  {
-    id: 1,
-    brand: "Projet 01",
-    title: "Site sur mesure · Next.js",
-    description: "Expérience immersive, chargement rapide, animations subtiles, SEO prêt.",
-    tags: ["Design", "Dev", "IA"],
-    imageSrc: "/assets/work-1.jpg",
-  },
-  {
-    id: 2,
-    brand: "Projet 02",
-    title: "Site sur mesure · Next.js",
-    description: "Expérience immersive, chargement rapide, animations subtiles, SEO prêt.",
-    tags: ["Design", "Dev", "IA"],
-    imageSrc: "/assets/work-2.jpg",
-  },
-  {
-    id: 3,
-    brand: "Projet 03",
-    title: "Site sur mesure · Next.js",
-    description: "Expérience immersive, chargement rapide, animations subtiles, SEO prêt.",
-    tags: ["Design", "Dev", "IA"],
-    imageSrc: "/assets/work-1.jpg",
-  },
-  {
-    id: 4,
-    brand: "Projet 04",
-    title: "Site sur mesure · Next.js",
-    description: "Expérience immersive, chargement rapide, animations subtiles, SEO prêt.",
-    tags: ["Design", "Dev", "IA"],
-    imageSrc: "/assets/work-1.jpg",
   },
 ];
 

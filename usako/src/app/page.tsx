@@ -3,6 +3,7 @@ import { HomeHeader } from "@/app/_components/home/HomeHeader";
 import { OffersSection } from "@/app/_components/home/OffersSection";
 import { PillarsSection } from "@/app/_components/home/PillarsSection";
 import { WorksSection } from "@/app/_components/home/WorksSection";
+import { FaqSection } from "@/app/_components/home/FaqSection";
 import {
   Tabs,
   TabsList,
@@ -35,7 +36,7 @@ export default function Home() {
 
           <Tabs
             defaultValue="valeur"
-            values={["valeur", "realisations", "offres"]}
+            values={["valeur", "realisations", "offres", "faq"]}
           >
             <TabsList className="justify-center">
               <TabsTrigger value="valeur">
@@ -50,6 +51,10 @@ export default function Home() {
                 <span className="h-2 w-2 rounded-full bg-[#5ce1ff80]" />
                 Offres
               </TabsTrigger>
+              <TabsTrigger value="faq">
+                <span className="h-2 w-2 rounded-full bg-[#5ce1ff4d]" />
+                FAQ
+              </TabsTrigger>
             </TabsList>
 
             <TabsPanel value="valeur">
@@ -60,6 +65,9 @@ export default function Home() {
             </TabsPanel>
             <TabsPanel value="offres">
               <OffersSection />
+            </TabsPanel>
+            <TabsPanel value="faq">
+              <FaqSection />
             </TabsPanel>
           </Tabs>
         </section>
