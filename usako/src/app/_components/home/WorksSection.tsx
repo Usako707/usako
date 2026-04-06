@@ -24,7 +24,16 @@ export function WorksSection() {
   useEffect(() => {
     fetch("/api/works")
       .then((r) => r.json())
-      .then(setWorks)
+      .then((data: Work[]) => {
+        setWorks(data);
+        // Preload all images
+        data.forEach((w) => {
+          if (w.imageSrc) {
+            const img = new window.Image();
+            img.src = w.imageSrc;
+          }
+        });
+      })
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
@@ -110,14 +119,15 @@ export function WorksSection() {
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="grid md:grid-cols-2"
           >
-            <div className="relative h-64 md:h-80">
+            <div className="relative h-72 md:h-96">
               {work.imageSrc ? (
                 <Image
                   src={work.imageSrc}
                   alt={work.title}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
+                  className="object-cover object-top"
+                  unoptimized
                 />
               ) : (
                 <div className="flex h-full items-center justify-center bg-white/[0.02]">
