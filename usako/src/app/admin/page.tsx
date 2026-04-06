@@ -9,6 +9,7 @@ import {
 import { ProjectStatusSelect } from "./_components/ProjectStatusSelect";
 import { AdminTabs } from "./_components/AdminTabs";
 import { LogoutButton } from "./_components/LogoutButton";
+import { ChangePasswordButton } from "./_components/ChangePasswordButton";
 
 export default async function AdminPage() {
   if (!(await isAuthenticated())) {
@@ -85,6 +86,7 @@ export default async function AdminPage() {
             >
               Retour au site
             </Link>
+            <ChangePasswordButton />
             <LogoutButton />
           </div>
         </header>

@@ -169,7 +169,17 @@ export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
           : "border border-white/10 bg-white/0 text-slate-300/90 hover:border-[#5ce1ff55] hover:bg-[#5ce1ff0f] hover:text-white",
         className,
       )}
-      onClick={() => context.setValue(value)}
+      onClick={() => {
+        context.setValue(value);
+        // Scroll to tabs on mobile
+        const tabsList = document.getElementById(triggerId)?.closest('[role="tablist"]');
+        if (tabsList) {
+          const rect = tabsList.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.5) {
+            tabsList.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }}
     >
       {children}
     </button>

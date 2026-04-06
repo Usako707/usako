@@ -7,7 +7,7 @@ export function Footer() {
         <p className="text-sm text-slate-300/60">
           &copy; {new Date().getFullYear()} Usako. Tous droits réservés.
         </p>
-        <nav className="flex items-center gap-6 text-sm text-slate-300/60">
+        <nav className="flex flex-col items-center gap-3 text-sm text-slate-300/60 sm:flex-row sm:gap-6">
           <Link
             href="/mentions-legales"
             className="transition hover:text-[#5ce1ff]"
