@@ -7,7 +7,13 @@ import {
 } from "lucide-react";
 import { use } from "react";
 
+import Script from "next/script";
+
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
+
+export const dynamic = "force-dynamic";
+
+const TURNSTILE_SITE_KEY = "0x4AAAAAADUdIJoXXqfuQBZD";
 
 type ContactPageProps = {
   searchParams?: Promise<{
@@ -20,6 +26,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
   const resolvedSearchParams = searchParams ? use(searchParams) : undefined;
   const isSent = resolvedSearchParams?.sent === "1";
   const error = resolvedSearchParams?.error;
+  const renderedAt = Date.now();
   const errorMessage =
     error === "config"
       ? "Le formulaire n'est pas configuré pour l'envoi email."
@@ -27,6 +34,12 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
       ? "Merci de vérifier les champs obligatoires."
       : error === "send"
       ? "L'envoi a échoué. Réessaie dans un instant."
+      : error === "spam"
+      ? "Envoi trop rapide. Merci de réessayer."
+      : error === "ratelimit"
+      ? "Trop de messages envoyés. Réessaie dans une heure."
+      : error === "captcha"
+      ? "Vérification anti-robot échouée. Merci de réessayer."
       : null;
 
   return (
@@ -101,6 +114,15 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               action="/api/contact"
               method="post"
             >
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px" }}
+              />
+              <input type="hidden" name="renderedAt" value={renderedAt} />
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-2 text-sm text-slate-200">
                   Nom
@@ -171,6 +193,12 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 />
               </label>
 
+              <div
+                className="cf-turnstile"
+                data-sitekey={TURNSTILE_SITE_KEY}
+                data-theme="dark"
+              />
+
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-slate-400/80">
                   Vos informations restent privées et ne sont pas partagées.
@@ -184,6 +212,10 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 </button>
               </div>
             </form>
+            <Script
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+              strategy="lazyOnload"
+            />
           </div>
 
           <aside className="space-y-6">
