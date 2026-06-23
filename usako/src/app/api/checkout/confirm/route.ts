@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { prisma } from "../../../../lib/prisma";
 import { generateInvoicePdf } from "../../../../lib/generateInvoicePdf";
 import { sendMail } from "../../../../lib/sendMail";
+import { escapeHtml } from "../../../../lib/escapeHtml";
 
 export const runtime = "nodejs";
 
@@ -101,15 +102,19 @@ export async function POST(request: NextRequest) {
     });
 
     try {
+      const safeName = escapeHtml(client.name);
+      const safeNumber = escapeHtml(invoice.number);
+      const safeAmount = (invoice.amount / 100).toFixed(2);
+
       await sendMail({
         to: email,
         subject: `Facture ${invoice.number} - Usako`,
         html: `
           <div style="font-family: sans-serif; color: #333;">
             <h2>Merci pour votre soutien !</h2>
-            <p>Bonjour${client.name ? ` ${client.name}` : ""},</p>
-            <p>Veuillez trouver ci-joint votre facture <strong>${invoice.number}</strong>
-            d'un montant de <strong>${(invoice.amount / 100).toFixed(2)} €</strong>.</p>
+            <p>Bonjour${safeName ? ` ${safeName}` : ""},</p>
+            <p>Veuillez trouver ci-joint votre facture <strong>${safeNumber}</strong>
+            d'un montant de <strong>${safeAmount} €</strong>.</p>
             <p>Merci pour votre confiance.</p>
             <br>
             <p>Usako Bourdon<br>

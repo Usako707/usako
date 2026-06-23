@@ -3,6 +3,7 @@ import { prisma } from "../../../../lib/prisma";
 import { isAuthenticated } from "../../../../lib/auth";
 import { generateInvoicePdf } from "../../../../lib/generateInvoicePdf";
 import { sendMail } from "../../../../lib/sendMail";
+import { escapeHtml } from "../../../../lib/escapeHtml";
 
 export const runtime = "nodejs";
 
@@ -95,16 +96,24 @@ export async function POST(request: NextRequest) {
     });
 
     try {
+      const safeName = escapeHtml(client.name);
+      const safeNumber = escapeHtml(invoice.number);
+      const safeAmount = (finalAmount / 100).toFixed(2);
+      const paidLine =
+        finalStatus === "PAID"
+          ? "<p>Cette facture est marquée comme payée.</p>"
+          : "<p>Merci de procéder au règlement selon les modalités convenues.</p>";
+
       await sendMail({
         to: client.email,
         subject: `Facture ${invoice.number} - Usako`,
         html: `
           <div style="font-family: sans-serif; color: #333;">
             <h2>Votre facture</h2>
-            <p>Bonjour${client.name ? ` ${client.name}` : ""},</p>
-            <p>Veuillez trouver ci-joint votre facture <strong>${invoice.number}</strong>
-            d'un montant de <strong>${(finalAmount / 100).toFixed(2)} €</strong>.</p>
-            ${finalStatus === "PAID" ? "<p>Cette facture est marquée comme payée.</p>" : "<p>Merci de procéder au règlement selon les modalités convenues.</p>"}
+            <p>Bonjour${safeName ? ` ${safeName}` : ""},</p>
+            <p>Veuillez trouver ci-joint votre facture <strong>${safeNumber}</strong>
+            d'un montant de <strong>${safeAmount} €</strong>.</p>
+            ${paidLine}
             <br>
             <p>Usako Bourdon<br>
             contact@usako.fr</p>

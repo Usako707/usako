@@ -5,44 +5,132 @@ export const runtime = "nodejs";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
+const MIN_AMOUNT_EUR = 1;
+const MAX_AMOUNT_EUR = 10000;
+const MAX_FIELD_LENGTH = 200;
+
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1h
+const submissions = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (submissions.get(ip) ?? []).filter(
+    (t) => now - t < RATE_LIMIT_WINDOW_MS,
+  );
+  if (recent.length >= RATE_LIMIT_MAX) {
+    submissions.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  submissions.set(ip, recent);
+  return false;
+}
+
+async function verifyTurnstile(
+  token: string | undefined,
+  ip: string,
+): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true; // not configured → don't block
+  if (!token) return false;
+  try {
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          secret,
+          response: token,
+          remoteip: ip,
+        }),
+      },
+    );
+    const data = (await res.json()) as { success: boolean };
+    return data.success === true;
+  } catch {
+    return false;
+  }
+}
+
+const isEmailValid = (email: string) => /.+@.+\..+/.test(email);
+
+const trim = (value: unknown, max = MAX_FIELD_LENGTH) =>
+  typeof value === "string" ? value.trim().slice(0, max) : "";
+
 export async function POST(request: NextRequest) {
-  const { amount, email, fullName, company, address } =
-    (await request.json()) as {
-      amount: number;
-      email: string;
-      fullName?: string;
-      company?: string;
-      address?: string;
-    };
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 
-  if (!amount || amount < 1) {
+  if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: "Le montant doit être d'au moins 1 €." },
-      { status: 400 },
+      { error: "Trop de tentatives. Réessayez plus tard." },
+      { status: 429 },
     );
   }
 
-  if (!email) {
-    return NextResponse.json(
-      { error: "L'adresse email est requise." },
-      { status: 400 },
-    );
-  }
-
-  // Find or create Stripe customer by email
-  const existing = await stripe.customers.list({ email, limit: 1 });
-  const customerData: Stripe.CustomerCreateParams = {
-    email,
-    name: fullName || undefined,
-    metadata: {
-      company: company || "",
-      address: address || "",
-    },
+  const body = (await request.json()) as {
+    amount?: number;
+    email?: string;
+    fullName?: string;
+    company?: string;
+    address?: string;
+    turnstileToken?: string;
   };
 
-  const customer = existing.data[0]
-    ? await stripe.customers.update(existing.data[0].id, customerData)
-    : await stripe.customers.create(customerData);
+  const amount = Number(body.amount);
+  const email = trim(body.email);
+  const fullName = trim(body.fullName);
+  const company = trim(body.company);
+  const address = trim(body.address, MAX_FIELD_LENGTH * 2);
+
+  if (
+    !Number.isFinite(amount) ||
+    amount < MIN_AMOUNT_EUR ||
+    amount > MAX_AMOUNT_EUR
+  ) {
+    return NextResponse.json(
+      {
+        error: `Le montant doit être compris entre ${MIN_AMOUNT_EUR} € et ${MAX_AMOUNT_EUR} €.`,
+      },
+      { status: 400 },
+    );
+  }
+
+  if (!email || !isEmailValid(email)) {
+    return NextResponse.json(
+      { error: "Adresse email invalide." },
+      { status: 400 },
+    );
+  }
+
+  const humanVerified = await verifyTurnstile(body.turnstileToken, ip);
+  if (!humanVerified) {
+    return NextResponse.json(
+      { error: "Vérification anti-bot échouée." },
+      { status: 403 },
+    );
+  }
+
+  // SECURITY: never update existing Stripe customers based on user input.
+  // Reusing an existing customer prevents abuse where someone could overwrite
+  // another client's name/company/address simply by knowing their email.
+  const existing = await stripe.customers.list({ email, limit: 1 });
+
+  let customer: Stripe.Customer;
+  if (existing.data[0]) {
+    customer = existing.data[0];
+  } else {
+    customer = await stripe.customers.create({
+      email,
+      name: fullName || undefined,
+      metadata: {
+        company,
+        address,
+      },
+    });
+  }
 
   const paymentIntent = await stripe.paymentIntents.create({
     amount: Math.round(amount * 100),
@@ -51,9 +139,9 @@ export async function POST(request: NextRequest) {
     description: "Soutien libre - Usako",
     receipt_email: email,
     metadata: {
-      fullName: fullName || "",
-      company: company || "",
-      address: address || "",
+      fullName,
+      company,
+      address,
     },
   });
 

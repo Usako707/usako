@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "../../../../lib/prisma";
+import { ADMIN_COOKIE_NAME, createAdminToken } from "../../../../lib/auth";
+
+export const runtime = "nodejs";
 
 const loginAttempts = new Map<string, { count: number; lastAttempt: number }>();
 const MAX_ATTEMPTS = 5;
@@ -26,7 +29,8 @@ function clearAttempts(ip: string) {
 }
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 
   if (isRateLimited(ip)) {
     return NextResponse.json(
@@ -54,11 +58,13 @@ export async function POST(request: NextRequest) {
 
   clearAttempts(ip);
 
-  const token = `${user.id}:${user.email}:${Date.now()}`;
-  const tokenHash = await bcrypt.hash(token, 10);
+  const token = await createAdminToken({
+    userId: user.id,
+    email: user.email,
+  });
 
   const response = NextResponse.json({ ok: true });
-  response.cookies.set("admin-token", tokenHash, {
+  response.cookies.set(ADMIN_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
