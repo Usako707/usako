@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Détection EXPLICITE des fichiers à scanner.
+   Tailwind 4 devine seul quoi scanner en s'appuyant sur .git et .gitignore
+   pour délimiter le projet. Ces deux fichiers ne sont pas déployés en
+   production : l'auto-détection ne trouve alors aucune source et ne génère
+   AUCUN utilitaire. Le CSS tombe à 3 Ko (uniquement les @font-face) et tout
+   le site s'affiche sans styles. Constaté le 30/07/2026 après reconstruction
+   complète du serveur. Ne pas retirer cette ligne. */
+@source "../**/*.{js,jsx,ts,tsx,mdx}";
+
 :root {
   --bg-900: #070b14;
   --bg-800: #0b1424;
