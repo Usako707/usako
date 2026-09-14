@@ -3,6 +3,15 @@ import { Sora, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/app/_components/Footer";
 import { CookieBanner } from "@/app/_components/CookieBanner";
+import { JsonLd } from "@/app/_components/JsonLd";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  professionalServiceJsonLd,
+  websiteJsonLd,
+} from "@/lib/site";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -16,22 +25,18 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const siteUrl = "https://usako.fr";
-
 export const metadata: Metadata = {
-  title: "Usako - Création de sites web sur mesure",
-  description:
-    "Développeuse web freelance - sites vitrines, landing pages et e-commerce sur mesure en Next.js. Design, développement et IA.",
-  metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: "/",
+  title: {
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
+  description: HOME_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "Usako - Création de sites web sur mesure",
-    description:
-      "Développeuse web freelance - sites vitrines, landing pages et e-commerce sur mesure en Next.js.",
-    url: siteUrl,
-    siteName: "Usako",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "fr_FR",
     type: "website",
     images: [
@@ -39,15 +44,14 @@ export const metadata: Metadata = {
         url: "/assets/img.png",
         width: 1200,
         height: 630,
-        alt: "Usako - Création web sur mesure",
+        alt: "Usako — création de sites web sur mesure à Annecy et Sillingy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Usako - Création de sites web sur mesure",
-    description:
-      "Développeuse web freelance - sites vitrines, landing pages et e-commerce sur mesure.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["/assets/img.png"],
   },
 };
@@ -60,6 +64,8 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${sora.variable} ${spaceGrotesk.variable}`}>
       <body className="antialiased bg-gradient-to-br from-[#070b14] via-[#0b1424] to-[#0b1c30] text-slate-100">
+        <JsonLd data={professionalServiceJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <div className="min-h-screen bg-[radial-gradient(circle_at_16%_18%,rgba(92,225,255,0.16),transparent_32%),radial-gradient(circle_at_82%_12%,rgba(92,225,255,0.12),transparent_28%),radial-gradient(circle_at_50%_88%,rgba(92,225,255,0.08),transparent_34%)]">
           {children}
           <Footer />

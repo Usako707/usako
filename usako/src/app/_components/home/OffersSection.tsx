@@ -2,31 +2,38 @@ import Link from "next/link";
 
 import { plans, supportPlans } from "@/app/_content/home";
 
-export function OffersSection() {
+type OffersSectionProps = {
+  showIntro?: boolean;
+};
+
+export function OffersSection({ showIntro = true }: OffersSectionProps) {
   return (
     <section className="glass-card relative overflow-hidden rounded-3xl border border-white/10 px-6 py-10 shadow-xl shadow-black/25 sm:px-10">
       <div className="pointer-events-none absolute inset-x-0 -top-10 h-32 bg-gradient-to-b from-[#5ce1ff1a] to-transparent" />
-      <div className="space-y-4">
-        <p className="text-xs uppercase tracking-[0.2em] text-slate-300">
-          offres
-        </p>
-        <h2 className="text-2xl font-semibold text-white">
-          Vous cherchez un site professionnel, rapide et sans compromis ?
-        </h2>
-        <p className="max-w-2xl text-slate-300/85">
-          Je m'occupe de tout, du design au code, en travaillant uniquement
-          par message à votre rythme.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex rounded-full bg-[#5ce1ff] px-4 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55]"
-        >
-          Parler d'un projet
-        </Link>
-      </div>
+      {showIntro && (
+        <div className="space-y-4">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-300">
+            offres
+          </p>
+          <h2 className="text-2xl font-semibold text-white">
+            Vous cherchez un site professionnel, rapide et sans compromis ?
+          </h2>
+          <p className="max-w-2xl text-slate-300/85">
+            Je m'occupe de tout, du design au code, en travaillant uniquement
+            par message à votre rythme — depuis Sillingy, pour Annecy, l'agglo
+            et des clients à distance.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex rounded-full bg-[#5ce1ff] px-4 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55]"
+          >
+            Parler d'un projet
+          </Link>
+        </div>
+      )}
 
       {/* Création */}
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <div className={`grid gap-5 md:grid-cols-3 ${showIntro ? "mt-10" : ""}`}>
         {plans.map((plan) => (
           <div
             key={plan.name}

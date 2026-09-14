@@ -1,5 +1,8 @@
+import Link from "next/link";
+
 import { HeroSection } from "@/app/_components/home/HeroSection";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { LocalAreaSection } from "@/app/_components/home/LocalAreaSection";
 import { OffersSection } from "@/app/_components/home/OffersSection";
 import { PillarsSection } from "@/app/_components/home/PillarsSection";
 import { WorksSection } from "@/app/_components/home/WorksSection";
@@ -10,6 +13,15 @@ import {
   TabsPanel,
   TabsTrigger,
 } from "@/app/_components/ui/Tabs";
+import { JsonLd } from "@/app/_components/JsonLd";
+import { faqs } from "@/app/_content/faq";
+import { faqJsonLd, HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+});
 
 export default function Home() {
   return (
@@ -20,9 +32,12 @@ export default function Home() {
       </div>
 
       <HomeHeader />
+      <JsonLd data={faqJsonLd(faqs)} />
 
       <main className="mx-auto mt-14 max-w-6xl space-y-28">
         <HeroSection />
+
+        <LocalAreaSection />
 
         <section id="explorer" className="space-y-8 border-t border-white/10 pt-14">
           <div>
@@ -70,6 +85,37 @@ export default function Home() {
               <FaqSection />
             </TabsPanel>
           </Tabs>
+
+          <p className="text-center text-sm text-slate-300/70">
+            Pages dédiées :{" "}
+            <Link
+              href="/offres"
+              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
+            >
+              Offres
+            </Link>
+            {" · "}
+            <Link
+              href="/realisations"
+              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
+            >
+              Réalisations
+            </Link>
+            {" · "}
+            <Link
+              href="/creation-site-internet-annecy"
+              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
+            >
+              Annecy
+            </Link>
+            {" · "}
+            <Link
+              href="/creation-site-internet-sillingy"
+              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
+            >
+              Sillingy
+            </Link>
+          </p>
         </section>
       </main>
     </div>

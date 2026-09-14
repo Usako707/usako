@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Mentions légales - Usako",
-};
+export const metadata = pageMetadata({
+  title: "Mentions légales",
+  description:
+    "Mentions légales du site Usako : éditeur, hébergeur et informations légales de la micro-entreprise basée à Sillingy.",
+  path: "/mentions-legales",
+});
 
 export default function MentionsLegalesPage() {
   return (
@@ -29,7 +32,7 @@ export default function MentionsLegalesPage() {
             <p>Nom : <span className="text-white">Usako Bourdon</span></p>
             <p>Statut : Micro-entrepreneur</p>
             <p>SIRET : <span className="text-white">989 210 521 00013</span></p>
-            <p>Adresse : <span className="text-white">Sillingy, France</span></p>
+            <p>Adresse : <span className="text-white">Sillingy, Haute-Savoie, France</span></p>
             <p>
               Email :{" "}
               <span className="text-white">contact@usako.fr</span>
