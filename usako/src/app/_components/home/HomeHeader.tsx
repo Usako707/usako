@@ -13,7 +13,21 @@ export function HomeHeader() {
           Usako
         </div>
       </Link>
-      <nav className="flex items-center gap-3">
+      <nav className="flex items-center gap-2 sm:gap-3">
+        <div className="hidden items-center gap-1 text-xs uppercase tracking-[0.12em] text-slate-300/80 md:flex">
+          <Link
+            href="/offres"
+            className="rounded-full px-2.5 py-1.5 transition hover:text-[#5ce1ff]"
+          >
+            Offres
+          </Link>
+          <Link
+            href="/realisations"
+            className="rounded-full px-2.5 py-1.5 transition hover:text-[#5ce1ff]"
+          >
+            Réalisations
+          </Link>
+        </div>
         <Link
           href="/"
           className="rounded-full border border-white/10 p-1.5 text-slate-400 transition hover:border-[#5ce1ff55] hover:text-[#5ce1ff]"

@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Politique de confidentialité - Usako",
-};
+export const metadata = pageMetadata({
+  title: "Politique de confidentialité",
+  description:
+    "Politique de confidentialité de Usako : données collectées, finalités, durée de conservation et vos droits RGPD.",
+  path: "/confidentialite",
+});
 
 export default function ConfidentialitePage() {
   return (

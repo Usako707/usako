@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
@@ -72,6 +73,12 @@ export function WorksSection() {
             Réalisations
           </p>
           <h2 className="text-2xl font-semibold text-white">Mes projets</h2>
+          <Link
+            href="/realisations"
+            className="mt-1 inline-block text-sm text-[#5ce1ff] transition hover:text-[#7fe7ff]"
+          >
+            Voir toutes les réalisations
+          </Link>
         </div>
         <div className="flex items-center gap-3">
           <button
