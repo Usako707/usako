@@ -202,7 +202,7 @@ export function LocalLanding({ content }: { content: LocalLandingContent }) {
             >
               {content.otherCity.label}
             </Link>
-            . Hors agglo, le projet se fait à distance — en France, ou plus
+            . Hors agglo, le projet se fait à distance, en France, ou plus
             loin si c&apos;est pertinent.
           </p>
         </section>

@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Offres et tarifs",
   description:
-    "Landing page dès 850 €, site vitrine dès 1 750 €, e-commerce dès 3 800 €. Sites Next.js à Annecy, Sillingy, en Haute-Savoie — et à distance en France.",
+    "Landing page dès 850 €, site vitrine dès 1 750 €, e-commerce dès 3 800 €. Sites Next.js à Annecy, Sillingy, en Haute-Savoie, et à distance en France.",
   path: "/offres",
 });
 
@@ -31,7 +31,7 @@ export default function OffresPage() {
             <span className="text-[#5ce1ff]">Annecy et Sillingy</span>
           </h1>
           <p className="max-w-2xl text-lg text-slate-300/80">
-            Landing page, site vitrine ou e-commerce — design et développement
+            Landing page, site vitrine ou e-commerce, design et développement
             Next.js, livrés par une créatrice web basée à Sillingy. Même cadre
             pour un projet local (Annecy, agglo) ou à distance.
           </p>

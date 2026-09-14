@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Parlons de votre site internet à Annecy, Sillingy, en Haute-Savoie — ou à distance ailleurs en France. Réponse sous 24-48 h, uniquement par message.",
+    "Parlons de votre site internet à Annecy, Sillingy, en Haute-Savoie, ou à distance ailleurs en France. Réponse sous 24-48 h, uniquement par message.",
   path: "/contact",
 });
 
@@ -84,7 +84,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               Parlons de votre prochain site.
             </h1>
             <p className="max-w-xl text-lg text-slate-300/80">
-              Projet à Annecy, à Sillingy, en Haute-Savoie — ou à distance
+              Projet à Annecy, à Sillingy, en Haute-Savoie, ou à distance
               ailleurs en France ? Partagez vos objectifs, vos délais et votre
               univers visuel. Je reviens rapidement avec une proposition
               claire.
@@ -245,7 +245,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                       </a>
                     </div>
                     <div className="mt-1">
-                      {SITE_LOCALITY}, {SITE_REGION} — aussi à distance.
+                      {SITE_LOCALITY}, {SITE_REGION}, aussi à distance.
                       Formulaire ci-contre.
                     </div>
                   </div>

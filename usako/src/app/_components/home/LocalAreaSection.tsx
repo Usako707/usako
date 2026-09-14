@@ -15,7 +15,7 @@ export function LocalAreaSection() {
           </h2>
           <p className="text-slate-300/80">
             Basée à Sillingy. J&apos;accompagne les indépendants et TPE
-            d&apos;Annecy, de l&apos;agglo et de Haute-Savoie — et des clients
+            d&apos;Annecy, de l&apos;agglo et de Haute-Savoie, et des clients
             à distance, en France ou plus loin si le projet s&apos;y prête.
             Tout se fait par message, prototype en 72 h.
           </p>

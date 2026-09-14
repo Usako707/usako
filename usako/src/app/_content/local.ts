@@ -36,9 +36,9 @@ export const annecyLanding: LocalLandingContent = {
   h1: "Création de site internet",
   h1Accent: "à Annecy",
   intro:
-    "Vous cherchez quelqu'un pour créer un site internet à Annecy — un vrai site, pas un thème WordPress habillé aux couleurs de votre marque ? Je conçois des sites Next.js sur mesure pour les indépendants, artisans et TPE de l'agglomération.",
+    "Vous cherchez quelqu'un pour créer un site internet à Annecy, un vrai site, pas un thème WordPress habillé aux couleurs de votre marque ? Je conçois des sites Next.js sur mesure pour les indépendants, artisans et TPE de l'agglomération.",
   pitch:
-    "Je suis Usako, créatrice web + IA basée à Sillingy, à quelques minutes d'Annecy. Un seul interlocuteur : design, développement, SEO de base et mise en ligne. Les échanges se font par message — que vous soyez dans l'agglo ou plus loin, à distance.",
+    "Je suis Usako, créatrice web + IA basée à Sillingy, à quelques minutes d'Annecy. Un seul interlocuteur : design, développement, SEO de base et mise en ligne. Les échanges se font par message, que vous soyez dans l'agglo ou plus loin, à distance.",
   whoTitle: "Pour qui, à Annecy",
   whoLead:
     "Un site sert d'abord à être trouvé, compris, et contacté. Autour du lac comme dans l'agglomération, le besoin est le même : une page claire, rapide, qui ressemble à votre activité.",
@@ -49,7 +49,7 @@ export const annecyLanding: LocalLandingContent = {
     },
     {
       title: "Artisans et commerces",
-      desc: "Présenter votre savoir-faire, vos horaires, votre zone d'intervention — et apparaître quand on cherche un pro à Annecy.",
+      desc: "Présenter votre savoir-faire, vos horaires, votre zone d'intervention, et apparaître quand on cherche un pro à Annecy.",
     },
     {
       title: "TPE et activités locales",
@@ -66,14 +66,14 @@ export const annecyLanding: LocalLandingContent = {
     },
     {
       title: "Créatrice web + IA",
-      desc: "J'imagine le design et le récit. L'IA m'aide à prototyper plus vite, tester et déployer — sans diluer la qualité.",
+      desc: "J'imagine le design et le récit. L'IA m'aide à prototyper plus vite, tester et déployer, sans diluer la qualité.",
     },
     {
       title: "Un interlocuteur, par message",
       desc: "Pas d'agence à trois étages. Vous m'écrivez, je reviens avec un prototype en 72 h, puis on avance par écrit.",
     },
   ],
-  areaTitle: "Annecy, l'agglo — et à distance",
+  areaTitle: "Annecy, l'agglo et à distance",
   areaLead:
     "La zone locale, c'est Annecy et les communes autour (Haute-Savoie). Si vous n'êtes pas dans l'agglo, on travaille de la même façon : entièrement à distance, en France ou plus loin si le projet s'y prête.",
   areas: [
@@ -89,7 +89,7 @@ export const annecyLanding: LocalLandingContent = {
   ],
   seoTitle: "Être trouvé à Annecy, pas seulement « avoir un site »",
   seoLead:
-    "Un site local utile dit clairement où vous intervenez, ce que vous faites, et comment vous joindre. C'est le socle du référencement — avant les astuces.",
+    "Un site local utile dit clairement où vous intervenez, ce que vous faites, et comment vous joindre. C'est le socle du référencement, avant les astuces.",
   seoItems: [
     {
       title: "Pages pensées pour Google",
@@ -133,17 +133,17 @@ export const sillingyLanding: LocalLandingContent = {
   path: "/creation-site-internet-sillingy",
   title: "Création de site internet à Sillingy",
   description:
-    "Créatrice web basée à Sillingy. Sites Next.js pour Sillingy, Annecy et l'agglo — et à distance en France. Vitrine, landing, e-commerce. Devis par message.",
+    "Créatrice web basée à Sillingy. Sites Next.js pour Sillingy, Annecy et l'agglo, et à distance en France. Vitrine, landing, e-commerce. Devis par message.",
   eyebrow: "Sillingy · agglo · à distance",
   h1: "Création de site internet",
   h1Accent: "à Sillingy",
   intro:
-    "Je vis et je travaille à Sillingy. Si vous cherchez une créatrice de site internet ici — ou dans les communes juste à côté — vous n'avez pas besoin d'une agence à Annecy ni d'un template WordPress vendu comme du sur-mesure.",
+    "Je vis et je travaille à Sillingy. Si vous cherchez une créatrice de site internet ici, ou dans les communes juste à côté, vous n'avez pas besoin d'une agence à Annecy ni d'un template WordPress vendu comme du sur-mesure.",
   pitch:
-    "Je conçois des sites Next.js pour les indépendants, artisans et petites structures de Sillingy, d'Annecy et de Haute-Savoie — et pour des clients à distance. Design, code, mise en ligne : un seul interlocuteur, par message, prototype en 72 h.",
+    "Je conçois des sites Next.js pour les indépendants, artisans et petites structures de Sillingy, d'Annecy et de Haute-Savoie, et pour des clients à distance. Design, code, mise en ligne : un seul interlocuteur, par message, prototype en 72 h.",
   whoTitle: "Pour les pros de Sillingy et des environs",
   whoLead:
-    "Beaucoup d'activités ici n'ont pas besoin d'un site « vitrine générique ». Elles ont besoin d'une page qui dit qui vous êtes, où vous intervenez, et comment vous écrire — sans jargon, sans usine à gaz.",
+    "Beaucoup d'activités ici n'ont pas besoin d'un site « vitrine générique ». Elles ont besoin d'une page qui dit qui vous êtes, où vous intervenez, et comment vous écrire, sans jargon, sans usine à gaz.",
   whoItems: [
     {
       title: "Auto-entrepreneurs et artisans",
@@ -160,7 +160,7 @@ export const sillingyLanding: LocalLandingContent = {
   ],
   whyTitle: "Une créatrice web à Sillingy, pas une usine à sites",
   whyLead:
-    "Je ne livre pas le même thème à tout le bassin annécien. Chaque projet est écrit pour vous — et vous repartez avec le code source.",
+    "Je ne livre pas le même thème à tout le bassin annécien. Chaque projet est écrit pour vous, et vous repartez avec le code source.",
   whyItems: [
     {
       title: "Basée ici, disponible par écrit",
@@ -175,7 +175,7 @@ export const sillingyLanding: LocalLandingContent = {
       desc: "L'intelligence artificielle m'aide à prototyper et à livrer plus tôt. Le regard sur le design et le texte reste le mien.",
     },
   ],
-  areaTitle: "Sillingy, les communes voisines — et à distance",
+  areaTitle: "Sillingy, les communes voisines et à distance",
   areaLead:
     "Sillingy, La Balme-de-Sillingy, Epagny, Poisy, Lovagny… et Annecy. La zone locale s'arrête à l'agglo / la Haute-Savoie. Au-delà, j'accompagne des clients entièrement à distance, en France ou plus loin si le projet s'y prête.",
   areas: [
@@ -215,7 +215,7 @@ export const sillingyLanding: LocalLandingContent = {
     {
       question: "Vous êtes bien basée à Sillingy ?",
       answer:
-        "Oui. L'activité est déclarée à Sillingy (micro-entreprise). La zone locale couvre Sillingy, Annecy et les alentours. J'accompagne aussi des clients remote, en France et au-delà si c'est pertinent — toujours par message.",
+        "Oui. L'activité est déclarée à Sillingy (micro-entreprise). La zone locale couvre Sillingy, Annecy et les alentours. J'accompagne aussi des clients remote, en France et au-delà si c'est pertinent, toujours par message.",
     },
     {
       question: "Je suis à La Balme ou à Epagny, ça change quelque chose ?",

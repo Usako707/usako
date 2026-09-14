@@ -8,16 +8,16 @@
 ## 1. Référence : le système PixelSecret à adapter
 
 Code source à lire dans l'autre repo `e:\Dev\Code\pixelsecret-history-clean\coloriage-api\` :
-- `services/banService.js` — **cœur** : cache mémoire (Map IP + tableau CIDR), refresh DB toutes les 5 min, `isBanned()`, `banIp()`, `unbanIp()`, `listBans()`, whitelist (defaults + `SECURITY_IP_WHITELIST` env). Bans permanents (is_permanent) ou expirables (24h par défaut, purge après 30j RGPD).
-- `middlewares/suspicionTracker.js` — **détection** : 
+- `services/banService.js`, **cœur** : cache mémoire (Map IP + tableau CIDR), refresh DB toutes les 5 min, `isBanned()`, `banIp()`, `unbanIp()`, `listBans()`, whitelist (defaults + `SECURITY_IP_WHITELIST` env). Bans permanents (is_permanent) ou expirables (24h par défaut, purge après 30j RGPD).
+- `middlewares/suspicionTracker.js`, **détection** : 
   - `CRITICAL_URL_PATTERNS` (`.env`, `.git/config`, `.git/HEAD`, `wp-login.php`, `wp-admin/`, `xmlrpc.php`, `phpinfo`, `phpmyadmin`, `.aws/credentials`...) → **ban PERMANENT immédiat** + 403
   - `IMMEDIATE_BAN_USER_AGENTS` (sqlmap, nikto, nmap, masscan, nuclei, gobuster, wpscan, ffuf...) → ban permanent immédiat
   - `SUSPICIOUS_URL_PATTERNS` / `SUSPICIOUS_USER_AGENTS` (python-requests, curl, go-http-client) → soft (5 hits/5min avant ban 24h)
   - `track404` : 20 x 404 en 5 min → ban 24h
-- `middlewares/banCheck.js` — `isBanned(ip)` → 403, + `getClientIp(req)` (à LIRE pour la logique exacte, pas encore lu)
-- `routes/adminSecurityRoutes.js` — API admin (liste + unban)
-- `utils/securityLogger.js` — log des events sécu
-- `migrations/20260605_create_banned_ips.sql` — schéma table `banned_ips` (id, ip VARCHAR(45), banned_at, expires_at, is_permanent, reason, source enum(auto/manual), banned_by, notes, UNIQUE ip)
+- `middlewares/banCheck.js`, `isBanned(ip)` → 403, + `getClientIp(req)` (à LIRE pour la logique exacte, pas encore lu)
+- `routes/adminSecurityRoutes.js`, API admin (liste + unban)
+- `utils/securityLogger.js`, log des events sécu
+- `migrations/20260605_create_banned_ips.sql`, schéma table `banned_ips` (id, ip VARCHAR(45), banned_at, expires_at, is_permanent, reason, source enum(auto/manual), banned_by, notes, UNIQUE ip)
 
 ---
 

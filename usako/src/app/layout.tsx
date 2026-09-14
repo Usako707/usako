@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: "/assets/img.png",
         width: 1200,
         height: 630,
-        alt: "Usako — création de sites web sur mesure à Annecy et Sillingy",
+        alt: "Usako, création de sites web sur mesure à Annecy et Sillingy",
       },
     ],
   },

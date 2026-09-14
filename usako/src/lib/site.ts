@@ -12,10 +12,10 @@ export const SITE_SIRET = "989 210 521 00013";
 export const HOME_TITLE =
   "Création de site internet Annecy & Sillingy | Usako";
 export const HOME_DESCRIPTION =
-  "Créatrice web + IA à Sillingy. Sites Next.js pour Annecy, l'agglo et la Haute-Savoie — et à distance en France. Vitrine, landing, e-commerce. Prototype en 72 h.";
+  "Créatrice web + IA à Sillingy. Sites Next.js pour Annecy, l'agglo et la Haute-Savoie, et à distance en France. Vitrine, landing, e-commerce. Prototype en 72 h.";
 
 export const SERVICE_AREA_VISIBLE =
-  "Sillingy, Annecy et alentours (Haute-Savoie) — aussi à distance";
+  "Sillingy, Annecy et alentours (Haute-Savoie), aussi à distance";
 
 function areaServedList() {
   return [
@@ -69,7 +69,7 @@ export function pageMetadata({
           url: "/assets/img.png",
           width: 1200,
           height: 630,
-          alt: "Usako — création de sites web sur mesure à Annecy et Sillingy",
+          alt: "Usako, création de sites web sur mesure à Annecy et Sillingy",
         },
       ],
     },

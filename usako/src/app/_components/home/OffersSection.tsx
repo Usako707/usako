@@ -20,7 +20,7 @@ export function OffersSection({ showIntro = true }: OffersSectionProps) {
           </h2>
           <p className="max-w-2xl text-slate-300/85">
             Je m'occupe de tout, du design au code, en travaillant uniquement
-            par message à votre rythme — depuis Sillingy, pour Annecy, l'agglo
+            par message à votre rythme, depuis Sillingy, pour Annecy, l'agglo
             et des clients à distance.
           </p>
           <Link

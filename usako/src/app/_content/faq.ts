@@ -17,7 +17,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Intervenez-vous à Annecy, Sillingy et à distance ?",
     answer:
-      "Oui. La zone locale, c'est Sillingy, Annecy et les alentours (agglomération / Haute-Savoie). J'accompagne aussi des clients à distance, en France et plus loin si le projet s'y prête. Tout se fait par message, à votre rythme — pas besoin de rendez-vous sur place.",
+      "Oui. La zone locale, c'est Sillingy, Annecy et les alentours (agglomération / Haute-Savoie). J'accompagne aussi des clients à distance, en France et plus loin si le projet s'y prête. Tout se fait par message, à votre rythme, pas besoin de rendez-vous sur place.",
   },
   {
     question: "Pourquoi pas d'appel téléphonique ?",
