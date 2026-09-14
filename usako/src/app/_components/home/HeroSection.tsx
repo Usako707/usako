@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
@@ -15,13 +13,14 @@ export function HeroSection() {
         </p>
         <div className="space-y-4">
           <h1 className="text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
-            Votre site web. <br />
+            Votre site web à Annecy.
+            <br />
             <span className="text-[#5ce1ff]">Sur mesure.</span>
           </h1>
           <p className="max-w-[520px] text-lg text-slate-300/80">
-            Je conçois et développe des expériences web qui racontent votre
-            histoire et performent, avec l'aide de l'IA pour aller plus vite,
-            sans compromis.
+            Créatrice web + IA à Sillingy. Sites Next.js pour Annecy,
+            l&apos;agglo et la Haute-Savoie — et à distance en France, plus
+            vite grâce à l&apos;IA, sans compromis sur le design.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
@@ -32,22 +31,16 @@ export function HeroSection() {
             Parlons de votre projet
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <a
-            href="#explorer"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("explorer")?.scrollIntoView({ behavior: "smooth" });
-              window.history.replaceState(null, "", "#tab=realisations");
-              window.dispatchEvent(new HashChangeEvent("hashchange"));
-            }}
+          <Link
+            href="/realisations"
             className="flex items-center gap-2 rounded-full border border-[#5ce1ff40] px-5 py-3 text-sm font-semibold text-[#d9f7ff] transition hover:border-[#5ce1ff66] hover:bg-[#5ce1ff14]"
           >
             Voir mes réalisations
-          </a>
+          </Link>
         </div>
         <div className="flex items-center gap-4 text-sm text-slate-300/80">
           <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-          <span>Sites Next.js optimisés · SEO · Animations subtiles</span>
+          <span>Sillingy · Annecy · agglo · à distance · Next.js</span>
         </div>
       </div>
 
@@ -57,7 +50,7 @@ export function HeroSection() {
           <div className="relative h-[420px] w-full">
             <Image
               src="/assets/img.png"
-              alt="Création web sur mesure par Usako"
+              alt="Création de site web sur mesure à Annecy et Sillingy par Usako"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               quality={100}

@@ -8,5 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/admin", "/admin/", "/soutien", "/api/"],
     },
     sitemap: "https://usako.fr/sitemap.xml",
+    host: "https://usako.fr",
   };
 }

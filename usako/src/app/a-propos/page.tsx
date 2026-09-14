@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "À propos - Usako",
+export const metadata = pageMetadata({
+  title: "À propos",
   description:
-    "Développeuse web freelance, je crée des sites sur mesure avec Next.js et React. Pas de templates, du code propre et pensé pour durer.",
-};
+    "Usako, créatrice web + IA à Sillingy. Sites Next.js pour Annecy, la Haute-Savoie et des clients à distance — pas de templates, du code propre pensé pour durer.",
+  path: "/a-propos",
+});
 
 export default function AProposPage() {
   return (
@@ -26,12 +27,18 @@ export default function AProposPage() {
           <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
             Je m'appelle Usako.
           </h1>
+          <p className="text-slate-300/70">
+            Créatrice web + IA, basée à Sillingy (Haute-Savoie) — aussi à
+            distance.
+          </p>
         </header>
 
         <div className="space-y-8 text-lg leading-relaxed text-slate-300/85">
           <p>
             Je crée des sites web sur mesure avec{" "}
-            <span className="text-white">Next.js et React</span>.
+            <span className="text-white">Next.js et React</span>, pour les
+            indépendants et entreprises d&apos;Annecy, de Sillingy et plus largement
+            de Haute-Savoie — et à distance partout ailleurs.
           </p>
 
           <p>
@@ -103,6 +110,21 @@ export default function AProposPage() {
         </div>
 
         <div className="space-y-3 text-center">
+          <p className="text-sm text-slate-300/70">
+            <Link
+              href="/creation-site-internet-annecy"
+              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
+            >
+              Création de site à Annecy
+            </Link>
+            {" · "}
+            <Link
+              href="/creation-site-internet-sillingy"
+              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
+            >
+              Création de site à Sillingy
+            </Link>
+          </p>
           <p className="text-lg text-white">
             Vous voulez qu'on discute de votre projet ?
           </p>

@@ -10,8 +10,16 @@ import { use } from "react";
 import Script from "next/script";
 
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { pageMetadata, SITE_EMAIL, SITE_LOCALITY, SITE_REGION } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Parlons de votre site internet à Annecy, Sillingy, en Haute-Savoie — ou à distance ailleurs en France. Réponse sous 24-48 h, uniquement par message.",
+  path: "/contact",
+});
 
 const TURNSTILE_SITE_KEY = "0x4AAAAAADUdIJoXXqfuQBZD";
 
@@ -76,8 +84,10 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               Parlons de votre prochain site.
             </h1>
             <p className="max-w-xl text-lg text-slate-300/80">
-              Partagez vos objectifs, vos délais et votre univers visuel. Je
-              reviens rapidement avec une proposition claire et structurée.
+              Projet à Annecy, à Sillingy, en Haute-Savoie — ou à distance
+              ailleurs en France ? Partagez vos objectifs, vos délais et votre
+              univers visuel. Je reviens rapidement avec une proposition
+              claire.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-slate-300/80">
@@ -226,7 +236,18 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                   <Mail className="mt-1 h-4 w-4 text-[#5ce1ff]" />
                   <div>
                     <div className="text-white">Contact</div>
-                    <div>Écrivez via le formulaire ci-contre.</div>
+                    <div>
+                      <a
+                        href={`mailto:${SITE_EMAIL}`}
+                        className="text-[#5ce1ff] transition hover:text-[#7fe7ff]"
+                      >
+                        {SITE_EMAIL}
+                      </a>
+                    </div>
+                    <div className="mt-1">
+                      {SITE_LOCALITY}, {SITE_REGION} — aussi à distance.
+                      Formulaire ci-contre.
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
