@@ -14,8 +14,8 @@ export function LocalAreaSection() {
             Création de site internet à Annecy et Sillingy
           </h2>
           <p className="text-slate-300/80">
-            Je suis basée à Sillingy. J'accompagne les indépendants, artisans
-            et TPE d'Annecy, de l'agglomération et du reste de la Haute-Savoie
+            Je suis basée à Sillingy. J&apos;accompagne les indépendants, artisans
+            et TPE d&apos;Annecy, de l&apos;agglomération et du reste de la Haute-Savoie
             — par message, avec un prototype en 72 h.
           </p>
         </div>

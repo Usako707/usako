@@ -19,8 +19,8 @@ export function HeroSection() {
           </h1>
           <p className="max-w-[520px] text-lg text-slate-300/80">
             Créatrice web + IA à Sillingy. Je conçois des sites Next.js pour
-            les indépendants et entreprises d'Annecy et de Haute-Savoie —
-            plus vite grâce à l'IA, sans compromis sur le design.
+            les indépendants et entreprises d&apos;Annecy et de Haute-Savoie —
+            plus vite grâce à l&apos;IA, sans compromis sur le design.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">

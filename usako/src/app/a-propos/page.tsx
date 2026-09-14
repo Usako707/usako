@@ -36,7 +36,7 @@ export default function AProposPage() {
           <p>
             Je crée des sites web sur mesure avec{" "}
             <span className="text-white">Next.js et React</span>, pour les
-            indépendants et entreprises d'Annecy, de Sillingy et plus largement
+            indépendants et entreprises d&apos;Annecy, de Sillingy et plus largement
             de Haute-Savoie — et à distance partout ailleurs.
           </p>
 

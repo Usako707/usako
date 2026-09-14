@@ -212,7 +212,7 @@ export function LocalLanding({ content }: { content: LocalLandingContent }) {
               questions
             </p>
             <h2 className="mt-2 text-2xl font-semibold text-white">
-              Avant de m'écrire
+              Avant de m&apos;écrire
             </h2>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.02] px-6">

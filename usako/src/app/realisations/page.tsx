@@ -87,7 +87,7 @@ export default async function RealisationsPage() {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center bg-white/[0.02] text-slate-500">
-                        Pas d'image
+                        Pas d&apos;image
                       </div>
                     )}
                   </div>
