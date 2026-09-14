@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "À propos",
   description:
-    "Usako, créatrice web + IA à Sillingy. Sites Next.js sur mesure pour Annecy et la Haute-Savoie — pas de templates, du code propre pensé pour durer.",
+    "Usako, créatrice web + IA à Sillingy. Sites Next.js pour Annecy, la Haute-Savoie et des clients à distance — pas de templates, du code propre pensé pour durer.",
   path: "/a-propos",
 });
 
@@ -28,7 +28,8 @@ export default function AProposPage() {
             Je m'appelle Usako.
           </h1>
           <p className="text-slate-300/70">
-            Créatrice web + IA, basée à Sillingy (Haute-Savoie).
+            Créatrice web + IA, basée à Sillingy (Haute-Savoie) — aussi à
+            distance.
           </p>
         </header>
 

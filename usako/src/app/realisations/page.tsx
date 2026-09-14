@@ -10,7 +10,7 @@ import { getVisibleWorks } from "@/lib/works";
 export const metadata = pageMetadata({
   title: "Réalisations",
   description:
-    "Sites web conçus par Usako : design sur mesure, Next.js et SEO. Projets pour des marques et indépendants, depuis Sillingy en Haute-Savoie.",
+    "Sites web conçus par Usako depuis Sillingy : Next.js et design sur mesure. Projets à Annecy, en Haute-Savoie, et à distance.",
   path: "/realisations",
 });
 

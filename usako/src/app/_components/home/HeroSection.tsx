@@ -18,9 +18,9 @@ export function HeroSection() {
             <span className="text-[#5ce1ff]">Sur mesure.</span>
           </h1>
           <p className="max-w-[520px] text-lg text-slate-300/80">
-            Créatrice web + IA à Sillingy. Je conçois des sites Next.js pour
-            les indépendants et entreprises d&apos;Annecy et de Haute-Savoie —
-            plus vite grâce à l&apos;IA, sans compromis sur le design.
+            Créatrice web + IA à Sillingy. Sites Next.js pour Annecy,
+            l&apos;agglo et la Haute-Savoie — et à distance en France, plus
+            vite grâce à l&apos;IA, sans compromis sur le design.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
@@ -40,7 +40,7 @@ export function HeroSection() {
         </div>
         <div className="flex items-center gap-4 text-sm text-slate-300/80">
           <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-          <span>Sillingy · Annecy · Haute-Savoie · Next.js · SEO</span>
+          <span>Sillingy · Annecy · agglo · à distance · Next.js</span>
         </div>
       </div>
 

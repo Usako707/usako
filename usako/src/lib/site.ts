@@ -12,7 +12,28 @@ export const SITE_SIRET = "989 210 521 00013";
 export const HOME_TITLE =
   "Création de site internet Annecy & Sillingy | Usako";
 export const HOME_DESCRIPTION =
-  "Créatrice web + IA à Sillingy. Sites Next.js sur mesure pour les entreprises d'Annecy et de Haute-Savoie : vitrine, landing, e-commerce. Prototype en 72 h.";
+  "Créatrice web + IA à Sillingy. Sites Next.js pour Annecy, l'agglo et la Haute-Savoie — et à distance en France. Vitrine, landing, e-commerce. Prototype en 72 h.";
+
+export const SERVICE_AREA_VISIBLE =
+  "Sillingy, Annecy et alentours (Haute-Savoie) — aussi à distance";
+
+function areaServedList() {
+  return [
+    { "@type": "City", name: "Sillingy" },
+    { "@type": "City", name: "Annecy" },
+    { "@type": "AdministrativeArea", name: "Haute-Savoie" },
+    { "@type": "Country", name: "France" },
+  ];
+}
+
+function remoteServiceChannel() {
+  return {
+    "@type": "ServiceChannel",
+    name: "Accompagnement à distance",
+    serviceUrl: `${SITE_URL}/contact`,
+    availableLanguage: ["French"],
+  };
+}
 
 type PageMetaInput = {
   title: string;
@@ -84,11 +105,8 @@ export function professionalServiceJsonLd() {
       addressRegion: SITE_REGION,
       addressCountry: SITE_COUNTRY,
     },
-    areaServed: [
-      { "@type": "City", name: "Annecy" },
-      { "@type": "City", name: "Sillingy" },
-      { "@type": "AdministrativeArea", name: "Haute-Savoie" },
-    ],
+    areaServed: areaServedList(),
+    availableChannel: remoteServiceChannel(),
     founder: {
       "@type": "Person",
       name: SITE_LEGAL_NAME,
@@ -171,7 +189,13 @@ export function serviceJsonLd({
     description,
     url: `${SITE_URL}${path}`,
     provider: { "@id": `${SITE_URL}/#business` },
-    areaServed: { "@type": "City", name: city },
+    areaServed: [
+      { "@type": "City", name: city },
+      ...areaServedList().filter(
+        (place) => place["@type"] !== "City" || place.name !== city,
+      ),
+    ],
+    availableChannel: remoteServiceChannel(),
     serviceType: "Création de site internet",
   };
 }

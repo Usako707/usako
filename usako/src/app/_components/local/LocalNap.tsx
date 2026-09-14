@@ -1,10 +1,10 @@
 import Link from "next/link";
 import {
+  SERVICE_AREA_VISIBLE,
   SITE_EMAIL,
   SITE_LEGAL_NAME,
   SITE_LOCALITY,
   SITE_NAME,
-  SITE_REGION,
 } from "@/lib/site";
 
 export function LocalNap() {
@@ -23,9 +23,7 @@ export function LocalNap() {
         </div>
         <div>
           <dt className="text-slate-400">Zone</dt>
-          <dd className="text-white">
-            {SITE_LOCALITY}, {SITE_REGION} — Annecy et alentours
-          </dd>
+          <dd className="text-white">{SERVICE_AREA_VISIBLE}</dd>
         </div>
         <div>
           <dt className="text-slate-400">Email</dt>

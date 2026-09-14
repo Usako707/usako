@@ -8,15 +8,16 @@ export function LocalAreaSection() {
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-300/80">
             <MapPin className="h-3.5 w-3.5 text-[#5ce1ff]" />
-            Haute-Savoie
+            locale + à distance
           </p>
           <h2 className="text-2xl font-semibold text-white sm:text-3xl">
             Création de site internet à Annecy et Sillingy
           </h2>
           <p className="text-slate-300/80">
-            Je suis basée à Sillingy. J&apos;accompagne les indépendants, artisans
-            et TPE d&apos;Annecy, de l&apos;agglomération et du reste de la Haute-Savoie
-            — par message, avec un prototype en 72 h.
+            Basée à Sillingy. J&apos;accompagne les indépendants et TPE
+            d&apos;Annecy, de l&apos;agglo et de Haute-Savoie — et des clients
+            à distance, en France ou plus loin si le projet s&apos;y prête.
+            Tout se fait par message, prototype en 72 h.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

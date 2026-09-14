@@ -15,9 +15,9 @@ export const faqs: FaqItem[] = [
       "Un prototype est livré en 72 h. Pour un site complet, comptez 1 à 3 semaines selon la complexité (landing page, site vitrine ou e-commerce). Les délais exacts sont définis ensemble au démarrage du projet.",
   },
   {
-    question: "Intervenez-vous à Annecy, Sillingy et en Haute-Savoie ?",
+    question: "Intervenez-vous à Annecy, Sillingy et à distance ?",
     answer:
-      "Oui. Je suis basée à Sillingy et je conçois des sites pour les indépendants, artisans et TPE d'Annecy, de Sillingy et plus largement de Haute-Savoie. Les échanges se font uniquement par message, à votre rythme — pas besoin de bloquer un créneau sur place.",
+      "Oui. La zone locale, c'est Sillingy, Annecy et les alentours (agglomération / Haute-Savoie). J'accompagne aussi des clients à distance, en France et plus loin si le projet s'y prête. Tout se fait par message, à votre rythme — pas besoin de rendez-vous sur place.",
   },
   {
     question: "Pourquoi pas d'appel téléphonique ?",

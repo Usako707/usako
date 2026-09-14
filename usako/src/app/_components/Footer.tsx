@@ -10,7 +10,8 @@ export function Footer() {
           <div className="space-y-2 text-sm text-slate-300/70">
             <p className="font-semibold text-white">{SITE_NAME}</p>
             <p>
-              Créatrice web + IA · {SITE_LOCALITY}, {SITE_REGION}
+              Créatrice web + IA · {SITE_LOCALITY}, {SITE_REGION} · Annecy et
+              alentours · à distance
             </p>
             <a
               href={`mailto:${SITE_EMAIL}`}
