@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Script from "next/script";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   Elements,
@@ -8,7 +9,7 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
-import { Heart } from "lucide-react";
+import { Receipt } from "lucide-react";
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
 
 const stripePromise = loadStripe(
@@ -72,7 +73,10 @@ function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
   );
 }
 
-export default function SoutienPage() {
+// Meme cle publique que le formulaire de contact.
+const TURNSTILE_SITE_KEY = "0x4AAAAAADUdIJoXXqfuQBZD";
+
+export default function PaiementPage() {
   const [amount, setAmount] = useState("");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
@@ -82,6 +86,38 @@ export default function SoutienPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  // Lien de paiement a usage unique. Le jeton seul circule dans l'URL : le
+  // libelle facture est lu en base par /api/payment-link, jamais transmis par
+  // le client. On lit window.location plutot que useSearchParams pour eviter
+  // d'avoir a envelopper la page dans un Suspense.
+  const [linkRef, setLinkRef] = useState("");
+  const [linkLabel, setLinkLabel] = useState<string | null>(null);
+  const [linkClientName, setLinkClientName] = useState<string | null>(null);
+  const [linkFixedAmount, setLinkFixedAmount] = useState<number | null>(null);
+  const [linkError, setLinkError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref")?.trim();
+    if (!ref) return;
+    setLinkRef(ref);
+
+    fetch("/api/payment-link?ref=" + encodeURIComponent(ref))
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          setLinkError(data.error || "Ce lien n'est plus valable.");
+          return;
+        }
+        setLinkLabel(data.description);
+        setLinkClientName(data.clientName ?? null);
+        if (typeof data.amount === "number") {
+          setLinkFixedAmount(data.amount);
+          setAmount((data.amount / 100).toString());
+        }
+      })
+      .catch(() => setLinkError("Impossible de verifier ce lien."));
+  }, []);
 
   const presets = [5, 10, 25, 50];
 
@@ -96,13 +132,34 @@ export default function SoutienPage() {
       return;
     }
 
+    // Turnstile injecte un champ cache dans le DOM. Comme on envoie du JSON et
+    // non un FormData, il faut aller le chercher explicitement, contrairement
+    // au formulaire de contact qui poste en natif.
+    const turnstileToken = (
+      document.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null
+    )?.value;
+
+    if (!turnstileToken) {
+      setError("Verification anti-bot en cours, reessayez dans un instant.");
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: value, email, fullName, company, address }),
+      body: JSON.stringify({
+        amount: value,
+        email,
+        fullName,
+        company,
+        address,
+        ref: linkRef || undefined,
+        turnstileToken,
+      }),
     });
 
     const data = await res.json();
@@ -126,25 +183,49 @@ export default function SoutienPage() {
       <main className="mx-auto mt-14 max-w-lg space-y-10">
         {success && (
           <div className="rounded-2xl border border-[#5ce1ff55] bg-[#5ce1ff12] px-5 py-4 text-sm text-[#d9f7ff]">
-            Merci beaucoup pour votre soutien !
+            Merci, votre paiement est bien enregistré.
           </div>
         )}
 
         <div className="space-y-4 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#5ce1ff40] bg-[#5ce1ff14] text-[#5ce1ff]">
-            <Heart className="h-7 w-7" />
+            <Receipt className="h-7 w-7" />
           </div>
-          <h1 className="text-3xl font-semibold text-white">Soutien libre</h1>
+          <h1 className="text-3xl font-semibold text-white">
+            Règlement de prestation
+          </h1>
           <p className="text-slate-300/80">
-            Vous donnez ce que vous pouvez, je fais de mon mieux.
+            Indiquez le montant convenu et vos coordonnées de facturation. Vous
+            recevrez votre facture par e-mail.
           </p>
+
+          {linkError && (
+            <p className="mx-auto mt-4 max-w-md rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              {linkError}
+            </p>
+          )}
+
+          {linkLabel && (
+            <div className="mx-auto mt-4 max-w-md rounded-2xl border border-[#5ce1ff33] bg-[#5ce1ff0d] px-4 py-3 text-left">
+              <p className="text-xs uppercase tracking-wide text-slate-400">
+                Prestation
+              </p>
+              <p className="text-sm font-medium text-white">{linkLabel}</p>
+              {linkClientName && (
+                <p className="mt-1 text-xs text-slate-400">
+                  Pour {linkClientName}
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="glass-card space-y-6 rounded-3xl border border-white/10 p-6 shadow-xl shadow-black/30 sm:p-8">
           {!clientSecret && !success && (
             <>
-              <div className="flex flex-wrap justify-center gap-3">
-                {presets.map((preset) => (
+              {linkFixedAmount === null && (
+                <div className="flex flex-wrap justify-center gap-3">
+                  {presets.map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -160,12 +241,15 @@ export default function SoutienPage() {
                   >
                     {preset} €
                   </button>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
 
               <div className="space-y-2">
                 <label className="text-sm text-slate-300">
-                  Ou saisissez un montant libre
+                  {linkFixedAmount === null
+                    ? "Ou saisissez un montant libre"
+                    : "Montant a regler"}
                 </label>
                 <div className="relative">
                   <input
@@ -173,6 +257,7 @@ export default function SoutienPage() {
                     min="1"
                     step="0.01"
                     placeholder="0.00"
+                    readOnly={linkFixedAmount !== null}
                     value={amount}
                     onChange={(e) => {
                       setAmount(e.target.value);
@@ -246,6 +331,12 @@ export default function SoutienPage() {
                 />
               </div>
 
+              <div
+                className="cf-turnstile flex justify-center"
+                data-sitekey={TURNSTILE_SITE_KEY}
+                data-theme="dark"
+              />
+
               {error && <p className="text-sm text-rose-400">{error}</p>}
 
               <button
@@ -258,6 +349,11 @@ export default function SoutienPage() {
               </button>
             </>
           )}
+
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            strategy="lazyOnload"
+          />
 
           {clientSecret && !success && (
             <Elements

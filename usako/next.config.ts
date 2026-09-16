@@ -31,6 +31,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // L'ancienne page /soutien est devenue /paiement. Les liens de paiement deja
+  // envoyes a des clients pointent encore vers /soutien : Next transmet la
+  // query string automatiquement, donc le jeton ?ref= est conserve.
+  async redirects() {
+    return [
+      {
+        source: "/soutien",
+        destination: "/paiement",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

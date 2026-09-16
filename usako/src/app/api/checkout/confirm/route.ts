@@ -24,6 +24,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Payment not succeeded" }, { status: 400 });
   }
 
+  // Consommation du lien de paiement, s'il y en a un.
+  // L'updateMany conditionnel est atomique : meme si deux paiements aboutissaient
+  // en meme temps sur le meme lien, un seul le marquerait comme utilise.
+  // On poursuit dans tous les cas : l'argent est encaisse, la facture est due.
+  const paymentLinkToken = paymentIntent.metadata.paymentLinkToken || "";
+  if (paymentLinkToken) {
+    await prisma.paymentLink.updateMany({
+      where: { token: paymentLinkToken, usedAt: null },
+      data: { usedAt: new Date(), usedByIntent: paymentIntent.id },
+    });
+  }
+
   const email = paymentIntent.receipt_email ?? "";
   const fullName = paymentIntent.metadata.fullName || null;
   const company = paymentIntent.metadata.company || null;
@@ -53,7 +65,8 @@ export async function POST(request: NextRequest) {
     update: {},
     create: {
       amount: paymentIntent.amount,
-      description: paymentIntent.description ?? "Soutien libre",
+      description:
+        paymentIntent.description ?? "Prestation de développement web",
       stripePaymentId: paymentIntent.id,
       email,
       clientId: client.id,
@@ -111,7 +124,7 @@ export async function POST(request: NextRequest) {
         subject: `Facture ${invoice.number} - Usako`,
         html: `
           <div style="font-family: sans-serif; color: #333;">
-            <h2>Merci pour votre soutien !</h2>
+            <h2>Votre facture</h2>
             <p>Bonjour${safeName ? ` ${safeName}` : ""},</p>
             <p>Veuillez trouver ci-joint votre facture <strong>${safeNumber}</strong>
             d'un montant de <strong>${safeAmount} €</strong>.</p>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { prisma } from "../../../lib/prisma";
 
 export const runtime = "nodejs";
 
@@ -77,18 +78,46 @@ export async function POST(request: NextRequest) {
     company?: string;
     address?: string;
     turnstileToken?: string;
+    ref?: string;
   };
 
-  const amount = Number(body.amount);
+  const requestedAmount = Number(body.amount);
   const email = trim(body.email);
   const fullName = trim(body.fullName);
   const company = trim(body.company);
   const address = trim(body.address, MAX_FIELD_LENGTH * 2);
 
+  // Lien de paiement a usage unique : la description de la facture vient de la
+  // base, jamais de la requete. Sans cela, n'importe qui pourrait faire emettre
+  // une facture a l'en-tete d'Usako portant un libelle arbitraire.
+  const ref = trim(body.ref, 64);
+  let linkDescription: string | null = null;
+  let imposedAmountCents: number | null = null;
+
+  if (ref) {
+    const link = await prisma.paymentLink.findUnique({ where: { token: ref } });
+
+    if (!link) {
+      return NextResponse.json({ error: "Ce lien n'existe pas." }, { status: 404 });
+    }
+    if (link.usedAt) {
+      return NextResponse.json({ error: "Ce lien a deja ete utilise." }, { status: 410 });
+    }
+    if (link.expiresAt && link.expiresAt.getTime() < Date.now()) {
+      return NextResponse.json({ error: "Ce lien a expire." }, { status: 410 });
+    }
+
+    linkDescription = link.description;
+    imposedAmountCents = link.amount;
+  }
+
+  // Un lien peut imposer son montant ; sinon le client choisit librement.
+  const amountCents = imposedAmountCents ?? Math.round(requestedAmount * 100);
+
   if (
-    !Number.isFinite(amount) ||
-    amount < MIN_AMOUNT_EUR ||
-    amount > MAX_AMOUNT_EUR
+    !Number.isFinite(amountCents) ||
+    amountCents < MIN_AMOUNT_EUR * 100 ||
+    amountCents > MAX_AMOUNT_EUR * 100
   ) {
     return NextResponse.json(
       {
@@ -133,15 +162,17 @@ export async function POST(request: NextRequest) {
   }
 
   const paymentIntent = await stripe.paymentIntents.create({
-    amount: Math.round(amount * 100),
+    amount: amountCents,
     currency: "eur",
     customer: customer.id,
-    description: "Soutien libre - Usako",
+    description: linkDescription ?? "Prestation Usako",
     receipt_email: email,
     metadata: {
       fullName,
       company,
       address,
+      // Repris par /api/checkout/confirm pour marquer le lien consomme.
+      paymentLinkToken: ref,
     },
   });
 

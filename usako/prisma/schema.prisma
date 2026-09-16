@@ -54,18 +54,18 @@ model Client {
 }
 
 model Project {
-  id          Int           @id @default(autoincrement())
-  title       String
-  slug        String        @unique
-  summary     String?
-  status      ProjectStatus @default(DRAFT)
-  owner       User          @relation(fields: [ownerId], references: [id])
-  ownerId     Int
-  client      Client?       @relation(fields: [clientId], references: [id])
-  clientId    Int?
-  invoices    Invoice[]
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id        Int           @id @default(autoincrement())
+  title     String
+  slug      String        @unique
+  summary   String?
+  status    ProjectStatus @default(DRAFT)
+  owner     User          @relation(fields: [ownerId], references: [id])
+  ownerId   Int
+  client    Client?       @relation(fields: [clientId], references: [id])
+  clientId  Int?
+  invoices  Invoice[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 }
 
 model Invoice {
@@ -88,7 +88,7 @@ model Work {
   brand       String
   title       String
   description String
-  tags        String   // comma-separated: "Design,Dev,IA"
+  tags        String // comma-separated: "Design,Dev,IA"
   imageSrc    String?
   link        String?
   position    Int      @default(0)
@@ -106,4 +106,31 @@ model Payment {
   client          Client?  @relation(fields: [clientId], references: [id])
   clientId        Int?
   createdAt       DateTime @default(now())
+}
+
+/// Lien de paiement a usage unique.
+///
+/// Permet de facturer une prestation a prix libre sans que le libelle transite
+/// par l'URL : seul un jeton aleatoire circule, la description est lue en base.
+/// Sans cela, n'importe qui pourrait declencher l'emission d'une facture a
+/// l'en-tete d'Usako portant un texte arbitraire.
+model PaymentLink {
+  id           Int       @id @default(autoincrement())
+  /// Jeton aleatoire present dans l'URL. Jamais devinable.
+  token        String    @unique
+  /// Libelle repris tel quel sur la facture.
+  description  String
+  /// Facultatif, affiche sur la page de paiement pour rassurer le client.
+  clientName   String?
+  /// En centimes. null = le client choisit librement son montant.
+  amount       Int?
+  /// Renseigne au premier paiement confirme : le lien devient inutilisable.
+  usedAt       DateTime?
+  /// PaymentIntent Stripe ayant consomme le lien, pour tracabilite.
+  usedByIntent String?   @unique
+  /// Au-dela, le lien ne fonctionne plus meme s'il n'a jamais servi.
+  expiresAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([usedAt])
 }

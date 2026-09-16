@@ -81,6 +81,12 @@ export default async function AdminPage() {
               + Facture
             </Link>
             <Link
+              href="/admin/payment-links"
+              className="rounded-full border border-[#5ce1ff66] px-4 py-2 text-sm text-[#5ce1ff] transition hover:bg-[#5ce1ff14]"
+            >
+              Liens de paiement
+            </Link>
+            <Link
               href="/"
               className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:border-white/20"
             >
@@ -165,7 +171,7 @@ export default async function AdminPage() {
                             </td>
                             <td className="px-4 py-3">{client.email}</td>
                             <td className="px-4 py-3">
-                              {client.company || "—"}
+                              {client.company || "-"}
                             </td>
                             <td className="px-4 py-3">
                               {client._count.projects}
@@ -218,10 +224,10 @@ export default async function AdminPage() {
                             <td className="px-4 py-3">
                               {project.client?.name ||
                                 project.client?.email ||
-                                "—"}
+                                "-"}
                             </td>
                             <td className="px-4 py-3 text-slate-300/70">
-                              {project.summary || "—"}
+                              {project.summary || "-"}
                             </td>
                             <td className="px-4 py-3">
                               <ProjectStatusSelect
@@ -314,7 +320,7 @@ export default async function AdminPage() {
                                   ↗
                                 </a>
                               ) : (
-                                "—"
+                                "-"
                               )}
                             </td>
                           </tr>
@@ -364,7 +370,7 @@ export default async function AdminPage() {
                                   {payment.client?.name || payment.email}
                                 </Link>
                               ) : (
-                                "—"
+                                "-"
                               )}
                             </td>
                             <td className="px-4 py-3 text-slate-300/70">

@@ -5,7 +5,6 @@ import { LocalNap } from "@/app/_components/local/LocalNap";
 import { JsonLd } from "@/app/_components/JsonLd";
 import { PageShell } from "@/app/_components/PageShell";
 import type { LocalLandingContent } from "@/app/_content/local";
-import { localOffers } from "@/app/_content/local";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -140,36 +139,26 @@ export function LocalLanding({ content }: { content: LocalLandingContent }) {
               Landing, vitrine ou e-commerce
             </h2>
             <p className="mt-3 max-w-2xl text-slate-300/80">
-              Les mêmes formats que sur le reste du site, adaptés à votre
-              activité à {content.city} et autour.
+              Trois formats, selon ce que votre activité à {content.city} a
+              besoin de montrer et de vendre. Ce qui est inclus et les tarifs
+              sont détaillés sur une seule page.
             </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {localOffers.map((plan) => (
-              <div
-                key={plan.name}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+          <div className="flex flex-wrap gap-3">
+            {["Landing page", "Site vitrine", "E-commerce"].map((format) => (
+              <span
+                key={format}
+                className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-200"
               >
-                <div className="text-sm text-slate-300">{plan.name}</div>
-                <div className="mt-2 text-2xl font-semibold text-white">
-                  {plan.price}
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-slate-300/85">
-                  {plan.items.slice(0, 3).map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#5ce1ff]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                {format}
+              </span>
             ))}
           </div>
           <Link
             href="/offres"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#5ce1ff] transition hover:text-[#7fe7ff]"
           >
-            Détail des offres et packs support
+            Voir les offres, les tarifs et les packs support
             <ArrowRight className="h-4 w-4" />
           </Link>
         </section>

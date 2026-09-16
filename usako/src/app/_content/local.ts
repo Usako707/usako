@@ -1,5 +1,3 @@
-import { plans } from "@/app/_content/home";
-
 export type LocalLandingContent = {
   city: string;
   path: string;
@@ -229,5 +227,3 @@ export const sillingyLanding: LocalLandingContent = {
     },
   ],
 };
-
-export const localOffers = plans;

@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
 
     finalClientId = payment.clientId!;
     finalAmount = payment.amount;
-    finalDescription = payment.description || "Soutien libre";
+    finalDescription = payment.description || "Prestation de développement web";
     paidAt = payment.createdAt;
   }
 

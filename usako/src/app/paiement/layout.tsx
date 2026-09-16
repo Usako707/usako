@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function SoutienLayout({
+export default function PaiementLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/admin/", "/soutien", "/api/"],
+      disallow: ["/admin", "/admin/", "/paiement", "/soutien", "/api/"],
     },
     sitemap: "https://usako.fr/sitemap.xml",
     host: "https://usako.fr",
