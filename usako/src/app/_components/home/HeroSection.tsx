@@ -53,8 +53,7 @@ export function HeroSection() {
               alt="Création de site web sur mesure à Annecy et Sillingy par Usako"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              quality={100}
-              unoptimized
+              quality={85}
               className="object-cover"
               priority
             />
@@ -73,9 +72,9 @@ export function HeroSection() {
               <p className="text-xs uppercase tracking-[0.2em] text-slate-300">
                 Création
               </p>
-              <h3 className="mt-2 text-lg font-semibold text-white">
+              <p className="mt-2 text-lg font-semibold text-white">
                 Vision humaine
-              </h3>
+              </p>
               <p className="mt-1 text-sm text-slate-300/85">
                 Storytelling, design émotionnel, cohérence éditoriale.
               </p>
@@ -84,9 +83,9 @@ export function HeroSection() {
               <p className="text-xs uppercase tracking-[0.2em] text-slate-300">
                 Outil
               </p>
-              <h3 className="mt-2 text-lg font-semibold text-white">
+              <p className="mt-2 text-lg font-semibold text-white">
                 Intelligence artificielle
-              </h3>
+              </p>
               <p className="mt-1 text-sm text-slate-300/85">
                 Performance, accessibilité, QA automatisée, déploiement.
               </p>
