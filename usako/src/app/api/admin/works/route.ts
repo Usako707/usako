@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "../../../../lib/prisma";
 import { isAuthenticated } from "../../../../lib/auth";
+
+// La page /realisations est generee puis gardee en cache (revalidate = 3600).
+// Sans cet appel, une realisation publiee ici n'apparaitrait sur le site
+// public qu'au bout d'une heure. L'accueil, lui, lit /api/works cote
+// navigateur, il est toujours a jour.
+function regenererRealisations() {
+  revalidatePath("/realisations");
+}
 
 export const runtime = "nodejs";
 
@@ -49,6 +58,7 @@ export async function POST(request: NextRequest) {
     },
   });
 
+  regenererRealisations();
   return NextResponse.json(work);
 }
 
@@ -74,6 +84,7 @@ export async function PATCH(request: NextRequest) {
     data,
   });
 
+  regenererRealisations();
   return NextResponse.json(work);
 }
 
@@ -85,5 +96,6 @@ export async function DELETE(request: NextRequest) {
   const { id } = (await request.json()) as { id: number };
   await prisma.work.delete({ where: { id } });
 
+  regenererRealisations();
   return NextResponse.json({ ok: true });
 }
