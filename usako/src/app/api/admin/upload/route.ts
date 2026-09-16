@@ -3,6 +3,7 @@ import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
 import { isAuthenticated } from "../../../../lib/auth";
+import { dossierUploads, PREFIXE_PUBLIC } from "../../../../lib/uploads";
 
 export const runtime = "nodejs";
 
@@ -69,11 +70,14 @@ export async function POST(request: NextRequest) {
   const random = crypto.randomBytes(6).toString("hex");
   const filename = `work-${Date.now()}-${random}${ext}`;
 
-  const uploadDir = path.join(process.cwd(), "public", "assets", "uploads");
+  // Hors de public/ et hors du depot : Next ne sert pas un fichier ajoute
+  // dans public/ apres le build, et chaque deploiement reconstruit le depot.
+  // Voir lib/uploads.ts. L'URL publique, elle, ne change pas.
+  const uploadDir = dossierUploads();
   await mkdir(uploadDir, { recursive: true });
 
   const filePath = path.join(uploadDir, filename);
   await writeFile(filePath, buffer);
 
-  return NextResponse.json({ url: `/assets/uploads/${filename}` });
+  return NextResponse.json({ url: `${PREFIXE_PUBLIC}/${filename}` });
 }
