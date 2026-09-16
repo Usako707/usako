@@ -8,11 +8,12 @@ export function AdminLink() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    // Check if admin cookie exists by trying to access an admin endpoint
-    fetch("/api/admin/clients", { method: "GET" })
-      .then((r) => {
-        if (r.ok) setIsAdmin(true);
-      })
+    // Route dediee qui repond toujours 200. Interroger une vraie route
+    // d'administration renverrait 401 aux visiteurs, ce qui inscrit une erreur
+    // dans leur console a chaque page.
+    fetch("/api/admin/session")
+      .then((r) => (r.ok ? r.json() : { admin: false }))
+      .then((data) => setIsAdmin(Boolean(data.admin)))
       .catch(() => {});
   }, []);
 
