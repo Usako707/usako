@@ -32,10 +32,15 @@ export default function MentionsLegalesPage() {
             <p>Nom : <span className="text-white">Usako Bourdon</span></p>
             <p>Statut : Micro-entrepreneur</p>
             <p>SIRET : <span className="text-white">989 210 521 00013</span></p>
-            <p>Adresse : <span className="text-white">Sillingy, Haute-Savoie, France</span></p>
+            <p>Adresse : <span className="text-white">80 allée des Éperons, 74330 Sillingy, France</span></p>
+            <p>Téléphone : <span className="text-white">06 32 67 40 79</span></p>
             <p>
               Email :{" "}
               <span className="text-white">contact@usako.fr</span>
+            </p>
+            <p className="pt-2 text-slate-300/70">
+              Les échanges se font de préférence par écrit, à
+              contact@usako.fr.
             </p>
           </div>
         </section>
