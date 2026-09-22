@@ -70,6 +70,17 @@ export const plans: HomePlan[] = [
       "Support 30 jours inclus",
     ],
   },
+  {
+    name: "Application métier",
+    price: "À partir de 6 000 €",
+    items: [
+      "Back-office et espaces clients sécurisés",
+      "Logique métier sur mesure, adaptée à vos process",
+      "Connexion à vos outils existants, API et exports",
+      "Code source livré, il vous appartient",
+      "Accompagnement à la prise en main",
+    ],
+  },
 ];
 
 export type HomeSupportPlan = {
