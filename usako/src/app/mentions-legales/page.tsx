@@ -43,9 +43,9 @@ export default function MentionsLegalesPage() {
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-white">Hébergement</h2>
           <div className="text-sm leading-relaxed text-slate-300/85">
-            <p>Hébergeur : <span className="text-white">o2switch</span></p>
-            <p>Adresse : <span className="text-white">222 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France</span></p>
-            <p>Site web : <span className="text-white">https://www.o2switch.fr</span></p>
+            <p>Hébergeur : <span className="text-white">Infomaniak Network SA</span></p>
+            <p>Adresse : <span className="text-white">Avenue de la Praille 26, 1227 Carouge, Genève, Suisse</span></p>
+            <p>Site web : <span className="text-white">https://www.infomaniak.com</span></p>
           </div>
         </section>
 
