@@ -101,20 +101,6 @@ export default function Home() {
             >
               Réalisations
             </Link>
-            {" · "}
-            <Link
-              href="/creation-site-internet-annecy"
-              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
-            >
-              Annecy
-            </Link>
-            {" · "}
-            <Link
-              href="/creation-site-internet-sillingy"
-              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
-            >
-              Sillingy
-            </Link>
           </p>
         </section>
       </main>

@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
-// Barriere par defaut sur tout /admin : sans jeton valide, on renvoie vers la
+// Barriere par defaut sur tout /admin. Fichier nomme proxy.ts : Next 16 a
+// renomme la convention middleware, pour eviter la confusion avec Express. : sans jeton valide, on renvoie vers la
 // page de connexion. Les routes /api/admin/* gardent leur propre controle
 // isAuthenticated(), ce middleware est un second rideau, pas un remplacement.
 //
@@ -33,7 +34,7 @@ async function jetonValide(token: string | undefined): Promise<boolean> {
   }
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const connecte = await jetonValide(
     request.cookies.get(ADMIN_COOKIE_NAME)?.value,

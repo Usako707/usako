@@ -62,7 +62,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${sora.variable} ${spaceGrotesk.variable}`}>
+    <html
+      lang="fr"
+      // Le defilement doux est voulu. Sans cet attribut, Next avertit qu'il ne
+      // peut pas savoir s'il doit le desactiver pendant les changements de page.
+      data-scroll-behavior="smooth"
+      className={`${sora.variable} ${spaceGrotesk.variable}`}
+    >
       <body className="antialiased bg-gradient-to-br from-[#070b14] via-[#0b1424] to-[#0b1c30] text-slate-100">
         <JsonLd data={professionalServiceJsonLd()} />
         <JsonLd data={websiteJsonLd()} />

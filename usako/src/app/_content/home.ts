@@ -19,8 +19,8 @@ export const pillars: HomePillar[] = [
     icon: Wand2,
   },
   {
-    title: "Livraison rapide, soignée",
-    desc: "Prototypes en 72 h, itérations guidées, mises en prod accompagnées.",
+    title: "Suivi du début à la fin",
+    desc: "Cadrage écrit, itérations guidées, mise en production accompagnée.",
     icon: Zap,
   },
   {
@@ -44,7 +44,7 @@ export const plans: HomePlan[] = [
       "Page unique optimisée pour la conversion",
       "Design moderne et sur mesure",
       "SEO de base + responsive mobile",
-      "Livraison en 72 h",
+      "Code source livré, il vous appartient",
       "1 round de corrections inclus",
     ],
   },

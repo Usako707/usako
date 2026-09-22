@@ -7,12 +7,12 @@ export const faqs: FaqItem[] = [
   {
     question: "Comment ça se passe concrètement ?",
     answer:
-      "On commence par un échange par message pour comprendre votre besoin, vos inspirations et vos objectifs. Je vous propose ensuite un prototype en 72 h. Vous validez, on ajuste, puis je développe le site complet avec mise en ligne et accompagnement.",
+      "On commence par un échange par message pour comprendre votre besoin, vos inspirations et vos objectifs. Je vous envoie ensuite un cadrage écrit et un devis détaillé. Vous validez, puis je développe, je mets en ligne et je vous accompagne à la prise en main.",
   },
   {
     question: "Quels sont les délais ?",
     answer:
-      "Un prototype est livré en 72 h. Pour un site complet, comptez 1 à 3 semaines selon la complexité (landing page, site vitrine ou e-commerce). Les délais exacts sont définis ensemble au démarrage du projet.",
+      "Ils dépendent du périmètre. Une landing page ou un site vitrine demande une à trois semaines. Une application sur mesure avec back-office, plusieurs semaines. Le délai exact figure dans le devis, avant que vous vous engagiez.",
   },
   {
     question: "Intervenez-vous à Annecy, Sillingy et à distance ?",

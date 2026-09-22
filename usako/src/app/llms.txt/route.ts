@@ -103,8 +103,6 @@ Adresse professionnelle : contact@usako.fr
 - [Réalisations](${SITE}/realisations) : les projets livrés, en détail
 - [Offres et tarifs](${SITE}/offres) : formats, contenus et prix
 - [À propos](${SITE}/a-propos) : parcours et façon de travailler
-- [Création de site internet à Annecy](${SITE}/creation-site-internet-annecy)
-- [Création de site internet à Sillingy](${SITE}/creation-site-internet-sillingy)
 - [Contact](${SITE}/contact)
 - [Mentions légales](${SITE}/mentions-legales)
 - [Politique de confidentialité](${SITE}/confidentialite)

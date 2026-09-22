@@ -44,24 +44,6 @@ export default function OffresPage() {
         </header>
 
         <OffersSection showIntro={false} />
-
-        <p className="text-sm text-slate-300/70">
-          Vous cherchez surtout une page locale ?{" "}
-          <Link
-            href="/creation-site-internet-annecy"
-            className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
-          >
-            Création de site à Annecy
-          </Link>
-          {" · "}
-          <Link
-            href="/creation-site-internet-sillingy"
-            className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
-          >
-            Création de site à Sillingy
-          </Link>
-          .
-        </p>
       </main>
     </PageShell>
   );

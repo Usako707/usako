@@ -260,8 +260,8 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 <div className="flex items-start gap-3">
                   <Clock className="mt-1 h-4 w-4 text-[#5ce1ff]" />
                   <div>
-                    <div className="text-white">Délai moyen</div>
-                    <div>Prototype livré en 72h pour démarrer.</div>
+                    <div className="text-white">Première réponse</div>
+                    <div>Sous 24 h ouvrées, par écrit.</div>
                   </div>
                 </div>
               </div>

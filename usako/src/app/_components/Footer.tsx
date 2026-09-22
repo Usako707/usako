@@ -33,18 +33,6 @@ export function Footer() {
             <Link href="/a-propos" className="transition hover:text-[#5ce1ff]">
               À propos
             </Link>
-            <Link
-              href="/creation-site-internet-annecy"
-              className="transition hover:text-[#5ce1ff]"
-            >
-              Site internet Annecy
-            </Link>
-            <Link
-              href="/creation-site-internet-sillingy"
-              className="transition hover:text-[#5ce1ff]"
-            >
-              Site internet Sillingy
-            </Link>
             <Link href="/contact" className="transition hover:text-[#5ce1ff]">
               Contact
             </Link>

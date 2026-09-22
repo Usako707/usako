@@ -10,9 +10,9 @@ export const SITE_COUNTRY = "FR";
 export const SITE_SIRET = "989 210 521 00013";
 
 export const HOME_TITLE =
-  "Création de site internet Annecy & Sillingy | Usako";
+  "Développeuse web Symfony & Next.js à Annecy | Usako";
 export const HOME_DESCRIPTION =
-  "Créatrice web + IA à Sillingy. Sites Next.js pour Annecy, l'agglo et la Haute-Savoie, et à distance en France. Vitrine, landing, e-commerce. Prototype en 72 h.";
+  "Développement web sur mesure : applications métier, back-offices, espaces clients sécurisés. Symfony et Next.js. Annecy, Haute-Savoie et à distance.";
 
 export const SERVICE_AREA_VISIBLE =
   "Sillingy, Annecy et alentours (Haute-Savoie), aussi à distance";
@@ -69,7 +69,7 @@ export function pageMetadata({
           url: "/assets/img.png",
           width: 1200,
           height: 630,
-          alt: "Usako, création de sites web sur mesure à Annecy et Sillingy",
+          alt: "Usako, développement web sur mesure à Annecy et Sillingy",
         },
       ],
     },
@@ -113,12 +113,19 @@ export function professionalServiceJsonLd() {
     },
     availableLanguage: ["French"],
     serviceType: [
+      "Développement web sur mesure",
+      "Application métier",
+      "Back-office et espace client",
       "Création de site internet",
-      "Site vitrine",
-      "Landing page",
-      "E-commerce",
     ],
-    knowsAbout: ["Next.js", "React", "SEO", "design web"],
+    knowsAbout: [
+      "Symfony",
+      "PHP",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "SEO technique",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE_EMAIL,
