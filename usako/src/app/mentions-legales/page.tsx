@@ -49,7 +49,7 @@ export default function MentionsLegalesPage() {
           <h2 className="text-xl font-semibold text-white">Hébergement</h2>
           <div className="text-sm leading-relaxed text-slate-300/85">
             <p>Hébergeur : <span className="text-white">Infomaniak Network SA</span></p>
-            <p>Adresse : <span className="text-white">Avenue de la Praille 26, 1227 Carouge, Genève, Suisse</span></p>
+            <p>Adresse : <span className="text-white">Rue Eugène-Marziano 25, 1227 Genève, Suisse</span></p>
             <p>Site web : <span className="text-white">https://www.infomaniak.com</span></p>
           </div>
         </section>
