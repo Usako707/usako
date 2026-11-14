@@ -16,20 +16,26 @@ Le build se fait donc sur GitHub :
    `/llms.txt`) sont retirees du dist : sans base sur GitHub elles seraient
    vides. Next les genere a la premiere visite apres le redemarrage, avec la
    vraie base, puis les garde une heure en cache comme avant.
-3. Sur Infomaniak (dossier d'execution `./usako`), le bouton Build lance :
+3. Sur Infomaniak, le clone est `/srv/customer/sites/usako-repo` (clone
+   partiel `blob:none`, origin en SSH avec la cle de deploiement) et le dossier
+   d'execution est `usako-repo/usako`. Commande Build (une seule ligne) :
 
    ```bash
-   git pull --ff-only && bash scripts/infomaniak-deploy.sh
+   cd /srv/customer/sites/usako-repo && export GIT_SSH_COMMAND="ssh -i /srv/customer/.ssh/id_ed25519_usako -o IdentitiesOnly=yes" && git pull --ff-only && cd usako && bash scripts/infomaniak-deploy.sh
    ```
 
    Le script attend que `dist` corresponde au commit du clone (3 minutes au
-   plus), relance `npm ci` seulement si `package-lock.json` a change (cache
-   npm vide et peu de connexions, pour rester sous la limite memoire), fait
-   `prisma generate` et remplace `.next`. Le `.env`, `node_modules` et les
-   uploads restent en place. Journal : `usako/.deploy-logs/latest.log`.
+   plus), rapatrie les fichiers de `dist` en un seul fetch (clone partiel),
+   relance `npm ci` seulement si `package-lock.json` a change (cache npm vide
+   et peu de connexions, pour rester sous la limite memoire), fait
+   `prisma generate` puis `prisma migrate deploy` (comme avant), et remplace
+   `.next`. Le `.env`, `node_modules` et les uploads restent en place.
+   Journal : `usako/.deploy-logs/latest.log`.
+   Si `GIT_SSH_COMMAND` n'est pas exporte, le script prend la cle
+   `/srv/customer/.ssh/id_ed25519_usako` si elle existe.
 
 4. Bouton Redemarrer dans le Manager. La commande d'execution ne change pas :
-   `npm start`.
+   `UPLOADS_DIR=/srv/customer/sites/usako-uploads npm start`.
 
 Variable du depot GitHub (Settings, Secrets and variables, Actions, onglet
 Variables), lue au build parce que Next la fige dans le JavaScript du navigateur :
