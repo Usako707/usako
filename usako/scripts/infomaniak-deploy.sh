@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Deploiement leger sur le serveur Infomaniak, lance par le bouton Build.
 #
-# Dossier d'execution du site : ./usako (le depot contient aussi backend/).
-# Commande Build du Manager (lancee dans ./usako) :
-#   git pull --ff-only && bash scripts/infomaniak-deploy.sh
-# Commande d'execution : npm start (inchangee).
+# Clone : /srv/customer/sites/usako-repo (clone partiel, blob:none, origin en
+# SSH avec une cle de deploiement). Dossier d'execution : usako-repo/usako.
+# Commande Build du Manager (une ligne) :
+#   cd /srv/customer/sites/usako-repo && export GIT_SSH_COMMAND="ssh -i /srv/customer/.ssh/id_ed25519_usako -o IdentitiesOnly=yes" && git pull --ff-only && cd usako && bash scripts/infomaniak-deploy.sh
+# Commande d'execution (inchangee) :
+#   UPLOADS_DIR=/srv/customer/sites/usako-uploads npm start
 #
 # Le build Next ne tourne plus ici : le site n'a droit qu'a environ 950 Mo
 # et 1 processeur, trop peu pour Next 16.4. GitHub Actions construit main
@@ -12,7 +14,7 @@
 # Ce script :
 #   1. attend que dist corresponde au commit du clone (HEAD) ;
 #   2. relance npm ci seulement si package-lock.json a change ;
-#   3. prisma generate (comme l'ancienne commande Build, pas de db push) ;
+#   3. prisma generate puis prisma migrate deploy (comme l'ancienne commande) ;
 #   4. remplace .next par celui de dist (le cache d'images est garde).
 # .env, node_modules, les uploads et les autres fichiers non suivis restent en place.
 # Il ne redemarre pas Node : bouton Redemarrer du Manager ensuite.
@@ -21,7 +23,17 @@
 #   DIST_BRANCH=dist            branche a recuperer
 #   DEPLOY_WAIT_SECONDS=180     attente maximale de dist si Actions n'a pas fini
 #   DEPLOY_FORCE_NPM_CI=1       forcer npm ci
+#   DEPLOY_SKIP_MIGRATE=1       ne pas lancer prisma migrate deploy
+#   DEPLOY_SSH_KEY=...          cle SSH si GIT_SSH_COMMAND n'est pas exporte
+#                               (defaut /srv/customer/.ssh/id_ed25519_usako)
 set -euo pipefail
+
+# Acces SSH au depot pour git fetch : GIT_SSH_COMMAND exporte par la commande
+# Build, sinon la cle de deploiement du serveur si elle existe.
+DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-/srv/customer/.ssh/id_ed25519_usako}"
+if [[ -z "${GIT_SSH_COMMAND:-}" && -f "$DEPLOY_SSH_KEY" ]]; then
+  export GIT_SSH_COMMAND="ssh -i $DEPLOY_SSH_KEY -o IdentitiesOnly=yes"
+fi
 
 APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_BRANCH="${DIST_BRANCH:-dist}"
@@ -53,8 +65,29 @@ HEAD_SHA="$(git rev-parse HEAD)"
 log "node $(node -v), dossier $APP"
 log "code: $(git log -1 --format='%h %s' HEAD)"
 
+# Clone partiel (blob:none) : un fetch normal ne rapatrie pas les fichiers,
+# et git archive les demanderait un par un (une connexion SSH chacun). On
+# demande donc les fichiers de dist dans le meme fetch (filtre blob:limit qui
+# remplace blob:none), puis on complete en un seul lot s'il en manque.
+PARTIAL=0
+[[ "$(git config --get remote.origin.promisor || true)" == "true" ]] && PARTIAL=1
+
 fetch_dist() {
-  timeout 120 git fetch --quiet origin "+refs/heads/${DIST_BRANCH}:refs/remotes/origin/${DIST_BRANCH}"
+  local filter=()
+  (( PARTIAL )) && filter=(--filter=blob:limit=1g)
+  timeout 300 git fetch --quiet --no-tags ${filter[@]+"${filter[@]}"} origin "+refs/heads/${DIST_BRANCH}:refs/remotes/origin/${DIST_BRANCH}"
+}
+
+complete_dist_blobs() {
+  (( PARTIAL )) || return 0
+  local missing
+  missing="$(git rev-list --objects --missing=print "refs/remotes/origin/${DIST_BRANCH}" | sed -n 's/^?//p')"
+  [[ -z "$missing" ]] && return 0
+  log "clone partiel : $(printf '%s\n' "$missing" | wc -l) fichier(s) de dist a rapatrier"
+  printf '%s\n' "$missing" | timeout 300 git -c fetch.negotiationAlgorithm=noop fetch --quiet \
+    --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin origin
+  missing="$(git rev-list --objects --missing=print "refs/remotes/origin/${DIST_BRANCH}" | sed -n 's/^?//p')"
+  [[ -z "$missing" ]]
 }
 
 dist_source() {
@@ -74,6 +107,7 @@ while [[ "$DIST_SHA" != "$HEAD_SHA" ]]; do
   DIST_SHA="$(dist_source)"
 done
 log "dist: $(git log -1 --format='%h %s' "refs/remotes/origin/${DIST_BRANCH}")"
+complete_dist_blobs || die "fichiers de ${DIST_BRANCH} incomplets (clone partiel)"
 
 # 2. Dependances : npm ci seulement si le lock a change.
 LOCK_SHA="$(sha256sum package-lock.json | cut -d' ' -f1)"
@@ -94,9 +128,13 @@ else
   log "dependances deja a jour, npm ci saute"
 fi
 
-# 3. Prisma, comme l'ancienne commande Build (generate seulement).
+# 3. Prisma, comme l'ancienne commande Build.
 log "prisma generate"
 npx prisma generate || die "prisma generate"
+if [[ "${DEPLOY_SKIP_MIGRATE:-}" != "1" ]]; then
+  log "prisma migrate deploy"
+  npx prisma migrate deploy || die "prisma migrate deploy"
+fi
 
 # 4. Echange de .next. Dans dist, le build est a la racine (.next/).
 NEW="$APP/.next.deploy-new"
