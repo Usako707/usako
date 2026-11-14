@@ -65,17 +65,14 @@ HEAD_SHA="$(git rev-parse HEAD)"
 log "node $(node -v), dossier $APP"
 log "code: $(git log -1 --format='%h %s' HEAD)"
 
-# Clone partiel (blob:none) : un fetch normal ne rapatrie pas les fichiers,
-# et git archive les demanderait un par un (une connexion SSH chacun). On
-# demande donc les fichiers de dist dans le meme fetch (filtre blob:limit qui
-# remplace blob:none), puis on complete en un seul lot s'il en manque.
+# Clone partiel (blob:none) : git fetch ne rapatrie que les commits et les
+# arbres, et git archive demanderait ensuite les fichiers un par un (une
+# connexion SSH chacun). complete_dist_blobs les demande tous en un seul fetch.
 PARTIAL=0
 [[ "$(git config --get remote.origin.promisor || true)" == "true" ]] && PARTIAL=1
 
 fetch_dist() {
-  local filter=()
-  (( PARTIAL )) && filter=(--filter=blob:limit=1g)
-  timeout 300 git fetch --quiet --no-tags ${filter[@]+"${filter[@]}"} origin "+refs/heads/${DIST_BRANCH}:refs/remotes/origin/${DIST_BRANCH}"
+  timeout 300 git fetch --quiet --no-tags origin "+refs/heads/${DIST_BRANCH}:refs/remotes/origin/${DIST_BRANCH}"
 }
 
 complete_dist_blobs() {
