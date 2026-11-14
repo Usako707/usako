@@ -31,3 +31,11 @@ pnpm-debug.log*
 # Misc
 .vercel
 *.tsbuildinfo
+
+# Deploiement Infomaniak (usako/scripts/infomaniak-deploy.sh)
+/usako/.deploy-logs/
+/usako/.next.deploy-new/
+/usako/.next.deploy-old/
+/usako/.deploy-npm-cache/
+/dist-out/
+/usako/dist-out/
