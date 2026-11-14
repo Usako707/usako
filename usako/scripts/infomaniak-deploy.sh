@@ -41,6 +41,9 @@ die() { log "ECHEC: $*"; log "Le .next en ligne n'est remplace qu'a la derniere 
 cd "$APP"
 [[ -f package.json ]] || die "pas de package.json dans $APP"
 GIT_DIR="$(git rev-parse --absolute-git-dir 2>/dev/null)" || die "pas de depot git autour de $APP"
+# Racine du depot (parent de usako/) : git archive lit les chemins relatifs
+# au dossier courant, et dans dist le build est a la racine.
+REPO_ROOT="$(git rev-parse --show-toplevel)"
 [[ -f .env || -f .env.local || -f .env.production ]] || log "attention: pas de .env dans $APP"
 
 exec 9>"$GIT_DIR/infomaniak-deploy.lock"
@@ -101,7 +104,7 @@ OLD="$APP/.next.deploy-old"
 rm -rf "$NEW" "$OLD"
 mkdir -p "$NEW"
 log "extraction de ${DIST_BRANCH}"
-git archive "refs/remotes/origin/${DIST_BRANCH}" .next | tar -x -C "$NEW" || die "extraction de ${DIST_BRANCH}"
+git -C "$REPO_ROOT" archive "refs/remotes/origin/${DIST_BRANCH}" .next | tar -x -C "$NEW" || die "extraction de ${DIST_BRANCH}"
 [[ -s "$NEW/.next/BUILD_ID" ]] || die "BUILD_ID absent du dist"
 printf '%s\n' "$HEAD_SHA" > "$NEW/.next/DIST_SOURCE"
 if [[ -d .next ]]; then
