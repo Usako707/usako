@@ -10,6 +10,10 @@ Le build se fait donc sur GitHub :
 
 1. Un push sur `main` lance `.github/workflows/publish-dist.yml` (a la racine
    du depot) : `npm ci`, `prisma generate`, `npm run build` dans `usako/`.
+   `npm run build` lance `next build --webpack`, pas Turbopack : Turbopack
+   reference Prisma par des liens `.next/node_modules/@prisma/client-<empreinte>`
+   que l'artefact GitHub ne transporte pas (500 sur toutes les routes Prisma
+   le 14/11/2026). `prepare-dist.sh` refuse un build Turbopack.
 2. Le dossier `usako/.next` (sans `.next/cache`) est publie a la racine de la
    branche `dist`, en un seul commit pousse en force, avec le SHA de main dans
    `DIST_SOURCE`. Les pages ISR qui lisent la base (`/realisations`,

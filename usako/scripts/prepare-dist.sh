@@ -19,6 +19,19 @@ cd "$APP"
 
 [[ -f .next/BUILD_ID ]] || { echo "pas de .next/BUILD_ID : lancer npm run build avant" >&2; exit 1; }
 
+# Le build doit venir de webpack (npm run build = next build --webpack).
+# Turbopack cree des liens .next/node_modules/@prisma/client-<empreinte> que
+# l'artefact GitHub ne transporte pas : en production, toutes les routes
+# Prisma tombaient en 500 ("Failed to load external module").
+if [[ -e .next/turbopack || -d .next/node_modules ]]; then
+  echo "build Turbopack detecte (.next/turbopack ou .next/node_modules) : utiliser npm run build (webpack)" >&2
+  exit 1
+fi
+if grep -rqE 'require\("[^"./][^"]*-[0-9a-f]{16}"\)' .next/server; then
+  echo "module externe a nom hache dans .next/server : il ne serait pas trouve sur le serveur" >&2
+  exit 1
+fi
+
 SHA="${GITHUB_SHA:-$(git rev-parse HEAD)}"
 
 rm -rf "$OUT"
