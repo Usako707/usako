@@ -90,7 +90,6 @@ export function professionalServiceJsonLd() {
     name: SITE_NAME,
     legalName: SITE_LEGAL_NAME,
     url: SITE_URL,
-    email: SITE_EMAIL,
     image: `${SITE_URL}/assets/img.png`,
     logo: `${SITE_URL}/assets/img.png`,
     description: HOME_DESCRIPTION,
@@ -128,7 +127,6 @@ export function professionalServiceJsonLd() {
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      email: SITE_EMAIL,
       contactType: "customer service",
       availableLanguage: "French",
       url: `${SITE_URL}/contact`,
