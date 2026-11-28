@@ -36,11 +36,17 @@ export default function MentionsLegalesPage() {
             <p>Téléphone : <span className="text-white">06 32 67 40 79</span></p>
             <p>
               Email :{" "}
-              <span className="text-white">contact@usako.fr</span>
+              <span className="text-white">contact [at] usako.fr</span>
             </p>
             <p className="pt-2 text-slate-300/70">
-              Les échanges se font de préférence par écrit, à
-              contact@usako.fr.
+              Les échanges se font de préférence par écrit, via le{" "}
+              <Link
+                href="/contact"
+                className="text-[#5ce1ff] underline underline-offset-2 transition hover:text-[#7fe7ff]"
+              >
+                formulaire de contact
+              </Link>
+              .
             </p>
           </div>
         </section>

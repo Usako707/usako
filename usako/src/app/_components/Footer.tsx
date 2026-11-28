@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { SITE_EMAIL, SITE_LOCALITY, SITE_NAME, SITE_REGION } from "@/lib/site";
+import { SITE_LOCALITY, SITE_NAME, SITE_REGION } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -13,12 +13,12 @@ export function Footer() {
               Créatrice web + IA · {SITE_LOCALITY}, {SITE_REGION} · Annecy et
               alentours · à distance
             </p>
-            <a
-              href={`mailto:${SITE_EMAIL}`}
+            <Link
+              href="/contact"
               className="text-[#5ce1ff] transition hover:text-[#7fe7ff]"
             >
-              {SITE_EMAIL}
-            </a>
+              Formulaire de contact
+            </Link>
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-slate-300/70 sm:grid-cols-3">
             <Link href="/offres" className="transition hover:text-[#5ce1ff]">
