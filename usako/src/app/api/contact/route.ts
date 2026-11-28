@@ -68,7 +68,7 @@ const isRateLimited = (ip: string) => {
 // Vérification Cloudflare Turnstile
 const verifyTurnstile = async (token: string, ip: string) => {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true; // si pas configuré, on ne bloque pas
+  if (!secret) return false; // secret manquant : on bloque (fail-closed)
   if (!token) return false;
 
   try {

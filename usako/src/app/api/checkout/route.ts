@@ -33,7 +33,7 @@ async function verifyTurnstile(
   ip: string,
 ): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true; // not configured → don't block
+  if (!secret) return false; // secret manquant : on bloque (fail-closed)
   if (!token) return false;
   try {
     const res = await fetch(
