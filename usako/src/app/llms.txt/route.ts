@@ -95,7 +95,6 @@ ${realisations}
 ## Comment la contacter ?
 
 Par le formulaire de contact du site : ${SITE}/contact
-Adresse professionnelle : contact@usako.fr
 
 ## Pages principales
 

@@ -35,7 +35,16 @@ export default function ConfidentialitePage() {
             <p>Nom : <span className="text-white">Usako Bourdon</span></p>
             <p>
               Email :{" "}
-              <span className="text-white">contact@usako.fr</span>
+              <span className="text-white">contact [at] usako.fr</span>
+              {" "}
+              (ou via le{" "}
+              <Link
+                href="/contact"
+                className="text-[#5ce1ff] underline underline-offset-2 transition hover:text-[#7fe7ff]"
+              >
+                formulaire de contact
+              </Link>
+              )
             </p>
           </div>
         </section>

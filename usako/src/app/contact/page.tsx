@@ -7,7 +7,7 @@ import {
 import { use } from "react";
 
 import { HomeHeader } from "@/app/_components/home/HomeHeader";
-import { pageMetadata, SITE_EMAIL, SITE_LOCALITY, SITE_REGION } from "@/lib/site";
+import { pageMetadata, SITE_LOCALITY, SITE_REGION } from "@/lib/site";
 
 import { ContactForm } from "./ContactForm";
 
@@ -126,17 +126,9 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                   <Mail className="mt-1 h-4 w-4 text-[#5ce1ff]" />
                   <div>
                     <div className="text-white">Contact</div>
-                    <div>
-                      <a
-                        href={`mailto:${SITE_EMAIL}`}
-                        className="text-[#5ce1ff] transition hover:text-[#7fe7ff]"
-                      >
-                        {SITE_EMAIL}
-                      </a>
-                    </div>
                     <div className="mt-1">
                       {SITE_LOCALITY}, {SITE_REGION}, aussi à distance.
-                      Formulaire ci-contre.
+                      Utilisez le formulaire ci-contre.
                     </div>
                   </div>
                 </div>
