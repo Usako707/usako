@@ -46,11 +46,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // L'ancienne page /soutien est devenue /paiement. Les liens de paiement deja
-  // envoyes a des clients pointent encore vers /soutien : Next transmet la
-  // query string automatiquement, donc le jeton ?ref= est conserve.
   async redirects() {
     return [
+      // www.usako.fr redirige en 301 vers https://usako.fr, en conservant
+      // le chemin et la query (Next les transmet automatiquement). On fixe
+      // statusCode 301 plutot que permanent: true (308) : Google traite les
+      // deux de la meme facon, un 301 reste le signal canonique habituel.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.usako.fr" }],
+        destination: "https://usako.fr/:path*",
+        statusCode: 301,
+      },
+      // L'ancienne page /soutien est devenue /paiement. Les liens de paiement deja
+      // envoyes a des clients pointent encore vers /soutien : Next transmet la
+      // query string automatiquement, donc le jeton ?ref= est conserve.
       {
         source: "/soutien",
         destination: "/paiement",
