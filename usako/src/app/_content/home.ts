@@ -34,6 +34,9 @@ export type HomePlan = {
   name: string;
   price: string;
   items: string[];
+  // Utilises sur la page /offres.
+  audience: string;
+  delay: string;
 };
 
 export const plans: HomePlan[] = [
@@ -47,6 +50,9 @@ export const plans: HomePlan[] = [
       "Code source livré, il vous appartient",
       "1 round de corrections inclus",
     ],
+    audience:
+      "Pour présenter une seule offre ou une seule activité : un service, un événement, un lancement.",
+    delay: "1 à 3 semaines",
   },
   {
     name: "Site vitrine",
@@ -58,6 +64,9 @@ export const plans: HomePlan[] = [
       "Formulaire de contact",
       "Support 30 jours inclus",
     ],
+    audience:
+      "Pour un artisan, un commerce ou un cabinet qui veut présenter son activité, ses réalisations et ses coordonnées sur quelques pages.",
+    delay: "1 à 3 semaines",
   },
   {
     name: "E-commerce",
@@ -69,6 +78,9 @@ export const plans: HomePlan[] = [
       "Accompagnement personnalisé",
       "Support 30 jours inclus",
     ],
+    audience:
+      "Pour vendre vos produits en ligne, avec paiement par carte et gestion des commandes.",
+    delay: "Indiqué dans le devis",
   },
   {
     name: "Application métier",
@@ -80,6 +92,9 @@ export const plans: HomePlan[] = [
       "Code source livré, il vous appartient",
       "Accompagnement à la prise en main",
     ],
+    audience:
+      "Pour un outil sur mesure : espace client, back-office, réservation ou suivi de commandes.",
+    delay: "Plusieurs semaines",
   },
 ];
 

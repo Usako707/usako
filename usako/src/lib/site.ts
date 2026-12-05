@@ -5,8 +5,11 @@ export const SITE_NAME = "Usako";
 export const SITE_LEGAL_NAME = "Usako Bourdon";
 export const SITE_EMAIL = "contact@usako.fr";
 export const SITE_LOCALITY = "Sillingy";
+export const SITE_POSTAL_CODE = "74330";
 export const SITE_REGION = "Haute-Savoie";
 export const SITE_COUNTRY = "FR";
+// Image de partage (Open Graph, X, JSON-LD) : 1200x630, environ 55 Ko.
+export const OG_IMAGE = "/assets/og-usako.jpg";
 export const SITE_SIRET = "989 210 521 00013";
 
 export const HOME_TITLE =
@@ -71,7 +74,7 @@ export function pageMetadata({
       type: "website",
       images: [
         {
-          url: "/assets/img.png",
+          url: OG_IMAGE,
           width: 1200,
           height: 630,
           alt: "Usako, développement web sur mesure à Annecy et Sillingy",
@@ -82,7 +85,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/assets/img.png"],
+      images: [OG_IMAGE],
     },
   };
 }
@@ -95,8 +98,8 @@ export function professionalServiceJsonLd() {
     name: SITE_NAME,
     legalName: SITE_LEGAL_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/assets/img.png`,
-    logo: `${SITE_URL}/assets/img.png`,
+    image: `${SITE_URL}${OG_IMAGE}`,
+    logo: `${SITE_URL}${OG_IMAGE}`,
     description: HOME_DESCRIPTION,
     identifier: {
       "@type": "PropertyValue",
@@ -106,6 +109,7 @@ export function professionalServiceJsonLd() {
     address: {
       "@type": "PostalAddress",
       addressLocality: SITE_LOCALITY,
+      postalCode: SITE_POSTAL_CODE,
       addressRegion: SITE_REGION,
       addressCountry: SITE_COUNTRY,
     },

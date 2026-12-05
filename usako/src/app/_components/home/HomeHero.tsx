@@ -1,49 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Rabbit } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import { AdminLink } from "./AdminLink";
-
-const liens = [
-  { href: "/offres", label: "Offres" },
-  { href: "/realisations", label: "Réalisations" },
-  { href: "/contact", label: "Contact" },
-];
+import { VioletHeader } from "./VioletHeader";
 
 export function HomeHero() {
   return (
     <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_78%_42%,#7a55bd_0%,#4a2a8a_34%,#2b1659_70%,#1d0f40_100%)] pb-24 text-white sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
-        <header className="flex items-center justify-between gap-4 py-5">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 font-heading text-2xl font-semibold tracking-tight transition hover:opacity-80"
-          >
-            <Rabbit className="h-7 w-7" aria-hidden="true" />
-            usako
-          </Link>
-          <nav
-            aria-label="Navigation principale"
-            className="flex items-center gap-4 text-sm sm:gap-8"
-          >
-            {liens.map((lien) => (
-              <Link
-                key={lien.href}
-                href={lien.href}
-                className="transition hover:text-[#ddd6fe]"
-              >
-                {lien.label}
-              </Link>
-            ))}
-            <AdminLink />
-          </nav>
-          <Link
-            href="/contact"
-            className="hidden rounded-full border border-white/80 px-5 py-2 text-sm font-medium transition hover:bg-white hover:text-[#2b1659] md:inline-flex"
-          >
-            Me contacter
-          </Link>
-        </header>
+        <VioletHeader />
 
         <section className="grid items-center gap-12 pt-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:pt-14">
           <div className="space-y-6">

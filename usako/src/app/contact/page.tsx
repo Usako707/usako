@@ -120,7 +120,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
           <aside className="space-y-6">
             <div className="glass-card rounded-3xl border border-white/10 p-6 shadow-xl shadow-black/30">
-              <h3 className="text-lg font-semibold text-white">Infos directes</h3>
+              <h2 className="text-lg font-semibold text-white">Infos directes</h2>
               <div className="mt-5 space-y-4 text-sm text-slate-300/80">
                 <div className="flex items-start gap-3">
                   <Mail className="mt-1 h-4 w-4 text-[#5ce1ff]" />
@@ -150,9 +150,9 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
             </div>
 
             <div className="glass-card rounded-3xl border border-white/10 p-6 shadow-xl shadow-black/30">
-              <h3 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-white">
                 Ce dont j'ai besoin
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-3 text-sm text-slate-300/80">
                 <li className="flex items-start gap-3">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#5ce1ff]" />

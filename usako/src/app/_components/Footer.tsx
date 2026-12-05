@@ -5,9 +5,12 @@ import { usePathname } from "next/navigation";
 
 import { SITE_LOCALITY, SITE_NAME, SITE_REGION } from "@/lib/site";
 
+const PAGES_VIOLETTES = ["/", "/offres", "/realisations"];
+
 export function Footer() {
-  // Sur l'accueil, le pied de page prolonge le bandeau violet qui le precede.
-  const surAccueil = usePathname() === "/";
+  // Sur les pages au style violet, le pied de page prolonge le bandeau qui
+  // le precede.
+  const surAccueil = PAGES_VIOLETTES.includes(usePathname());
 
   return (
     <footer
