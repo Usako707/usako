@@ -1,21 +1,20 @@
-import Link from "next/link";
-
-import { HeroSection } from "@/app/_components/home/HeroSection";
-import { HomeHeader } from "@/app/_components/home/HomeHeader";
-import { LocalAreaSection } from "@/app/_components/home/LocalAreaSection";
-import { OffersSection } from "@/app/_components/home/OffersSection";
-import { PillarsSection } from "@/app/_components/home/PillarsSection";
-import { WorksSection } from "@/app/_components/home/WorksSection";
-import { FaqSection } from "@/app/_components/home/FaqSection";
-import {
-  Tabs,
-  TabsList,
-  TabsPanel,
-  TabsTrigger,
-} from "@/app/_components/ui/Tabs";
+import { HomeCta } from "@/app/_components/home/HomeCta";
+import { HomeFaq } from "@/app/_components/home/HomeFaq";
+import { HomeHero } from "@/app/_components/home/HomeHero";
+import { HomeOffers } from "@/app/_components/home/HomeOffers";
+import { HomeReviews } from "@/app/_components/home/HomeReviews";
+import { HomeTechSection } from "@/app/_components/home/HomeTechSection";
+import { HomeWorks } from "@/app/_components/home/HomeWorks";
+import { LocalVisibilitySection } from "@/app/_components/home/LocalVisibilitySection";
 import { JsonLd } from "@/app/_components/JsonLd";
 import { faqs } from "@/app/_content/faq";
-import { faqJsonLd, HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/site";
+import {
+  faqJsonLd,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  pageMetadata,
+} from "@/lib/site";
+import { getVisibleWorks } from "@/lib/works";
 
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -23,86 +22,28 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-export default function Home() {
+// Les realisations viennent de la base : la page est regeneree toutes les
+// heures (le script strip-isr-prerender.mjs gere le build sans base).
+export const revalidate = 3600;
+
+export default async function Home() {
+  const works = await getVisibleWorks();
+
   return (
-    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="halo left-[-6%] top-12 h-56 w-56 bg-[#5ce1ff3d]" />
-        <div className="halo right-[-4%] bottom-[-8%] h-64 w-64 bg-[#5ce1ff2a]" />
-      </div>
-
-      <HomeHeader />
+    <div className="bg-[#fdf8f1]">
       <JsonLd data={faqJsonLd(faqs)} />
+      <HomeHero />
 
-      <main className="mx-auto mt-14 max-w-6xl space-y-28">
-        <HeroSection />
-
-        <LocalAreaSection />
-
-        <section id="explorer" className="space-y-8 border-t border-white/10 pt-14">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-300/80">
-              explorer
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
-              Choisissez un onglet
-            </h2>
-          </div>
-
-          <Tabs
-            defaultValue="valeur"
-            values={["valeur", "realisations", "offres", "faq"]}
-          >
-            <TabsList className="justify-center">
-              <TabsTrigger value="valeur">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-                Valeur
-              </TabsTrigger>
-              <TabsTrigger value="realisations">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ffb3]" />
-                Réalisations
-              </TabsTrigger>
-              <TabsTrigger value="offres">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff80]" />
-                Offres
-              </TabsTrigger>
-              <TabsTrigger value="faq">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff4d]" />
-                FAQ
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsPanel value="valeur">
-              <PillarsSection />
-            </TabsPanel>
-            <TabsPanel value="realisations">
-              <WorksSection />
-            </TabsPanel>
-            <TabsPanel value="offres">
-              <OffersSection />
-            </TabsPanel>
-            <TabsPanel value="faq">
-              <FaqSection />
-            </TabsPanel>
-          </Tabs>
-
-          <p className="text-center text-sm text-slate-300/70">
-            Pages dédiées :{" "}
-            <Link
-              href="/offres"
-              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
-            >
-              Offres
-            </Link>
-            {" · "}
-            <Link
-              href="/realisations"
-              className="text-[#5ce1ff] underline underline-offset-2 hover:text-[#7fe7ff]"
-            >
-              Réalisations
-            </Link>
-          </p>
-        </section>
+      <main className="relative -mt-12 rounded-t-[40px] bg-[#fdf8f1] sm:-mt-14">
+        <div className="mx-auto max-w-6xl space-y-20 px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20 lg:px-10">
+          <LocalVisibilitySection />
+          <HomeWorks works={works} />
+          <HomeReviews />
+          <HomeOffers />
+          <HomeTechSection />
+          <HomeFaq />
+        </div>
+        <HomeCta />
       </main>
     </div>
   );

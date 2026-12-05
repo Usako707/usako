@@ -22,7 +22,7 @@ export function AdminLink() {
   return (
     <Link
       href="/admin"
-      className="rounded-full border border-white/10 p-1.5 text-slate-400 transition hover:border-[#5ce1ff55] hover:text-[#5ce1ff]"
+      className="rounded-full border border-white/10 p-1.5 text-slate-400 transition hover:border-[#c4b5fd66] hover:text-[#c4b5fd]"
       title="Administration"
     >
       <Settings className="h-4 w-4" />

@@ -1,10 +1,20 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { SITE_LOCALITY, SITE_NAME, SITE_REGION } from "@/lib/site";
 
 export function Footer() {
+  // Sur l'accueil, le pied de page prolonge le bandeau violet qui le precede.
+  const surAccueil = usePathname() === "/";
+
   return (
-    <footer className="border-t border-white/10 px-4 py-10 sm:px-6 lg:px-10">
+    <footer
+      className={`border-t border-white/10 px-4 py-10 sm:px-6 lg:px-10 ${
+        surAccueil ? "bg-[#1d0f40]" : ""
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2 text-sm text-slate-300/70">
@@ -15,36 +25,36 @@ export function Footer() {
             </p>
             <Link
               href="/contact"
-              className="text-[#5ce1ff] transition hover:text-[#7fe7ff]"
+              className="text-[#c4b5fd] transition hover:text-[#ddd6fe]"
             >
               Formulaire de contact
             </Link>
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-slate-300/70 sm:grid-cols-3">
-            <Link href="/offres" className="transition hover:text-[#5ce1ff]">
+            <Link href="/offres" className="transition hover:text-[#c4b5fd]">
               Offres
             </Link>
             <Link
               href="/realisations"
-              className="transition hover:text-[#5ce1ff]"
+              className="transition hover:text-[#c4b5fd]"
             >
               Réalisations
             </Link>
-            <Link href="/a-propos" className="transition hover:text-[#5ce1ff]">
+            <Link href="/a-propos" className="transition hover:text-[#c4b5fd]">
               À propos
             </Link>
-            <Link href="/contact" className="transition hover:text-[#5ce1ff]">
+            <Link href="/contact" className="transition hover:text-[#c4b5fd]">
               Contact
             </Link>
             <Link
               href="/mentions-legales"
-              className="transition hover:text-[#5ce1ff]"
+              className="transition hover:text-[#c4b5fd]"
             >
               Mentions légales
             </Link>
             <Link
               href="/confidentialite"
-              className="transition hover:text-[#5ce1ff]"
+              className="transition hover:text-[#c4b5fd]"
             >
               Confidentialité
             </Link>
