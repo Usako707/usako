@@ -15,11 +15,9 @@ export const HOME_DESCRIPTION =
   "Sites web sur mesure pour artisans et petites entreprises d'Annecy et de Haute-Savoie : un site à votre nom, une fiche Google soignée, de la visibilité locale.";
 
 // Lien vers les avis Google de la fiche Usako.
-// TODO : remplacer par le lien public de la fiche Google Business (bouton
-// "Partager" de la fiche, ou lien de demande d'avis). En attendant, la
-// recherche Google Maps ci-dessous ouvre la fiche si elle est trouvée.
+// Lien public de la fiche Google Business (bouton "Partager").
 export const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Usako+cr%C3%A9atrice+de+sites+web+Sillingy";
+  "https://share.google/hfqqASgO6BDvLCNAa";
 
 export const SERVICE_AREA_VISIBLE =
   "Sillingy, Annecy et alentours (Haute-Savoie), aussi à distance";
