@@ -81,15 +81,7 @@ export const cgvSections: CgvSection[] = [
     title: "Article 4. Paiement",
     paragraphs: [
       [
-        "Acompte à la commande : ",
-        {
-          ph: "À CONFIRMER : 30 % du prix du devis, valeur actuellement annoncée dans la FAQ du site",
-        },
-        ". Solde : ",
-        {
-          ph: "À CONFIRMER : à la livraison, comme annoncé dans la FAQ du site, ou à la mise en ligne",
-        },
-        ".",
+        "Un acompte de 30 % du prix du devis est exigible à la signature du devis. Le solde est payable sous 15 jours à réception de la facture. Le site est mis en ligne après le paiement du solde.",
       ],
       [
         "Moyens de paiement acceptés : ",
@@ -99,15 +91,7 @@ export const cgvSections: CgvSection[] = [
         ". Les paiements en ligne par carte sont traités par Stripe : les données bancaires ne transitent pas par les serveurs du Prestataire.",
       ],
       [
-        "Délai de paiement des factures : ",
-        { ph: "À DÉCIDER : nombre de jours à compter de la facture" },
-        ". Pour les Clients professionnels, tout retard de paiement entraîne de plein droit des pénalités de retard au taux de ",
-        {
-          ph: "À DÉCIDER : taux, qui ne peut pas être inférieur à trois fois le taux d'intérêt légal, article L441-10 du Code de commerce",
-        },
-        ", ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce) ",
-        { ph: "À VALIDER par un juriste" },
-        ".",
+        "Pour les Clients professionnels, tout retard de paiement entraîne de plein droit des pénalités de retard au taux légal applicable, conformément à l'article L441-10 du Code de commerce, ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement (article D441-5 du Code de commerce).",
       ],
       [
         "Tant que le prix n'est pas intégralement payé, le Prestataire peut suspendre ses prestations et les droits prévus à l'article 8 ne sont pas transférés.",
@@ -199,9 +183,7 @@ export const cgvSections: CgvSection[] = [
       [
         "Durée : 3 mois à compter de ",
         { ph: "À DÉCIDER : la date de paiement, de souscription ou de fin des corrections offertes" },
-        ". Les heures non utilisées à la fin de la période ",
-        { ph: "À DÉCIDER : sont perdues, ou reportées sous conditions" },
-        ".",
+        ". Les heures non utilisées à la fin de la période sont perdues : elles ne sont ni reportées ni remboursées.",
       ],
       [
         "Paiement du pack : ",
@@ -272,11 +254,10 @@ export const cgvSections: CgvSection[] = [
     title: "Article 15. Médiation de la consommation (Consommateurs uniquement)",
     paragraphs: [
       [
-        "Tout professionnel doit garantir au Consommateur le recours effectif à un dispositif de médiation de la consommation (article L612-1 du Code de la consommation). En cas de litige non résolu avec le Prestataire, le Consommateur peut, après une réclamation écrite restée sans réponse satisfaisante, saisir gratuitement le médiateur suivant : ",
-        {
-          ph: "À DÉCIDER : nom du médiateur de la consommation, adresse postale et site internet. Cette mention est obligatoire pour les contrats avec des particuliers",
-        },
-        ".",
+        "Tout professionnel doit garantir au Consommateur le recours effectif à un dispositif de médiation de la consommation (article L612-1 du Code de la consommation). En cas de litige non résolu avec le Prestataire, le Consommateur peut, après une réclamation écrite restée sans réponse satisfaisante, saisir gratuitement le médiateur suivant.",
+      ],
+      [
+        "CM2C, Centre de la Médiation de la Consommation de Conciliateurs de Justice, 49 rue de Ponthieu, 75008 Paris. Téléphone : 01 89 47 00 14. Courriel : litiges [at] cm2c.net. Site : https://www.cm2c.net/declarer-un-litige.php.",
       ],
     ],
   },
