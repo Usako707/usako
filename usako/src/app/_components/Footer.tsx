@@ -5,7 +5,14 @@ import { usePathname } from "next/navigation";
 
 import { SITE_LOCALITY, SITE_NAME, SITE_REGION } from "@/lib/site";
 
-const PAGES_VIOLETTES = ["/", "/offres", "/realisations"];
+const PAGES_VIOLETTES = [
+  "/",
+  "/offres",
+  "/realisations",
+  "/contact",
+  "/a-propos",
+  "/cgv",
+];
 
 export function Footer() {
   // Sur les pages au style violet, le pied de page prolonge le bandeau qui

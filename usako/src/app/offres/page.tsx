@@ -180,7 +180,7 @@ export default function OffresPage() {
           id="support"
           eyebrow="Après la livraison"
           title="Les packs Support, pour rester accompagné"
-          intro="Un pack Support comprend un nombre limité d'heures de petites modifications : ajout de texte, changement de couleurs, ajustements légers. Les demandes plus importantes sont estimées séparément."
+          intro="Les 30 jours de corrections offertes après la mise en ligne sont inclus dans chaque offre. Ensuite, les packs Support prennent le relais : un nombre d'heures défini de petites modifications (ajout de texte, changement de couleurs, ajustements légers). Les demandes plus importantes sont estimées séparément."
         />
         <ul className="mx-auto mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
           {supportPlans.map((plan) => (

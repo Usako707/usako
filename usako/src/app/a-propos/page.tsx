@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { VioletPage } from "@/app/_components/VioletPage";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -10,43 +8,55 @@ export const metadata = pageMetadata({
   path: "/a-propos",
 });
 
+const facons = [
+  {
+    title: "Sur mesure",
+    text: "Pas de WordPress, pas de thèmes prêts à l'emploi. Du code écrit pour votre projet, optimisé pour la performance et le SEO.",
+  },
+  {
+    title: "Par message",
+    text: "Tout se fait par écrit. Des échanges réfléchis, une trace de chaque décision, à votre rythme.",
+  },
+  {
+    title: "Du back-office à la mise en ligne",
+    text: "Front-end, back-end, base de données, paiement et déploiement. Un seul interlocuteur, pas trois prestataires à coordonner.",
+  },
+  {
+    title: "Disponible",
+    text: "30 jours de corrections offertes après la mise en ligne, puis des packs Support si vous voulez être accompagné. Je reste joignable pour vos questions.",
+  },
+];
+
 export default function AProposPage() {
   return (
-    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="halo left-[-6%] top-10 h-56 w-56 bg-[#5ce1ff33]" />
-      </div>
-
-      <HomeHeader />
-
-      <main className="mx-auto mt-14 max-w-3xl space-y-16">
-        <header className="space-y-4">
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-300/80">
-            à propos
-          </p>
-          <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
-            Je m&apos;appelle Usako.
-          </h1>
-          <p className="text-slate-300/70">
-            Développeuse web full-stack, basée à Sillingy (Haute-Savoie), et à
-            distance partout en France.
-          </p>
-        </header>
-
-        <div className="space-y-8 text-lg leading-relaxed text-slate-300/85">
+    <VioletPage
+      eyebrow="À propos"
+      title="Je m'appelle Usako."
+      intro="Développeuse web full-stack, basée à Sillingy (Haute-Savoie), et à distance partout en France."
+      secondaryLink={{ href: "/realisations", label: "Voir mes réalisations" }}
+      portrait={{
+        src: "/usako-portrait.webp",
+        alt: "Usako, créatrice de sites web à Sillingy",
+      }}
+    >
+      <section aria-label="Présentation">
+        <div className="mx-auto max-w-3xl space-y-6 rounded-2xl border border-[#eadff5] bg-white p-8 text-base leading-relaxed text-[#4a3f63] shadow-sm shadow-[#2b165914] sm:p-10 sm:text-lg">
           <p>
             Je conçois et développe des sites et des applications sur mesure,
             en{" "}
-            <span className="text-white">Symfony, PHP, React et Next.js</span>,
-            pour les indépendants et les entreprises d&apos;Annecy, de Sillingy
-            et plus largement de Haute-Savoie, et à distance partout ailleurs.
+            <strong className="font-semibold text-[#1e1236]">
+              Symfony, PHP, React et Next.js
+            </strong>
+            , pour les indépendants et les entreprises d&apos;Annecy, de
+            Sillingy et plus largement de Haute-Savoie, et à distance partout
+            ailleurs.
           </p>
 
           <p>
             Une vitrine, une boutique en ligne, ou une véritable application
             métier : espace client sécurisé, back-office pour gérer vos
-            contenus vous-même, paiement en ligne, gestion documentaire. J&apos;ai
-            livré des applications de ce type pour un photographe
+            contenus vous-même, paiement en ligne, gestion documentaire.
+            J&apos;ai livré des applications de ce type pour un photographe
             professionnel et pour une boutique de création, et elles tournent
             aujourd&apos;hui en production.
           </p>
@@ -54,9 +64,9 @@ export default function AProposPage() {
           <p>
             Pas de templates, pas de sites génériques. Chaque projet est
             développé spécifiquement pour vous, avec du{" "}
-            <span className="text-white">
+            <strong className="font-semibold text-[#1e1236]">
               code propre, rapide et pensé pour durer
-            </span>
+            </strong>
             . Titre professionnel RNCP de développeur web, et formation
             continue depuis 2020.
           </p>
@@ -74,73 +84,33 @@ export default function AProposPage() {
             inclus) et je reste disponible après la livraison.
           </p>
         </div>
+      </section>
 
-        <div className="glass-card rounded-3xl border border-white/10 p-8 shadow-xl shadow-black/30">
-          <h2 className="text-xl font-semibold text-white">
+      <section aria-labelledby="facon-de-travailler">
+        <div className="text-center">
+          <h2
+            id="facon-de-travailler"
+            className="font-heading text-3xl font-semibold tracking-tight text-[#1e1236] sm:text-4xl"
+          >
             Ma façon de travailler
           </h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-                <h3 className="font-semibold text-white">Sur mesure</h3>
-              </div>
-              <p className="text-sm text-slate-300/85">
-                Pas de WordPress, pas de thèmes prêts à l&apos;emploi. Du code écrit
-                pour votre projet, optimisé pour la performance et le SEO.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-                <h3 className="font-semibold text-white">Par message</h3>
-              </div>
-              <p className="text-sm text-slate-300/85">
-                Tout se fait par écrit. Des échanges réfléchis, une trace de
-                chaque décision, à votre rythme.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-                <h3 className="font-semibold text-white">
-                  Du back-office à la mise en ligne
-                </h3>
-              </div>
-              <p className="text-sm text-slate-300/85">
-                Front-end, back-end, base de données, paiement et déploiement.
-                Un seul interlocuteur, pas trois prestataires à coordonner.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#5ce1ff]" />
-                <h3 className="font-semibold text-white">Disponible</h3>
-              </div>
-              <p className="text-sm text-slate-300/85">
-                Support inclus après livraison, packs de maintenance. Je reste
-                joignable pour vos questions.
-              </p>
-            </div>
-          </div>
         </div>
-
-        <div className="space-y-3 text-center">
-          <p className="text-lg text-white">
-            Vous voulez qu&apos;on discute de votre projet ?
-          </p>
-          <p className="text-slate-300/70">Je suis là.</p>
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#5ce1ff] px-6 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55]"
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          {facons.map((facon) => (
+            <li
+              key={facon.title}
+              className="flex h-full flex-col rounded-2xl border border-[#eadff5] bg-white p-6 shadow-sm shadow-[#2b165914]"
             >
-              Parlons de votre projet
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </main>
-    </div>
+              <h3 className="text-base font-semibold leading-snug text-[#1e1236]">
+                {facon.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#4a3f63]">
+                {facon.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </VioletPage>
   );
 }

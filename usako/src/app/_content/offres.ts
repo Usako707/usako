@@ -30,8 +30,8 @@ export const inclus: OffresPoint[] = [
   },
   {
     icon: Search,
-    title: "Le SEO de base",
-    text: "Chaque page a un titre et une description pensés pour les recherches de vos clients, et une structure claire que Google comprend.",
+    title: "Un SEO complet, dans chaque offre",
+    text: "Titres et descriptions, plan du site, données structurées, fichier llms.txt pour les assistants IA, envoi à la Google Search Console : le même SEO complet pour une landing page que pour une boutique.",
   },
   {
     icon: Rocket,
@@ -40,8 +40,8 @@ export const inclus: OffresPoint[] = [
   },
   {
     icon: LifeBuoy,
-    title: "30 jours de support",
-    text: "Après la livraison, vous pouvez me poser vos questions par message pendant 30 jours.",
+    title: "30 jours de corrections offertes",
+    text: "Après la mise en ligne, je corrige les bugs et je fais les petites retouches, sans frais. Les packs Support prennent le relais ensuite.",
   },
   {
     icon: KeyRound,
@@ -91,9 +91,9 @@ export const offresFaqs: FaqItem[] = [
       "TVA non applicable, article 293 B du Code général des impôts. Le prix annoncé dans le devis est donc le prix que vous payez.",
   },
   {
-    question: "Que veut dire « SEO de base » ?",
+    question: "Que comprend le SEO inclus dans chaque offre ?",
     answer:
-      "C'est tout ce qui aide Google à comprendre votre site : un titre et une description adaptés à chaque page, une structure claire et un site rapide sur téléphone. Pour une activité locale, je vous conseille aussi sur votre fiche Google Business, qui compte beaucoup pour être trouvé près de chez vous.",
+      "Toutes les offres ont le même SEO complet : un titre et une description pour chaque page, un plan du site (sitemap), des données structurées pour que Google comprenne votre activité, un fichier llms.txt pour que les assistants IA puissent vous présenter correctement, et l'envoi de votre site à la Google Search Console. Les offres ne se distinguent que par le nombre de pages et les fonctionnalités, jamais par la qualité du référencement. Pour une activité locale, je vous aide aussi pour votre fiche Google Business.",
   },
   {
     question: "Puis-je faire évoluer mon site plus tard ?",
@@ -106,8 +106,8 @@ export const offresFaqs: FaqItem[] = [
       "Oui. Je suis basée à Sillingy, mais tout se passe par message : le cadre et le prix sont les mêmes que vous soyez à Annecy, ailleurs en Haute-Savoie ou à distance en France.",
   },
   {
-    question: "Que comprennent les 30 jours de support après la livraison ?",
+    question: "Que comprennent les 30 jours de corrections offertes ?",
     answer:
-      "Pendant 30 jours après la mise en ligne, vous pouvez me contacter par message pour toute question ou tout souci sur votre site. Au-delà, vous pouvez choisir un pack Support si vous voulez rester accompagné.",
+      "Pendant 30 jours après la mise en ligne, je corrige gratuitement les bugs et je fais les petites retouches, comme un texte, une couleur ou une image. C'est inclus dans chaque offre. Les packs Support (250 € ou 450 € pour 3 mois, avec un nombre d'heures défini) sont autre chose : ils prennent le relais ensuite, si vous voulez pouvoir demander des modifications régulièrement.",
   },
 ];

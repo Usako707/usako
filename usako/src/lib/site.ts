@@ -10,6 +10,11 @@ export const SITE_REGION = "Haute-Savoie";
 export const SITE_COUNTRY = "FR";
 // Image de partage (Open Graph, X, JSON-LD) : 1200x630, environ 55 Ko.
 export const OG_IMAGE = "/assets/og-usako.jpg";
+// Mesure d'audience Google Analytics 4 (propriete "usako.fr", flux web https://usako.fr).
+// Chargee uniquement apres consentement : voir GoogleAnalytics.tsx.
+export const GA_MEASUREMENT_ID = "G-XTT29C25KT";
+export const COOKIE_CONSENT_KEY = "cookies-consent";
+export const COOKIE_CONSENT_EVENT = "cookies-consent-change";
 export const SITE_SIRET = "989 210 521 00013";
 
 export const HOME_TITLE =

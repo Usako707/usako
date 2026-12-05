@@ -3,6 +3,7 @@ import { Sora, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/app/_components/Footer";
 import { CookieBanner } from "@/app/_components/CookieBanner";
+import { GoogleAnalytics } from "@/app/_components/GoogleAnalytics";
 import { JsonLd } from "@/app/_components/JsonLd";
 import {
   HOME_DESCRIPTION,
@@ -77,6 +78,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <CookieBanner />
+          <GoogleAnalytics />
         </div>
       </body>
     </html>

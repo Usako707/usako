@@ -39,7 +39,7 @@ export function ContactForm() {
     rendered.current = true;
     window.turnstile.render(widgetRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
-      theme: "dark",
+      theme: "light",
       callback: (value) => setToken(value),
       "expired-callback": () => setToken(""),
       "error-callback": () => setToken(""),
@@ -68,41 +68,41 @@ export function ContactForm() {
         />
         <input type="hidden" name="renderedAt" value={renderedAt} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="space-y-2 text-sm text-slate-200">
+          <label className="space-y-2 text-sm font-medium text-[#1e1236]">
             Nom
             <input
               name="name"
               placeholder="Votre nom"
               required
-              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+              className="w-full rounded-2xl border border-[#d9ccef] bg-white px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#5b2ea6] focus:outline-none focus:ring-2 focus:ring-[#5b2ea633]"
             />
           </label>
-          <label className="space-y-2 text-sm text-slate-200">
+          <label className="space-y-2 text-sm font-medium text-[#1e1236]">
             Email
             <input
               name="email"
               type="email"
               placeholder="nom@entreprise.fr"
               required
-              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+              className="w-full rounded-2xl border border-[#d9ccef] bg-white px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#5b2ea6] focus:outline-none focus:ring-2 focus:ring-[#5b2ea633]"
             />
           </label>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="space-y-2 text-sm text-slate-200">
+          <label className="space-y-2 text-sm font-medium text-[#1e1236]">
             Société
             <input
               name="company"
               placeholder="Nom de marque"
-              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+              className="w-full rounded-2xl border border-[#d9ccef] bg-white px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#5b2ea6] focus:outline-none focus:ring-2 focus:ring-[#5b2ea633]"
             />
           </label>
-          <label className="space-y-2 text-sm text-slate-200">
+          <label className="space-y-2 text-sm font-medium text-[#1e1236]">
             Budget
             <select
               name="budget"
-              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+              className="w-full rounded-2xl border border-[#d9ccef] bg-white px-4 py-3 text-base text-[#1e1236] focus:border-[#5b2ea6] focus:outline-none focus:ring-2 focus:ring-[#5b2ea633]"
               defaultValue=""
             >
               <option value="" disabled>
@@ -117,36 +117,36 @@ export function ContactForm() {
           </label>
         </div>
 
-        <label className="space-y-2 text-sm text-slate-200">
+        <label className="space-y-2 text-sm font-medium text-[#1e1236]">
           Délais
           <input
             name="timeline"
             placeholder="Date souhaitée, jalons, contraintes"
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+            className="w-full rounded-2xl border border-[#d9ccef] bg-white px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#5b2ea6] focus:outline-none focus:ring-2 focus:ring-[#5b2ea633]"
           />
         </label>
 
-        <label className="space-y-2 text-sm text-slate-200">
+        <label className="space-y-2 text-sm font-medium text-[#1e1236]">
           Message
           <textarea
             name="message"
             rows={5}
             placeholder="Décrivez votre besoin, vos inspirations, vos objectifs."
             required
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+            className="w-full rounded-2xl border border-[#d9ccef] bg-white px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#5b2ea6] focus:outline-none focus:ring-2 focus:ring-[#5b2ea633]"
           />
         </label>
 
         <div ref={widgetRef} className="flex justify-center" />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-400/80">
+          <p className="text-xs text-[#4a3f63]">
             Vos informations restent privées et ne sont pas partagées.
           </p>
           <button
             type="submit"
             disabled={!token}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5ce1ff] px-5 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5b2ea6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4c2a8a] disabled:opacity-50"
           >
             Envoyer la demande
             <ArrowRight className="h-4 w-4" />
