@@ -3,18 +3,21 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+import { COOKIE_CONSENT_EVENT, COOKIE_CONSENT_KEY } from "@/lib/site";
+
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!localStorage.getItem("cookies-consent")) {
-      setVisible(true);
-    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage n'existe pas cote serveur : on lit le choix apres l'hydratation
+    setVisible(!localStorage.getItem(COOKIE_CONSENT_KEY));
   }, []);
 
   function handleConsent(accepted: boolean) {
-    localStorage.setItem("cookies-consent", accepted ? "accepted" : "refused");
+    localStorage.setItem(COOKIE_CONSENT_KEY, accepted ? "accepted" : "refused");
     setVisible(false);
+    // Previent Google Analytics, qui ne se charge qu'apres un "Accepter".
+    window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   }
 
   if (!visible) return null;
@@ -23,7 +26,7 @@ export function CookieBanner() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1d0f40]/95 px-4 py-4 backdrop-blur-md sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-300/85">
-          Ce site utilise des cookies pour améliorer votre expérience.{" "}
+          Ce site peut utiliser Google Analytics, avec votre accord, pour mesurer sa fréquentation.{" "}
           <Link
             href="/confidentialite"
             className="text-[#c4b5fd] underline underline-offset-2 transition hover:text-[#ddd6fe]"

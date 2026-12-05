@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const lastModified = new Date("2026-09-14");
+const lastModified = new Date("2026-12-05");
 
 const pages: Array<{
   path: string;

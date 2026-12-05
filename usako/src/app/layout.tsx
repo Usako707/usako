@@ -3,10 +3,12 @@ import { Sora, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/app/_components/Footer";
 import { CookieBanner } from "@/app/_components/CookieBanner";
+import { GoogleAnalytics } from "@/app/_components/GoogleAnalytics";
 import { JsonLd } from "@/app/_components/JsonLd";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
+  OG_IMAGE,
   SITE_NAME,
   SITE_URL,
   professionalServiceJsonLd,
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/img.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Usako, création de sites web sur mesure à Annecy et Sillingy",
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/assets/img.png"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -76,6 +78,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <CookieBanner />
+          <GoogleAnalytics />
         </div>
       </body>
     </html>

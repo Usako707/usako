@@ -27,12 +27,12 @@ export const faqs: FaqItem[] = [
   {
     question: "Que comprend le prix ?",
     answer:
-      "Le design sur mesure, le développement, le responsive (mobile/tablette), le SEO de base, la mise en ligne et 30 jours de support après livraison. Pas de frais cachés.",
+      "Le design sur mesure, le développement, le responsive (mobile/tablette), un SEO complet (titres et descriptions, plan du site, données structurées, fichier llms.txt pour les assistants IA, envoi à la Google Search Console), la mise en ligne et 30 jours de corrections offertes après la mise en ligne. Pas de frais cachés.",
   },
   {
     question: "Et si je veux des modifications après la livraison ?",
     answer:
-      "Vous avez 30 jours de support inclus. Au-delà, des packs support (Light ou Confort) sont disponibles pour des modifications mineures. Les évolutions majeures font l'objet d'un nouveau devis.",
+      "Pendant 30 jours après la mise en ligne, les corrections de bugs et les petites retouches sont offertes. Ensuite, les packs Support (Light à 250 € ou Confort à 450 €, pour 3 mois) prennent le relais pour les modifications mineures. Les évolutions majeures font l'objet d'un nouveau devis.",
   },
   {
     question: "Quels moyens de paiement acceptez-vous ?",

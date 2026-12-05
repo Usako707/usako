@@ -34,6 +34,9 @@ export type HomePlan = {
   name: string;
   price: string;
   items: string[];
+  // Utilises sur la page /offres.
+  audience: string;
+  delay: string;
 };
 
 export const plans: HomePlan[] = [
@@ -43,10 +46,13 @@ export const plans: HomePlan[] = [
     items: [
       "Page unique optimisée pour la conversion",
       "Design moderne et sur mesure",
-      "SEO de base + responsive mobile",
+      "SEO complet + responsive mobile",
       "Code source livré, il vous appartient",
-      "1 round de corrections inclus",
+      "30 jours de corrections offertes",
     ],
+    audience:
+      "Pour présenter une seule offre ou une seule activité : un service, un événement, un lancement.",
+    delay: "1 à 3 semaines",
   },
   {
     name: "Site vitrine",
@@ -54,10 +60,13 @@ export const plans: HomePlan[] = [
     items: [
       "Jusqu'à 5 pages",
       "Design sur mesure + animations soignées",
-      "SEO technique + responsive",
+      "SEO complet + responsive",
       "Formulaire de contact",
-      "Support 30 jours inclus",
+      "30 jours de corrections offertes",
     ],
+    audience:
+      "Pour un artisan, un commerce ou un cabinet qui veut présenter son activité, ses réalisations et ses coordonnées sur quelques pages.",
+    delay: "1 à 3 semaines",
   },
   {
     name: "E-commerce",
@@ -65,10 +74,13 @@ export const plans: HomePlan[] = [
     items: [
       "Boutique complète (Stripe)",
       "Gestion produits + paiements sécurisés",
-      "SEO + optimisation vitesse",
+      "SEO complet + optimisation vitesse",
       "Accompagnement personnalisé",
-      "Support 30 jours inclus",
+      "30 jours de corrections offertes",
     ],
+    audience:
+      "Pour vendre vos produits en ligne, avec paiement par carte et gestion des commandes.",
+    delay: "Indiqué dans le devis",
   },
   {
     name: "Application métier",
@@ -77,9 +89,12 @@ export const plans: HomePlan[] = [
       "Back-office et espaces clients sécurisés",
       "Logique métier sur mesure, adaptée à vos process",
       "Connexion à vos outils existants, API et exports",
-      "Code source livré, il vous appartient",
       "Accompagnement à la prise en main",
+      "30 jours de corrections offertes",
     ],
+    audience:
+      "Pour un outil sur mesure : espace client, back-office, réservation ou suivi de commandes.",
+    delay: "Plusieurs semaines",
   },
 ];
 
