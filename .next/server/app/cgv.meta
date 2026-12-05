@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/cgv/layout,_N_T_/cgv/page,_N_T_/cgv"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/cgv/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/a2ef0ba5947da367a02f4bf297606a66e79787644069d9d2808697bce2260e6e/$/cgv",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/cgv/page"
+    },
+    "isFallback": false
+  }
+}
