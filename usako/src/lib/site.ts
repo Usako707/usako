@@ -10,9 +10,14 @@ export const SITE_COUNTRY = "FR";
 export const SITE_SIRET = "989 210 521 00013";
 
 export const HOME_TITLE =
-  "Développeuse web Symfony & Next.js à Annecy | Usako";
+  "Création de sites web à Annecy et en Haute-Savoie | Usako";
 export const HOME_DESCRIPTION =
-  "Développement web sur mesure : applications métier, back-offices, espaces clients sécurisés. Symfony et Next.js. Annecy, Haute-Savoie et à distance.";
+  "Sites web sur mesure pour artisans et petites entreprises d'Annecy et de Haute-Savoie : un site à votre nom, une fiche Google soignée, de la visibilité locale.";
+
+// Lien vers les avis Google de la fiche Usako.
+// Lien public de la fiche Google Business (bouton "Partager").
+export const GOOGLE_REVIEWS_URL =
+  "https://share.google/hfqqASgO6BDvLCNAa";
 
 export const SERVICE_AREA_VISIBLE =
   "Sillingy, Annecy et alentours (Haute-Savoie), aussi à distance";
