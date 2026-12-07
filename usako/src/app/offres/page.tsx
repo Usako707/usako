@@ -54,7 +54,7 @@ function offresJsonLd() {
   const hebergementOffers = hebergementPlans.map((plan) => ({
     "@type": "Offer",
     name: plan.name,
-    description: plan.audience,
+    description: `${plan.audience} Sans engagement.`,
     priceCurrency: "EUR",
     price: plan.priceAmount,
     priceSpecification: {

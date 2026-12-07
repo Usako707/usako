@@ -117,7 +117,7 @@ export const hebergementPlans: HebergementPlan[] = [
 ];
 
 export const hebergementPromesse =
-  "Le site et le domaine restent à vous : vous êtes libre de partir quand vous voulez, avec tout votre site.";
+  "Sans engagement : le site et le domaine restent à vous. Vous êtes libre de partir quand vous voulez, avec tout votre site.";
 
 export const offresFaqs: FaqItem[] = [
   {
@@ -158,6 +158,6 @@ export const offresFaqs: FaqItem[] = [
   {
     question: "Que comprennent les formules d'hébergement et de maintenance ?",
     answer:
-      "La formule Essentiel, à 35 € par mois, comprend l'hébergement chez Infomaniak en Suisse, le nom de domaine enregistré à votre nom, le certificat SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et les adresses mail professionnelles. La formule Sérénité, à 79 € par mois, reprend le tout, plus 1 h de petites modifications par mois et un bilan mensuel des visites et du référencement Google. Le site et le domaine restent à vous : vous êtes libre de partir quand vous voulez, avec tout votre site.",
+      "La formule Essentiel, à 35 € par mois, comprend l'hébergement chez Infomaniak en Suisse, le nom de domaine enregistré à votre nom, le certificat SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et les adresses mail professionnelles. La formule Sérénité, à 79 € par mois, reprend le tout, plus 1 h de petites modifications par mois et un bilan mensuel des visites et du référencement Google. Sans engagement : le site et le domaine restent à vous. Vous êtes libre de partir quand vous voulez, avec tout votre site.",
   },
 ];
