@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "../../../../../../lib/prisma";
 import { isAuthenticated } from "../../../../../../lib/auth";
 import { generateInvoicePdf } from "../../../../../../lib/generateInvoicePdf";
+import { parseQuoteLines } from "../../../../../../lib/billing";
 
 export const runtime = "nodejs";
 
@@ -17,7 +18,7 @@ export async function GET(
 
   const invoice = await prisma.invoice.findUnique({
     where: { id: parseInt(id) },
-    include: { client: true },
+    include: { client: true, quote: true },
   });
 
   if (!invoice) {
@@ -34,6 +35,9 @@ export async function GET(
     description: invoice.description ?? "Prestation web",
     amount: invoice.amount,
     paidAt: invoice.paidAt?.toLocaleDateString("fr-FR"),
+    // Facture issue d'un devis : on reprend son detail ligne par ligne.
+    lines: invoice.quote ? (parseQuoteLines(invoice.quote.lines) ?? undefined) : undefined,
+    quoteNumber: invoice.quote?.number,
   });
 
   return new NextResponse(new Uint8Array(pdf), {

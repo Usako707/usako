@@ -1,0 +1,144 @@
+// Tests des regles de facturation : npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  addOneMonth,
+  dayFromInput,
+  formatEurosPdf,
+  linesTotal,
+  nextNumber,
+  parisDayKey,
+  parseQuoteLines,
+  reminderMailto,
+  subscriptionBadge,
+} from "./billing";
+import { generateInvoicePdf, generateQuotePdf } from "./generateInvoicePdf";
+
+test("numerotation annuelle a partir du plus grand numero", () => {
+  assert.equal(nextNumber("D", 2026, []), "D-2026-001");
+  assert.equal(
+    nextNumber("D", 2026, ["D-2026-001", "D-2026-007", "D-2025-099"]),
+    "D-2026-008",
+  );
+  assert.equal(nextNumber("D", 2027, ["D-2026-012"]), "D-2027-001");
+  assert.equal(
+    nextNumber("USAKO", 2026, ["USAKO-2026-002", "USAKO-2026-010"]),
+    "USAKO-2026-011",
+  );
+});
+
+test("echeance mensuelle sur le jour d'ancrage", () => {
+  const jan31 = dayFromInput("2027-01-31")!;
+  const feb = addOneMonth(jan31, 31);
+  assert.equal(parisDayKey(feb), "2027-02-28");
+  assert.equal(parisDayKey(addOneMonth(feb, 31)), "2027-03-31");
+  assert.equal(parisDayKey(addOneMonth(dayFromInput("2026-12-15")!, 15)), "2027-01-15");
+});
+
+test("dates de formulaire", () => {
+  assert.equal(dayFromInput("2026-02-30"), null);
+  assert.equal(dayFromInput("abc"), null);
+  assert.equal(parisDayKey(dayFromInput("2026-07-01")!), "2026-07-01");
+});
+
+test("badge abonnement", () => {
+  const now = new Date("2026-12-07T10:00:00Z");
+  const base = { status: "ACTIVE" as const, lastPaidAt: null };
+  assert.equal(
+    subscriptionBadge({ ...base, nextDueDate: dayFromInput("2026-12-01")! }, now),
+    "LATE",
+  );
+  assert.equal(
+    subscriptionBadge({ ...base, nextDueDate: dayFromInput("2026-12-07")! }, now),
+    "UPCOMING",
+  );
+  assert.equal(
+    subscriptionBadge(
+      {
+        ...base,
+        nextDueDate: dayFromInput("2027-01-01")!,
+        lastPaidAt: new Date("2026-12-02T09:00:00Z"),
+      },
+      now,
+    ),
+    "PAID",
+  );
+  assert.equal(
+    subscriptionBadge(
+      { status: "CANCELLED", lastPaidAt: null, nextDueDate: dayFromInput("2026-01-01")! },
+      now,
+    ),
+    "CANCELLED",
+  );
+});
+
+test("lignes de devis", () => {
+  assert.equal(parseQuoteLines([]), null);
+  assert.equal(parseQuoteLines([{ label: "", amount: 100 }]), null);
+  assert.equal(parseQuoteLines([{ label: "Site", amount: -1 }]), null);
+  const lines = parseQuoteLines([
+    { label: " Maquette ", amount: 40000 },
+    { label: "Intégration", amount: 80000 },
+  ]);
+  assert.deepEqual(lines, [
+    { label: "Maquette", amount: 40000 },
+    { label: "Intégration", amount: 80000 },
+  ]);
+  assert.equal(linesTotal(lines!), 120000);
+});
+
+test("montants PDF", () => {
+  assert.equal(formatEurosPdf(3500), "35,00 €");
+  assert.equal(formatEurosPdf(123456789), "1 234 567,89 €");
+});
+
+test("relance : mailto pre-rempli, sans envoi", () => {
+  const href = reminderMailto({
+    email: "marie@boulangerie-exemple.fr",
+    name: "Marie",
+    offerLabel: "Essentiel",
+    amount: 3500,
+    dueDate: dayFromInput("2026-12-01")!,
+  });
+  assert.ok(href.startsWith("mailto:marie%40boulangerie-exemple.fr?subject="));
+  const body = decodeURIComponent(href.split("&body=")[1]);
+  assert.match(body, /Bonjour Marie,/);
+  assert.match(body, /01\/12\/2026/);
+  assert.ok(!body.includes("\u2014"));
+});
+
+function pdfText(buffer: Buffer): string {
+  return buffer.toString("latin1");
+}
+
+test("PDF facture et devis : mention TVA", () => {
+  const common = {
+    number: "D-2026-001",
+    date: "07/12/2026",
+    clientName: "Marie Dupont",
+    clientEmail: "marie@boulangerie-exemple.fr",
+    description: "Création de site vitrine",
+    amount: 120000,
+  };
+  const quote = pdfText(
+    generateQuotePdf({
+      ...common,
+      validUntil: "06/01/2027",
+      lines: [
+        { label: "Maquette", amount: 40000 },
+        { label: "Intégration", amount: 80000 },
+      ],
+    }),
+  );
+  assert.ok(quote.startsWith("%PDF"));
+  assert.match(quote, /293 B du CGI/);
+  assert.match(quote, /DEVIS/);
+  assert.match(quote, /SIRET/);
+
+  const invoice = pdfText(
+    generateInvoicePdf({ ...common, number: "USAKO-2026-003", quoteNumber: "D-2026-001" }),
+  );
+  assert.match(invoice, /293 B du CGI/);
+  assert.match(invoice, /FACTURE/);
+  assert.match(invoice, /D-2026-001/);
+});

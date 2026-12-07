@@ -4,6 +4,7 @@ import { isAuthenticated } from "../../../../lib/auth";
 import { generateInvoicePdf } from "../../../../lib/generateInvoicePdf";
 import { sendMail } from "../../../../lib/sendMail";
 import { escapeHtml } from "../../../../lib/escapeHtml";
+import { nextInvoiceNumber } from "../../../../lib/numbering";
 
 export const runtime = "nodejs";
 
@@ -59,12 +60,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Client introuvable." }, { status: 404 });
   }
 
-  // Generate invoice number
-  const year = new Date().getFullYear();
-  const count = await prisma.invoice.count({
-    where: { number: { startsWith: `USAKO-${year}` } },
-  });
-  const number = `USAKO-${year}-${String(count + 1).padStart(3, "0")}`;
+  // Numero suivant de la serie USAKO-AAAA-NNN
+  const number = await nextInvoiceNumber();
 
   const finalStatus =
     (status as "DRAFT" | "SENT" | "PAID") || (paymentId ? "PAID" : "SENT");
