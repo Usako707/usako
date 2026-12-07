@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { TVA_MENTION, formatEurosPdf, type QuoteLine } from "./billing";
 
 type InvoiceData = {
   number: string;
@@ -10,12 +11,26 @@ type InvoiceData = {
   description: string;
   amount: number; // in cents
   paidAt?: string;
+  /** Detail facultatif. Sans lignes, la description fait une seule ligne. */
+  lines?: QuoteLine[];
+  /** Numero du devis d'origine, affiche sous la date. */
+  quoteNumber?: string;
 };
 
-export function generateInvoicePdf(data: InvoiceData): Buffer {
+type QuoteData = Omit<InvoiceData, "paidAt" | "quoteNumber"> & {
+  validUntil?: string;
+};
+
+type DocumentData = InvoiceData & {
+  kind: "FACTURE" | "DEVIS";
+  validUntil?: string;
+};
+
+function generateDocumentPdf(data: DocumentData): Buffer {
   const doc = new jsPDF();
-  const amountEur = (data.amount / 100).toFixed(2);
   const pageWidth = doc.internal.pageSize.getWidth();
+  const isQuote = data.kind === "DEVIS";
+  const total = formatEurosPdf(data.amount);
 
   // Header - Usako
   doc.setFontSize(24);
@@ -34,20 +49,23 @@ export function generateInvoicePdf(data: InvoiceData): Buffer {
   doc.text("SIRET : 989 210 521 00013", 20, 55);
   doc.text("Email : contact@usako.fr", 20, 60);
 
-  // Invoice title - right side
+  // Title - right side
   doc.setFontSize(18);
   doc.setTextColor(30, 30, 30);
-  doc.text("FACTURE", pageWidth - 20, 25, { align: "right" });
+  doc.text(data.kind, pageWidth - 20, 25, { align: "right" });
 
   doc.setFontSize(10);
   doc.setTextColor(120, 120, 120);
-  doc.text(`N° ${data.number}`, pageWidth - 20, 33, { align: "right" });
-  doc.text(`Date : ${data.date}`, pageWidth - 20, 39, { align: "right" });
-  if (data.paidAt) {
-    doc.text(`Payée le : ${data.paidAt}`, pageWidth - 20, 45, {
-      align: "right",
-    });
-  }
+  let headerY = 33;
+  const headerLine = (text: string) => {
+    doc.text(text, pageWidth - 20, headerY, { align: "right" });
+    headerY += 6;
+  };
+  headerLine(`N° ${data.number}`);
+  headerLine(`Date : ${data.date}`);
+  if (isQuote && data.validUntil) headerLine(`Valable jusqu'au : ${data.validUntil}`);
+  if (!isQuote && data.quoteNumber) headerLine(`Devis : ${data.quoteNumber}`);
+  if (!isQuote && data.paidAt) headerLine(`Payée le : ${data.paidAt}`);
 
   // Client box
   doc.setDrawColor(220, 220, 220);
@@ -55,7 +73,7 @@ export function generateInvoicePdf(data: InvoiceData): Buffer {
 
   doc.setFontSize(8);
   doc.setTextColor(160, 160, 160);
-  doc.text("FACTURÉ À", 25, 79);
+  doc.text(isQuote ? "DESTINATAIRE" : "FACTURÉ À", 25, 79);
 
   doc.setFontSize(10);
   doc.setTextColor(60, 60, 60);
@@ -86,62 +104,86 @@ export function generateInvoicePdf(data: InvoiceData): Buffer {
   doc.text("DESCRIPTION", 25, tableTop + 7);
   doc.text("MONTANT HT", pageWidth - 25, tableTop + 7, { align: "right" });
 
-  // Table row
+  // Rows
+  const rows: QuoteLine[] =
+    data.lines && data.lines.length > 0
+      ? data.lines
+      : [{ label: data.description, amount: data.amount }];
+
+  let y = tableTop + 20;
+  if (data.lines && data.lines.length > 0 && data.description) {
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(40, 40, 40);
+    const title = doc.splitTextToSize(data.description, pageWidth - 90);
+    doc.text(title, 25, y);
+    y += title.length * 5 + 3;
+    doc.setFont("helvetica", "normal");
+  }
+
   doc.setFontSize(10);
   doc.setTextColor(60, 60, 60);
-  doc.text(data.description, 25, tableTop + 20);
-  doc.text(`${amountEur} €`, pageWidth - 25, tableTop + 20, {
-    align: "right",
-  });
+  for (const row of rows) {
+    const label = doc.splitTextToSize(row.label, pageWidth - 90);
+    doc.text(label, 25, y);
+    doc.text(formatEurosPdf(row.amount), pageWidth - 25, y, { align: "right" });
+    y += label.length * 5 + 3;
+  }
 
   // Line
+  y += 2;
   doc.setDrawColor(220, 220, 220);
-  doc.line(20, tableTop + 28, pageWidth - 20, tableTop + 28);
+  doc.line(20, y, pageWidth - 20, y);
 
   // Total section
+  const totalsTop = y + 12;
   doc.setFontSize(10);
   doc.setTextColor(80, 80, 80);
-  doc.text("Total HT", 130, tableTop + 40);
+  doc.text("Total HT", 130, totalsTop);
   doc.setFont("helvetica", "bold");
-  doc.text(`${amountEur} €`, pageWidth - 25, tableTop + 40, {
-    align: "right",
-  });
+  doc.text(total, pageWidth - 25, totalsTop, { align: "right" });
 
   doc.setFont("helvetica", "normal");
   doc.setTextColor(120, 120, 120);
-  doc.text("TVA", 130, tableTop + 48);
-  doc.text("Non applicable", pageWidth - 25, tableTop + 48, {
-    align: "right",
-  });
+  doc.text("TVA", 130, totalsTop + 8);
+  doc.text("Non applicable", pageWidth - 25, totalsTop + 8, { align: "right" });
 
-  // Total TTC
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.setTextColor(30, 30, 30);
-  doc.text("Total TTC", 130, tableTop + 62);
-  doc.text(`${amountEur} €`, pageWidth - 25, tableTop + 62, {
-    align: "right",
-  });
+  doc.text("Total TTC", 130, totalsTop + 22);
+  doc.text(total, pageWidth - 25, totalsTop + 22, { align: "right" });
 
   // Paid badge
-  if (data.paidAt) {
+  if (!isQuote && data.paidAt) {
     doc.setFillColor(230, 255, 245);
-    doc.roundedRect(130, tableTop + 70, pageWidth - 155, 10, 2, 2, "F");
+    doc.roundedRect(130, totalsTop + 30, pageWidth - 155, 10, 2, 2, "F");
     doc.setFontSize(9);
     doc.setTextColor(0, 135, 90);
-    doc.text("PAYÉE", pageWidth / 2 + 30, tableTop + 77, { align: "center" });
+    doc.text("PAYÉE", pageWidth / 2 + 30, totalsTop + 37, { align: "center" });
+  }
+
+  // Acceptance block on quotes
+  if (isQuote) {
+    const signTop = totalsTop + 40;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(90, 90, 90);
+    doc.text(
+      "Bon pour accord (date et signature du client) :",
+      20,
+      signTop,
+      { maxWidth: pageWidth - 40 },
+    );
+    doc.setDrawColor(200, 200, 200);
+    doc.roundedRect(20, signTop + 5, 90, 28, 2, 2, "S");
   }
 
   // Footer
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(160, 160, 160);
-  doc.text(
-    "TVA non applicable, art. 293 B du CGI.",
-    pageWidth / 2,
-    275,
-    { align: "center" },
-  );
+  doc.text(`${TVA_MENTION}.`, pageWidth / 2, 275, { align: "center" });
   doc.text(
     "Usako - contact@usako.fr - SIRET 989 210 521 00013",
     pageWidth / 2,
@@ -150,4 +192,12 @@ export function generateInvoicePdf(data: InvoiceData): Buffer {
   );
 
   return Buffer.from(doc.output("arraybuffer"));
+}
+
+export function generateInvoicePdf(data: InvoiceData): Buffer {
+  return generateDocumentPdf({ ...data, kind: "FACTURE" });
+}
+
+export function generateQuotePdf(data: QuoteData): Buffer {
+  return generateDocumentPdf({ ...data, kind: "DEVIS" });
 }

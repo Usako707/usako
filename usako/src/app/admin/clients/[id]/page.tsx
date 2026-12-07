@@ -1,14 +1,30 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, useCallback, use } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import {
+  OFFERS,
+  TVA_MENTION,
+  formatDateFr,
+  formatEuros,
+  reminderMailto,
+  subscriptionBadge,
+  type OfferCode,
+  type SubscriptionBadge,
+} from "../../../../lib/billing";
+import { SubscriptionActions } from "../../_components/SubscriptionActions";
+import {
+  QuoteActions,
+  QuoteStatusSelect,
+} from "../../_components/QuoteActions";
 
 type Payment = {
   id: number;
   amount: number;
   description: string;
   email: string;
+  method: "STRIPE" | "VIREMENT";
   createdAt: string;
 };
 
@@ -28,6 +44,33 @@ type Project = {
   createdAt: string;
 };
 
+type Quote = {
+  id: number;
+  number: string;
+  amount: number;
+  status: string;
+  description: string | null;
+  issuedAt: string;
+  invoiceId: number | null;
+};
+
+type Subscription = {
+  id: number;
+  offer: OfferCode;
+  monthlyAmount: number;
+  status: "ACTIVE" | "PAUSED" | "CANCELLED";
+  startDate: string;
+  nextDueDate: string;
+  lastPaidAt: string | null;
+};
+
+type ClientEvent = {
+  id: number;
+  type: string;
+  message: string;
+  createdAt: string;
+};
+
 type Client = {
   id: number;
   name: string | null;
@@ -37,11 +80,66 @@ type Client = {
   address: string | null;
   notes: string | null;
   stripeId: string | null;
+  offer: OfferCode | null;
+  domain: string | null;
+  gaAccess: boolean;
+  gscAccess: boolean;
   createdAt: string;
   projects: Project[];
   invoices: Invoice[];
   payments: Payment[];
+  quotes: Quote[];
+  subscriptions: Subscription[];
+  events: ClientEvent[];
 };
+
+type HistoryItem = { key: string; date: Date; text: string };
+
+const badgeStyles: Record<SubscriptionBadge, { label: string; cls: string }> = {
+  PAID: { label: "Payé ce mois", cls: "bg-emerald-500/20 text-emerald-300" },
+  LATE: { label: "En retard", cls: "bg-rose-500/20 text-rose-300" },
+  UPCOMING: { label: "À venir", cls: "bg-blue-500/20 text-blue-300" },
+  PAUSED: { label: "Suspendu", cls: "bg-white/10 text-slate-300" },
+  CANCELLED: { label: "Résilié", cls: "bg-white/10 text-slate-400" },
+};
+
+/**
+ * Historique : le journal (relances, acces, devis, abonnements) complete par
+ * ce qui existait avant lui (creation de la fiche, factures, paiements Stripe).
+ * Une facture deja citee dans le journal n'est pas repetee.
+ */
+function buildHistory(client: Client): HistoryItem[] {
+  const items: HistoryItem[] = client.events.map((e) => ({
+    key: `e${e.id}`,
+    date: new Date(e.createdAt),
+    text: e.message,
+  }));
+  const journal = client.events.map((e) => e.message).join("\n");
+
+  for (const inv of client.invoices) {
+    if (journal.includes(inv.number)) continue;
+    items.push({
+      key: `i${inv.id}`,
+      date: new Date(inv.createdAt),
+      text: `Facture ${inv.number} émise (${formatEuros(inv.amount)})`,
+    });
+  }
+  for (const pay of client.payments) {
+    if (pay.method !== "STRIPE") continue;
+    items.push({
+      key: `p${pay.id}`,
+      date: new Date(pay.createdAt),
+      text: `Paiement Stripe reçu (${formatEuros(pay.amount)}) : ${pay.description}`,
+    });
+  }
+  items.push({
+    key: "created",
+    date: new Date(client.createdAt),
+    text: "Fiche client créée",
+  });
+
+  return items.sort((a, b) => b.date.getTime() - a.date.getTime());
+}
 
 export default function ClientDetailPage({
   params,
@@ -56,12 +154,16 @@ export default function ClientDetailPage({
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  useEffect(() => {
-    fetch(`/api/admin/clients/${id}`)
-      .then((r) => r.json())
+  const load = useCallback(() => {
+    return fetch(`/api/admin/clients/${id}`)
+      .then((r) => (r.ok ? r.json() : null))
       .then(setClient)
       .finally(() => setLoading(false));
   }, [id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,6 +173,7 @@ export default function ClientDetailPage({
     setSuccess(false);
 
     const form = new FormData(e.currentTarget);
+    const offer = form.get("offer");
 
     const res = await fetch(`/api/admin/clients/${id}`, {
       method: "PUT",
@@ -82,12 +185,15 @@ export default function ClientDetailPage({
         phone: form.get("phone"),
         address: form.get("address"),
         notes: form.get("notes"),
+        offer: offer ? offer : null,
+        domain: form.get("domain") ?? "",
+        gaAccess: form.get("gaAccess") === "on",
+        gscAccess: form.get("gscAccess") === "on",
       }),
     });
 
     if (res.ok) {
-      const updated = await res.json();
-      setClient({ ...client, ...updated });
+      await load();
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } else {
@@ -99,12 +205,24 @@ export default function ClientDetailPage({
   async function handleDelete() {
     if (!confirm("Supprimer ce client et toutes ses données ?")) return;
 
-    await fetch(`/api/admin/clients/${id}`, { method: "DELETE" });
-    router.push("/admin");
+    const res = await fetch(`/api/admin/clients/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      router.push("/admin");
+    } else {
+      setError(
+        "Suppression impossible : ce client a des factures ou des devis, qui doivent être conservés.",
+      );
+    }
   }
 
   const inputClass =
     "w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]";
+  const checkboxClass =
+    "h-4 w-4 rounded border-white/10 bg-white/[0.04] text-[#5ce1ff] focus:ring-[#5ce1ff33]";
+  const headRow =
+    "border-b border-white/10 bg-white/[0.04] text-left text-xs uppercase tracking-wider text-slate-300/70";
+  const bodyRow =
+    "border-b border-white/5 text-slate-200 transition hover:bg-white/[0.02]";
 
   if (loading) {
     return (
@@ -128,9 +246,12 @@ export default function ClientDetailPage({
     COMPLETED: { label: "Terminé", cls: "bg-emerald-500/20 text-emerald-300" },
     ARCHIVED: { label: "Archivé", cls: "bg-white/10 text-slate-400" },
     PAID: { label: "Payée", cls: "bg-emerald-500/20 text-emerald-300" },
-    SENT: { label: "Envoyée", cls: "bg-amber-500/20 text-amber-300" },
-    CANCELLED: { label: "Annulée", cls: "bg-rose-500/20 text-rose-300" },
+    SENT: { label: "Non payée", cls: "bg-rose-500/20 text-rose-300" },
+    CANCELLED: { label: "Annulée", cls: "bg-white/10 text-slate-400" },
   };
+
+  const invoiceNumbers = new Map(client.invoices.map((i) => [i.id, i.number]));
+  const history = buildHistory(client);
 
   return (
     <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10">
@@ -142,6 +263,9 @@ export default function ClientDetailPage({
           >
             &larr; Retour au tableau de bord
           </Link>
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-300/80">
+            fiche client
+          </p>
           <h1 className="text-2xl font-semibold text-white">
             {client.name || client.email}
           </h1>
@@ -195,7 +319,7 @@ export default function ClientDetailPage({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="space-y-2 text-sm text-slate-300">
-              Société
+              Entreprise
               <input
                 name="company"
                 defaultValue={client.company ?? ""}
@@ -213,7 +337,7 @@ export default function ClientDetailPage({
             </label>
           </div>
 
-          <label className="space-y-2 text-sm text-slate-300">
+          <label className="block space-y-2 text-sm text-slate-300">
             Adresse
             <input
               name="address"
@@ -222,7 +346,57 @@ export default function ClientDetailPage({
             />
           </label>
 
-          <label className="space-y-2 text-sm text-slate-300">
+          <h2 className="pt-2 text-lg font-semibold text-white">Offre et accès</h2>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="space-y-2 text-sm text-slate-300">
+              Offre
+              <select
+                name="offer"
+                defaultValue={client.offer ?? ""}
+                className={inputClass}
+              >
+                <option value="">Aucune</option>
+                {(Object.keys(OFFERS) as OfferCode[]).map((code) => (
+                  <option key={code} value={code}>
+                    {OFFERS[code].label} ({formatEuros(OFFERS[code].monthlyAmount)}/mois)
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="space-y-2 text-sm text-slate-300">
+              Domaine
+              <input
+                name="domain"
+                placeholder="exemple.fr"
+                defaultValue={client.domain ?? ""}
+                className={inputClass}
+              />
+            </label>
+          </div>
+
+          <div className="space-y-3">
+            <label className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-200">
+              <input
+                type="checkbox"
+                name="gaAccess"
+                defaultChecked={client.gaAccess}
+                className={checkboxClass}
+              />
+              Accès Google Analytics reçu
+            </label>
+            <label className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-200">
+              <input
+                type="checkbox"
+                name="gscAccess"
+                defaultChecked={client.gscAccess}
+                className={checkboxClass}
+              />
+              Accès Google Search Console reçu
+            </label>
+          </div>
+
+          <label className="block space-y-2 text-sm text-slate-300">
             Notes
             <textarea
               name="notes"
@@ -252,14 +426,123 @@ export default function ClientDetailPage({
           </div>
         </form>
 
+        {/* Subscriptions */}
+        {client.subscriptions.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold text-white">Abonnements</h2>
+            <div className="space-y-3">
+              {client.subscriptions.map((sub) => {
+                const due = new Date(sub.nextDueDate);
+                const badge = subscriptionBadge({
+                  status: sub.status,
+                  nextDueDate: due,
+                  lastPaidAt: sub.lastPaidAt ? new Date(sub.lastPaidAt) : null,
+                });
+                return (
+                  <div
+                    key={sub.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-[#5ce1ff14] px-2 py-0.5 text-xs text-[#5ce1ff]">
+                          {OFFERS[sub.offer].label}
+                        </span>
+                        <span className="text-sm text-white">
+                          {formatEuros(sub.monthlyAmount)}/mois
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-xs ${badgeStyles[badge].cls}`}
+                        >
+                          {badgeStyles[badge].label}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-400">
+                        Depuis le {formatDateFr(new Date(sub.startDate))}, prochaine
+                        échéance le {formatDateFr(due)}
+                      </p>
+                    </div>
+                    <SubscriptionActions
+                      subscriptionId={sub.id}
+                      status={sub.status}
+                      late={badge === "LATE"}
+                      dueLabel={formatDateFr(due)}
+                      amountLabel={formatEuros(sub.monthlyAmount)}
+                      reminderHref={reminderMailto({
+                        email: client.email,
+                        name: client.name,
+                        offerLabel: OFFERS[sub.offer].label,
+                        amount: sub.monthlyAmount,
+                        dueDate: due,
+                      })}
+                      onDone={load}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Quotes */}
+        {client.quotes.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold text-white">Devis</h2>
+            <div className="overflow-x-auto rounded-2xl border border-white/10">
+              <table className="w-full min-w-[600px] text-sm">
+                <thead>
+                  <tr className={headRow}>
+                    <th className="px-4 py-3">N°</th>
+                    <th className="px-4 py-3">Date</th>
+                    <th className="px-4 py-3 text-right">Montant</th>
+                    <th className="px-4 py-3">Statut</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {client.quotes.map((q) => (
+                    <tr key={q.id} className={bodyRow}>
+                      <td className="px-4 py-3 font-medium text-white">{q.number}</td>
+                      <td className="px-4 py-3">
+                        {formatDateFr(new Date(q.issuedAt))}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-white">
+                        {formatEuros(q.amount)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <QuoteStatusSelect
+                          quoteId={q.id}
+                          status={q.status}
+                          invoiced={q.invoiceId !== null}
+                          onDone={load}
+                        />
+                      </td>
+                      <td className="px-4 py-3">
+                        <QuoteActions
+                          quoteId={q.id}
+                          status={q.status}
+                          invoiceNumber={
+                            q.invoiceId ? (invoiceNumbers.get(q.invoiceId) ?? null) : null
+                          }
+                          onDone={load}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         {/* Projects */}
         {client.projects.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-white">Projets</h2>
-            <div className="overflow-hidden rounded-2xl border border-white/10">
+            <div className="overflow-x-auto rounded-2xl border border-white/10">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 bg-white/[0.04] text-left text-xs uppercase tracking-wider text-slate-300/70">
+                  <tr className={headRow}>
                     <th className="px-4 py-3">Titre</th>
                     <th className="px-4 py-3">Statut</th>
                     <th className="px-4 py-3">Date</th>
@@ -267,10 +550,7 @@ export default function ClientDetailPage({
                 </thead>
                 <tbody>
                   {client.projects.map((p) => (
-                    <tr
-                      key={p.id}
-                      className="border-b border-white/5 text-slate-200 transition hover:bg-white/[0.02]"
-                    >
+                    <tr key={p.id} className={bodyRow}>
                       <td className="px-4 py-3">
                         <Link
                           href={`/admin/projects/${p.id}`}
@@ -300,11 +580,14 @@ export default function ClientDetailPage({
         {/* Invoices */}
         {client.invoices.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-white">Factures</h2>
-            <div className="overflow-hidden rounded-2xl border border-white/10">
-              <table className="w-full text-sm">
+            <div>
+              <h2 className="text-lg font-semibold text-white">Factures</h2>
+              <p className="mt-1 text-xs text-slate-400">{TVA_MENTION}</p>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-white/10">
+              <table className="w-full min-w-[560px] text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 bg-white/[0.04] text-left text-xs uppercase tracking-wider text-slate-300/70">
+                  <tr className={headRow}>
                     <th className="px-4 py-3">N°</th>
                     <th className="px-4 py-3">Statut</th>
                     <th className="px-4 py-3 text-right">Montant</th>
@@ -314,10 +597,7 @@ export default function ClientDetailPage({
                 </thead>
                 <tbody>
                   {client.invoices.map((inv) => (
-                    <tr
-                      key={inv.id}
-                      className="border-b border-white/5 text-slate-200 transition hover:bg-white/[0.02]"
-                    >
+                    <tr key={inv.id} className={bodyRow}>
                       <td className="px-4 py-3 font-medium text-white">
                         {inv.number}
                       </td>
@@ -325,11 +605,13 @@ export default function ClientDetailPage({
                         <span
                           className={`rounded-full px-2 py-1 text-xs ${statusLabels[inv.status]?.cls}`}
                         >
-                          {statusLabels[inv.status]?.label}
+                          {inv.status === "DRAFT"
+                            ? "Brouillon"
+                            : statusLabels[inv.status]?.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right font-medium text-white">
-                        {(inv.amount / 100).toFixed(2)} €
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-white">
+                        {formatEuros(inv.amount)}
                       </td>
                       <td className="px-4 py-3">
                         {new Date(inv.createdAt).toLocaleDateString("fr-FR")}
@@ -355,10 +637,10 @@ export default function ClientDetailPage({
         {client.payments.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-white">Paiements</h2>
-            <div className="overflow-hidden rounded-2xl border border-white/10">
+            <div className="overflow-x-auto rounded-2xl border border-white/10">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 bg-white/[0.04] text-left text-xs uppercase tracking-wider text-slate-300/70">
+                  <tr className={headRow}>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Motif</th>
                     <th className="px-4 py-3 text-right">Montant</th>
@@ -366,18 +648,20 @@ export default function ClientDetailPage({
                 </thead>
                 <tbody>
                   {client.payments.map((pay) => (
-                    <tr
-                      key={pay.id}
-                      className="border-b border-white/5 text-slate-200 transition hover:bg-white/[0.02]"
-                    >
+                    <tr key={pay.id} className={bodyRow}>
                       <td className="px-4 py-3">
                         {new Date(pay.createdAt).toLocaleDateString("fr-FR")}
                       </td>
                       <td className="px-4 py-3 text-slate-300/70">
                         {pay.description}
+                        {pay.method === "VIREMENT" && (
+                          <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-xs text-slate-300">
+                            Virement
+                          </span>
+                        )}
                       </td>
-                      <td className="px-4 py-3 text-right font-medium text-white">
-                        {(pay.amount / 100).toFixed(2)} €
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-white">
+                        {formatEuros(pay.amount)}
                       </td>
                     </tr>
                   ))}
@@ -386,6 +670,22 @@ export default function ClientDetailPage({
             </div>
           </section>
         )}
+
+        {/* History */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-white">Historique</h2>
+          <ol className="divide-y divide-white/5 overflow-hidden rounded-2xl border border-white/10">
+            {history.map((item) => (
+              <li key={item.key} className="flex gap-4 px-4 py-3">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#5ce1ff]" />
+                <div>
+                  <p className="text-xs text-slate-400">{formatDateFr(item.date)}</p>
+                  <p className="text-sm text-slate-200">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       </main>
     </div>
   );

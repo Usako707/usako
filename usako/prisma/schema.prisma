@@ -26,6 +26,30 @@ enum InvoiceStatus {
   CANCELLED
 }
 
+/// Offres d'hebergement et maintenance (page /offres).
+enum Offer {
+  ESSENTIEL
+  SERENITE
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REFUSED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  STRIPE
+  VIREMENT
+}
+
 model User {
   id           Int       @id @default(autoincrement())
   email        String    @unique
@@ -38,19 +62,30 @@ model User {
 }
 
 model Client {
-  id        Int       @id @default(autoincrement())
-  email     String    @unique
-  name      String?
-  company   String?
-  address   String?
-  phone     String?
-  notes     String?   @db.Text
-  stripeId  String?   @unique
-  projects  Project[]
-  invoices  Invoice[]
-  payments  Payment[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  name          String?
+  company       String?
+  address       String?
+  phone         String?
+  notes         String?        @db.Text
+  stripeId      String?        @unique
+  /// Offre d'hebergement en cours, null si le client n'en a pas.
+  offer         Offer?
+  /// Nom de domaine du site du client, par exemple boulangerie-exemple.fr.
+  domain        String?
+  /// Acces Google Analytics recu pour ce client.
+  gaAccess      Boolean        @default(false)
+  /// Acces Google Search Console recu pour ce client.
+  gscAccess     Boolean        @default(false)
+  projects      Project[]
+  invoices      Invoice[]
+  payments      Payment[]
+  quotes        Quote[]
+  subscriptions Subscription[]
+  events        ClientEvent[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 }
 
 model Project {
@@ -79,6 +114,8 @@ model Invoice {
   project     Project?      @relation(fields: [projectId], references: [id])
   projectId   Int?
   paidAt      DateTime?
+  /// Devis dont cette facture est issue, le cas echeant.
+  quote       Quote?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 }
@@ -98,14 +135,22 @@ model Work {
 }
 
 model Payment {
-  id              Int      @id @default(autoincrement())
+  id              Int           @id @default(autoincrement())
   amount          Int
-  description     String   @default("Prestation Usako")
-  stripePaymentId String   @unique
+  description     String        @default("Prestation Usako")
+  stripePaymentId String        @unique
   email           String
-  client          Client?  @relation(fields: [clientId], references: [id])
+  client          Client?       @relation(fields: [clientId], references: [id])
   clientId        Int?
-  createdAt       DateTime @default(now())
+  /// STRIPE pour les paiements en ligne, VIREMENT pour ceux notes a la main.
+  /// Pour un virement, stripePaymentId vaut "virement-" suivi d'un jeton aleatoire.
+  method          PaymentMethod @default(STRIPE)
+  /// Abonnement regle par ce paiement, le cas echeant.
+  subscription    Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  subscriptionId  Int?
+  createdAt       DateTime      @default(now())
+
+  @@index([createdAt])
 }
 
 /// Lien de paiement a usage unique.
@@ -133,4 +178,64 @@ model PaymentLink {
   createdAt    DateTime  @default(now())
 
   @@index([usedAt])
+}
+
+/// Devis. Numero D-AAAA-NNN, remis a 001 chaque annee.
+model Quote {
+  id          Int         @id @default(autoincrement())
+  number      String      @unique
+  status      QuoteStatus @default(DRAFT)
+  /// Total en centimes, egal a la somme des lignes.
+  amount      Int
+  /// Intitule general du devis.
+  description String?     @db.Text
+  /// Lignes du devis : [{ "label": "...", "amount": 12000 }], montants en centimes.
+  lines       Json
+  issuedAt    DateTime    @default(now())
+  validUntil  DateTime?
+  client      Client      @relation(fields: [clientId], references: [id])
+  clientId    Int
+  /// Facture creee depuis ce devis (bouton Transformer en facture).
+  invoice     Invoice?    @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  invoiceId   Int?        @unique
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([status])
+}
+
+/// Abonnement mensuel Essentiel ou Serenite.
+model Subscription {
+  id                   Int                @id @default(autoincrement())
+  client               Client             @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId             Int
+  offer                Offer
+  /// Prix mensuel en centimes, fige a la souscription (3500 ou 7900 aujourd'hui).
+  monthlyAmount        Int
+  status               SubscriptionStatus @default(ACTIVE)
+  startDate            DateTime
+  /// Prochaine echeance a encaisser. Depassee sans paiement : en retard.
+  nextDueDate          DateTime
+  lastPaidAt           DateTime?
+  /// Prevu pour le prelevement automatique Stripe, pas encore utilise.
+  stripeSubscriptionId String?            @unique
+  payments             Payment[]
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([status, nextDueDate])
+}
+
+/// Journal de la fiche client pour ce qui n'est pas deja un enregistrement
+/// (relances, acces Google, changements d'offre, statut des devis).
+model ClientEvent {
+  id        Int      @id @default(autoincrement())
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId  Int
+  /// Code court : RELANCE, ACCES, OFFRE, DEVIS, ABONNEMENT, NOTE.
+  type      String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([clientId, createdAt])
 }
