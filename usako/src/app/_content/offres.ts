@@ -74,6 +74,51 @@ export const etapes: OffresStep[] = [
   },
 ];
 
+
+export type HebergementPlan = {
+  name: string;
+  price: string;
+  period: string;
+  priceAmount: number;
+  audience: string;
+  items: string[];
+};
+
+export const hebergementPlans: HebergementPlan[] = [
+  {
+    name: "Essentiel",
+    price: "35 €",
+    period: "mois",
+    priceAmount: 35,
+    audience:
+      "Pour garder votre site en ligne, à jour et sécurisé, avec un nom de domaine à votre nom.",
+    items: [
+      "Hébergement chez Infomaniak (Suisse)",
+      "Nom de domaine au nom du client",
+      "Certificat SSL",
+      "Sauvegardes quotidiennes",
+      "Mises à jour de sécurité",
+      "Adresses mail pro",
+    ],
+  },
+  {
+    name: "Sérénité",
+    price: "79 €",
+    period: "mois",
+    priceAmount: 79,
+    audience:
+      "Pour déléguer aussi les petites modifications et suivre les visites et le référencement.",
+    items: [
+      "Tout l'Essentiel",
+      "1 h de petites modifications par mois",
+      "Bilan mensuel des visites et du référencement Google",
+    ],
+  },
+];
+
+export const hebergementPromesse =
+  "Sans engagement : le site et le domaine restent à vous. Vous êtes libre de partir quand vous voulez, avec tout votre site.";
+
 export const offresFaqs: FaqItem[] = [
   {
     question: "Combien coûte un site internet pour un artisan ou une petite entreprise ?",
@@ -98,7 +143,7 @@ export const offresFaqs: FaqItem[] = [
   {
     question: "Puis-je faire évoluer mon site plus tard ?",
     answer:
-      "Oui. Le code et le design vous appartiennent, le site peut donc évoluer avec votre activité. Pour de petites modifications, il existe les packs Support Light et Confort. Pour une évolution plus importante, je vous prépare un nouveau devis.",
+      "Oui. Le code et le design vous appartiennent, le site peut donc évoluer avec votre activité. Pour garder le site en ligne, les formules d'hébergement et de maintenance Essentiel et Sérénité couvrent l'hébergement, le domaine à votre nom et la maintenance. Pour de petites modifications ponctuelles, il existe aussi les packs Support Light et Confort. Pour une évolution plus importante, je vous prépare un nouveau devis.",
   },
   {
     question: "Travaillez-vous avec des clients situés hors d'Annecy ?",
@@ -109,5 +154,10 @@ export const offresFaqs: FaqItem[] = [
     question: "Que comprennent les 30 jours de corrections offertes ?",
     answer:
       "Pendant 30 jours après la mise en ligne, je corrige gratuitement les bugs et je fais les petites retouches, comme un texte, une couleur ou une image. C'est inclus dans chaque offre. Les packs Support (250 € ou 450 € pour 3 mois, avec un nombre d'heures défini) sont autre chose : ils prennent le relais ensuite, si vous voulez pouvoir demander des modifications régulièrement.",
+  },
+  {
+    question: "Que comprennent les formules d'hébergement et de maintenance ?",
+    answer:
+      "La formule Essentiel, à 35 € par mois, comprend l'hébergement chez Infomaniak en Suisse, le nom de domaine enregistré à votre nom, le certificat SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et les adresses mail professionnelles. La formule Sérénité, à 79 € par mois, reprend le tout, plus 1 h de petites modifications par mois et un bilan mensuel des visites et du référencement Google. Sans engagement : le site et le domaine restent à vous. Vous êtes libre de partir quand vous voulez, avec tout votre site.",
   },
 ];

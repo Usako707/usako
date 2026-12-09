@@ -1,12 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
-import { COOKIE_CONSENT_EVENT, COOKIE_CONSENT_KEY } from "@/lib/site";
+import {
+  COOKIE_CONSENT_EVENT,
+  COOKIE_CONSENT_KEY,
+  estPageAdmin,
+} from "@/lib/site";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage n'existe pas cote serveur : on lit le choix apres l'hydratation
@@ -20,7 +26,9 @@ export function CookieBanner() {
     window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   }
 
-  if (!visible) return null;
+  // Jamais de bandeau dans l'administration : elle ne charge pas Google
+  // Analytics, il n'y a donc rien a accepter ou refuser.
+  if (!visible || estPageAdmin(pathname)) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1d0f40]/95 px-4 py-4 backdrop-blur-md sm:px-6">

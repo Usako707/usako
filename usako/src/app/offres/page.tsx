@@ -5,7 +5,13 @@ import { FaqSection } from "@/app/_components/home/HomeFaq";
 import { JsonLd } from "@/app/_components/JsonLd";
 import { SectionHeading, VioletPage } from "@/app/_components/VioletPage";
 import { plans, supportPlans } from "@/app/_content/home";
-import { etapes, inclus, offresFaqs } from "@/app/_content/offres";
+import {
+  etapes,
+  hebergementPlans,
+  hebergementPromesse,
+  inclus,
+  offresFaqs,
+} from "@/app/_content/offres";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -14,9 +20,9 @@ import {
 } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Tarifs de création de site web à Annecy",
+  title: "Tarifs de création et d'hébergement de site web à Annecy",
   description:
-    "Landing page dès 850 €, site vitrine dès 1 750 €, boutique en ligne dès 3 800 €, application dès 6 000 €. Prix annoncé avant de vous engager, à Annecy et en Haute-Savoie.",
+    "Landing page dès 850 €, site vitrine dès 1 750 €, boutique en ligne dès 3 800 €, application dès 6 000 €. Hébergement et maintenance : 35 € ou 79 € par mois. Prix annoncé avant de vous engager, à Annecy et en Haute-Savoie.",
   path: "/offres",
 });
 
@@ -31,23 +37,41 @@ function prixSeul(price: string): string {
 }
 
 function offresJsonLd() {
+  const creationOffers = plans.map((plan) => ({
+    "@type": "Offer",
+    name: plan.name,
+    description: plan.audience,
+    priceCurrency: "EUR",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: prixMinimum(plan.price),
+      priceCurrency: "EUR",
+    },
+    seller: { "@id": `${SITE_URL}/#business` },
+  }));
+
+  // Prix fixes mensuels : UnitPriceSpecification, pas un minimum "à partir de".
+  const hebergementOffers = hebergementPlans.map((plan) => ({
+    "@type": "Offer",
+    name: plan.name,
+    description: `${plan.audience} Sans engagement.`,
+    priceCurrency: "EUR",
+    price: plan.priceAmount,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: plan.priceAmount,
+      priceCurrency: "EUR",
+      unitText: "mois",
+    },
+    seller: { "@id": `${SITE_URL}/#business` },
+  }));
+
   return {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
-    name: "Offres de création de site web",
+    name: "Offres de création, d'hébergement et de maintenance de site web",
     url: `${SITE_URL}/offres`,
-    itemListElement: plans.map((plan) => ({
-      "@type": "Offer",
-      name: plan.name,
-      description: plan.audience,
-      priceCurrency: "EUR",
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        minPrice: prixMinimum(plan.price),
-        priceCurrency: "EUR",
-      },
-      seller: { "@id": `${SITE_URL}/#business` },
-    })),
+    itemListElement: [...creationOffers, ...hebergementOffers],
   };
 }
 
@@ -118,6 +142,52 @@ export default function OffresPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="hebergement">
+        <SectionHeading
+          id="hebergement"
+          eyebrow="Hébergement et maintenance"
+          title="Garder votre site en ligne, à votre nom"
+          intro="Une fois le site livré, je m'occupe de l'hébergement, du nom de domaine et de la maintenance. TVA non applicable, article 293 B du CGI."
+        />
+        <ul className="mx-auto mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
+          {hebergementPlans.map((plan) => (
+            <li
+              key={plan.name}
+              className="flex h-full flex-col rounded-2xl border border-[#eadff5] bg-white p-6 shadow-sm shadow-[#2b165914]"
+            >
+              <h3 className="text-base font-semibold text-[#4c2a8a]">
+                {plan.name}
+              </h3>
+              <p className="mt-2 font-heading text-3xl font-semibold text-[#1e1236]">
+                <span className="whitespace-nowrap">
+                  {plan.price.replace(/\s/g, "\u00a0")}
+                </span>
+                <span className="ml-2 text-sm font-normal text-[#4a3f63]">
+                  / {plan.period}
+                </span>
+              </p>
+              <p className="mt-3 text-sm leading-6 text-[#4a3f63]">
+                {plan.audience}
+              </p>
+              <ul className="mt-4 space-y-3 border-t border-[#eadff5] pt-5 text-sm leading-6 text-[#4a3f63]">
+                {plan.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-[#5b2ea6]"
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-6 text-[#4a3f63]">
+          {hebergementPromesse}
+        </p>
       </section>
 
       <section aria-labelledby="inclus">

@@ -8,6 +8,7 @@ import {
   COOKIE_CONSENT_EVENT,
   COOKIE_CONSENT_KEY,
   GA_MEASUREMENT_ID,
+  estPageSansMesure,
 } from "@/lib/site";
 
 // Supprime les cookies Google Analytics (_ga, _ga_XXXX) du navigateur.
@@ -43,8 +44,17 @@ export function GoogleAnalytics() {
     return () => window.removeEventListener(COOKIE_CONSENT_EVENT, lire);
   }, []);
 
-  const exclu =
-    pathname.startsWith("/admin") || pathname.startsWith("/paiement");
+  const exclu = estPageSansMesure(pathname);
+
+  // Si Google Analytics a deja ete charge sur une page publique puis qu'on
+  // passe a l'administration par navigation interne, le script reste en
+  // memoire. Le drapeau officiel de Google l'empeche alors d'envoyer quoi que
+  // ce soit, et on l'enleve en revenant sur le site public.
+  useEffect(() => {
+    (window as unknown as Record<string, boolean>)[
+      `ga-disable-${GA_MEASUREMENT_ID}`
+    ] = exclu;
+  }, [exclu]);
 
   if (!consentement || exclu) return null;
 

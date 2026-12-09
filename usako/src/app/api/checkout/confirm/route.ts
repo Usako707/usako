@@ -4,6 +4,7 @@ import { prisma } from "../../../../lib/prisma";
 import { generateInvoicePdf } from "../../../../lib/generateInvoicePdf";
 import { sendMail } from "../../../../lib/sendMail";
 import { escapeHtml } from "../../../../lib/escapeHtml";
+import { nextInvoiceNumber } from "../../../../lib/numbering";
 
 export const runtime = "nodejs";
 
@@ -83,11 +84,7 @@ export async function POST(request: NextRequest) {
   });
 
   if (!existingInvoice) {
-    const year = new Date().getFullYear();
-    const count = await prisma.invoice.count({
-      where: { number: { startsWith: `USAKO-${year}` } },
-    });
-    const invoiceNumber = `USAKO-${year}-${String(count + 1).padStart(3, "0")}`;
+    const invoiceNumber = await nextInvoiceNumber();
     const now = new Date();
 
     const invoice = await prisma.invoice.create({
