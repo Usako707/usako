@@ -164,3 +164,35 @@ test("PDF facture et devis : mentions de paiement B2B, TVA conservee, sans doubl
     assert.equal(pdf.split("Pas d'escompte").length - 1, 1);
   }
 });
+
+function pdfPageCount(buffer: Buffer): number {
+  return (buffer.toString("latin1").match(/\/Type \/Page\b/g) ?? []).length;
+}
+
+test("PDF longs : sauts de page, pied de page sur chaque page", () => {
+  const common = {
+    number: "D-2026-099",
+    date: "09/12/2026",
+    clientName: "Camille Martin",
+    clientEmail: "camille@atelier-exemple.fr",
+    description: "Refonte complète du site",
+    amount: 400000,
+  };
+  const court = generateInvoicePdf({ ...common, lines: [{ label: "Site", amount: 400000 }] });
+  assert.equal(pdfPageCount(court), 1);
+
+  for (const n of [14, 40]) {
+    const lines = Array.from({ length: n }, (_, i) => ({
+      label: `Prestation numéro ${i + 1}`,
+      amount: 10000,
+    }));
+    const devis = generateQuotePdf({ ...common, lines });
+    const pages = pdfPageCount(devis);
+    assert.ok(pages >= 2, `${n} lignes : ${pages} page(s)`);
+    const texte = pdfText(devis);
+    assert.equal(texte.split("Pas d'escompte").length - 1, pages);
+    assert.equal(texte.split("293 B du CGI").length - 1, pages);
+    assert.match(texte, /Bon pour accord/);
+    assert.match(texte, new RegExp(`Page ${pages} / ${pages}`));
+  }
+});
