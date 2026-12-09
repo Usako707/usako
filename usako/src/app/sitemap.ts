@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const lastModified = new Date("2026-12-05");
+const lastModified = new Date("2026-12-09");
 
 const pages: Array<{
   path: string;
@@ -18,6 +18,7 @@ const pages: Array<{
   { path: "/a-propos", changeFrequency: "monthly", priority: 0.7 },
   { path: "/mentions-legales", changeFrequency: "yearly", priority: 0.3 },
   { path: "/confidentialite", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/cgv", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

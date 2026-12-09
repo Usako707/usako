@@ -68,6 +68,9 @@ export function Footer() {
             >
               Confidentialité
             </Link>
+            <Link href="/cgv" className="transition hover:text-[#c4b5fd]">
+              CGV
+            </Link>
           </nav>
         </div>
         <p className="text-sm text-slate-300/50">

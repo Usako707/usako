@@ -214,7 +214,11 @@ function generateDocumentPdf(data: DocumentData): Buffer {
   // Bloc de fin : trait, totaux, badge "payee" ou cadre "bon pour accord".
   // Il reste groupe : s'il ne tient pas au-dessus du pied de page, il passe
   // entier sur une nouvelle page.
-  const closingHeight = isQuote ? 87 : data.paidAt ? 54 : 42;
+  // Un devis pour un particulier (client sans societe) porte en plus la case
+  // de demande d'execution anticipee (CGV article 15, art. L221-25 du Code de
+  // la consommation).
+  const withdrawalBox = isQuote && !data.clientCompany;
+  const closingHeight = isQuote ? (withdrawalBox ? 93 : 87) : data.paidAt ? 54 : 42;
   if (y + closingHeight > CONTENT_BOTTOM) {
     y = newPage(false);
   }
@@ -255,10 +259,22 @@ function generateDocumentPdf(data: DocumentData): Buffer {
 
   // Acceptance block on quotes
   if (isQuote) {
-    const signTop = totalsTop + 40;
+    let signTop = totalsTop + 40;
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(90, 90, 90);
+    if (withdrawalBox) {
+      const boxTop = totalsTop + 31;
+      doc.setDrawColor(120, 120, 120);
+      doc.rect(20, boxTop - 3.5, 4, 4, "S");
+      doc.text(
+        "Je demande que les travaux commencent avant la fin du délai de rétractation de 14 jours.",
+        28,
+        boxTop,
+        { maxWidth: pageWidth - 48 },
+      );
+      signTop = totalsTop + 45;
+    }
     doc.text(
       "Bon pour accord (date et signature du client) :",
       20,

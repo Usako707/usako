@@ -1,46 +1,26 @@
 import Link from "next/link";
 
 import { VioletPage } from "@/app/_components/VioletPage";
-import { cgvSections, type CgvPart } from "@/app/_content/cgv";
+import { CGV_VERSION_DATE, cgvSections } from "@/app/_content/cgv";
 import { pageMetadata } from "@/lib/site";
 
-// BROUILLON : page non indexee, absente du sitemap et du pied de page, tant
-// que Usako n'a pas valide le texte et rempli les emplacements.
-export const metadata = {
-  ...pageMetadata({
-    title: "Conditions générales de vente (brouillon)",
-    description:
-      "Projet de conditions générales de vente des prestations web d'Usako, à valider avant publication.",
-    path: "/cgv",
-  }),
-  robots: { index: false, follow: false },
-};
-
-function Morceau({ part }: { part: CgvPart }) {
-  if (typeof part === "string") return <>{part}</>;
-  return (
-    <mark className="rounded bg-amber-100 px-1.5 py-0.5 font-medium text-amber-900">
-      [{part.ph}]
-    </mark>
-  );
-}
+export const metadata = pageMetadata({
+  title: "Conditions générales de vente",
+  description:
+    "Conditions générales de vente des prestations web d'Usako : devis, acompte, paiement, validation du site, corrections offertes, forfaits Support, abonnements, rétractation et litiges.",
+  path: "/cgv",
+});
 
 export default function CgvPage() {
   return (
     <VioletPage
-      eyebrow="Brouillon"
+      eyebrow="Juridique"
       title="Conditions générales de vente"
-      intro="Projet de conditions générales de vente des prestations web d'Usako. Ce texte n'est pas encore validé : les passages entre crochets sont à décider ou à confirmer."
+      intro={`Conditions applicables aux prestations web d'Usako : création de sites, forfaits Support et abonnements. Version en vigueur à compter du ${CGV_VERSION_DATE}.`}
       withContactCta={false}
     >
       <section aria-label="Conditions générales de vente">
         <div className="mx-auto max-w-3xl space-y-10 rounded-2xl border border-[#eadff5] bg-white p-8 shadow-sm shadow-[#2b165914] sm:p-10">
-          <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-            Brouillon non publié. Cette page est volontairement non indexée et
-            absente du pied de page. Elle ne remplace pas l&apos;avis d&apos;un
-            juriste.
-          </p>
-
           {cgvSections.map((section) => (
             <section key={section.title} className="space-y-3">
               <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
@@ -51,11 +31,19 @@ export default function CgvPage() {
                   key={index}
                   className="text-sm leading-7 text-[#4a3f63] sm:text-base"
                 >
-                  {paragraph.map((part, i) => (
-                    <Morceau key={i} part={part} />
-                  ))}
+                  {paragraph}
                 </p>
               ))}
+              {section.form ? (
+                <div className="space-y-2 rounded-xl border border-[#eadff5] bg-[#faf7ff] p-5 text-sm leading-7 text-[#4a3f63] sm:text-base">
+                  <p className="font-semibold text-[#1e1236]">
+                    {section.form.title}
+                  </p>
+                  {section.form.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              ) : null}
             </section>
           ))}
 
