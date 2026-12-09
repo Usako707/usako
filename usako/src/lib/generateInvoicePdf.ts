@@ -1,5 +1,10 @@
 import { jsPDF } from "jspdf";
-import { TVA_MENTION, formatEurosPdf, type QuoteLine } from "./billing";
+import {
+  PAYMENT_MENTIONS,
+  TVA_MENTION,
+  formatEurosPdf,
+  type QuoteLine,
+} from "./billing";
 
 type InvoiceData = {
   number: string;
@@ -94,15 +99,58 @@ function generateDocumentPdf(data: DocumentData): Buffer {
     doc.text(data.clientAddress, 25, clientY, { maxWidth: 80 });
   }
 
+  // Mise en page : rien n'est dessine sous CONTENT_BOTTOM, pour laisser la
+  // place au pied de page (mentions legales) repete sur chaque page. Quand une
+  // ligne du tableau ou le bloc des totaux ne tient plus, on ouvre une page.
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const FOOTER_LINE_HEIGHT = 4.2;
+  const FOOTER_BOTTOM = pageHeight - 13;
+  const footerLines = [
+    "Usako - contact@usako.fr - SIRET 989 210 521 00013",
+    `${TVA_MENTION}.`,
+    ...[...PAYMENT_MENTIONS].reverse(),
+  ];
+  const footerTop =
+    FOOTER_BOTTOM - (footerLines.length - 1) * FOOTER_LINE_HEIGHT;
+  const CONTENT_BOTTOM = footerTop - 10;
+  const LINE_HEIGHT = 5;
+  const ROW_GAP = 3;
+  const CONTINUATION_ROWS_TOP = 50;
+
+  const drawTableHeader = (top: number) => {
+    doc.setFillColor(245, 245, 245);
+    doc.rect(20, top, pageWidth - 40, 10, "F");
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(120, 120, 120);
+    doc.text("DESCRIPTION", 25, top + 7);
+    doc.text("MONTANT HT", pageWidth - 25, top + 7, { align: "right" });
+  };
+
+  // En-tete allege des pages suivantes : logo, type et numero du document.
+  const drawContinuationHeader = (avecTableau = true): number => {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(16);
+    doc.setTextColor(92, 225, 255);
+    doc.text("USAKO", 20, 22);
+    doc.setFontSize(11);
+    doc.setTextColor(60, 60, 60);
+    doc.text(`${data.kind} N° ${data.number} (suite)`, pageWidth - 20, 22, {
+      align: "right",
+    });
+    if (!avecTableau) return 40;
+    drawTableHeader(30);
+    return CONTINUATION_ROWS_TOP;
+  };
+
+  const newPage = (avecTableau = true): number => {
+    doc.addPage();
+    return drawContinuationHeader(avecTableau);
+  };
+
   // Table header
   const tableTop = 120;
-  doc.setFillColor(245, 245, 245);
-  doc.rect(20, tableTop, pageWidth - 40, 10, "F");
-
-  doc.setFontSize(8);
-  doc.setTextColor(120, 120, 120);
-  doc.text("DESCRIPTION", 25, tableTop + 7);
-  doc.text("MONTANT HT", pageWidth - 25, tableTop + 7, { align: "right" });
+  drawTableHeader(tableTop);
 
   // Rows
   const rows: QuoteLine[] =
@@ -115,19 +163,60 @@ function generateDocumentPdf(data: DocumentData): Buffer {
     doc.setFontSize(10);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(40, 40, 40);
-    const title = doc.splitTextToSize(data.description, pageWidth - 90);
+    const title: string[] = doc.splitTextToSize(data.description, pageWidth - 90);
     doc.text(title, 25, y);
-    y += title.length * 5 + 3;
+    y += title.length * LINE_HEIGHT + ROW_GAP;
     doc.setFont("helvetica", "normal");
   }
 
-  doc.setFontSize(10);
-  doc.setTextColor(60, 60, 60);
   for (const row of rows) {
-    const label = doc.splitTextToSize(row.label, pageWidth - 90);
-    doc.text(label, 25, y);
-    doc.text(formatEurosPdf(row.amount), pageWidth - 25, y, { align: "right" });
-    y += label.length * 5 + 3;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.setTextColor(60, 60, 60);
+    const label: string[] = doc.splitTextToSize(row.label, pageWidth - 90);
+
+    // La ligne entiere passe sur la page suivante si elle n'y tient pas.
+    const rowHeight = label.length * LINE_HEIGHT;
+    if (
+      y + rowHeight > CONTENT_BOTTOM &&
+      y > CONTINUATION_ROWS_TOP &&
+      rowHeight <= CONTENT_BOTTOM - CONTINUATION_ROWS_TOP
+    ) {
+      y = newPage();
+    }
+
+    let firstChunk = true;
+    let rest = label;
+    while (rest.length > 0) {
+      const available = Math.floor((CONTENT_BOTTOM - y) / LINE_HEIGHT);
+      if (available < 1) {
+        y = newPage();
+        continue;
+      }
+      const chunk = rest.slice(0, available);
+      rest = rest.slice(available);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(60, 60, 60);
+      doc.text(chunk, 25, y);
+      if (firstChunk) {
+        doc.text(formatEurosPdf(row.amount), pageWidth - 25, y, {
+          align: "right",
+        });
+        firstChunk = false;
+      }
+      y += chunk.length * LINE_HEIGHT;
+      if (rest.length > 0) y = newPage();
+    }
+    y += ROW_GAP;
+  }
+
+  // Bloc de fin : trait, totaux, badge "payee" ou cadre "bon pour accord".
+  // Il reste groupe : s'il ne tient pas au-dessus du pied de page, il passe
+  // entier sur une nouvelle page.
+  const closingHeight = isQuote ? 87 : data.paidAt ? 54 : 42;
+  if (y + closingHeight > CONTENT_BOTTOM) {
+    y = newPage(false);
   }
 
   // Line
@@ -137,6 +226,7 @@ function generateDocumentPdf(data: DocumentData): Buffer {
 
   // Total section
   const totalsTop = y + 12;
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(80, 80, 80);
   doc.text("Total HT", 130, totalsTop);
@@ -179,17 +269,27 @@ function generateDocumentPdf(data: DocumentData): Buffer {
     doc.roundedRect(20, signTop + 5, 90, 28, 2, 2, "S");
   }
 
-  // Footer
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
-  doc.setTextColor(160, 160, 160);
-  doc.text(`${TVA_MENTION}.`, pageWidth / 2, 275, { align: "center" });
-  doc.text(
-    "Usako - contact@usako.fr - SIRET 989 210 521 00013",
-    pageWidth / 2,
-    280,
-    { align: "center" },
-  );
+  // Pied de page sur chaque page, construit du bas vers le haut :
+  // coordonnees, mention TVA, mentions de paiement pour les clients
+  // professionnels, puis numero de page si le document en a plusieurs.
+  const pageCount = doc.getNumberOfPages();
+  for (let page = 1; page <= pageCount; page++) {
+    doc.setPage(page);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(150, 150, 150);
+    footerLines.forEach((line, index) => {
+      doc.text(line, pageWidth / 2, FOOTER_BOTTOM - index * FOOTER_LINE_HEIGHT, {
+        align: "center",
+        maxWidth: pageWidth - 30,
+      });
+    });
+    if (pageCount > 1) {
+      doc.text(`Page ${page} / ${pageCount}`, pageWidth - 20, pageHeight - 6, {
+        align: "right",
+      });
+    }
+  }
 
   return Buffer.from(doc.output("arraybuffer"));
 }
