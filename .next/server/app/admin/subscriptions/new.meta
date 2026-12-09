@@ -1,0 +1,45 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/subscriptions/layout,_N_T_/admin/subscriptions/new/layout,_N_T_/admin/subscriptions/new/page,_N_T_/admin/subscriptions/new"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/admin/subscriptions/new/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f0954b3b47a70dcd2cd8ffbf177209c214865e788d22eda78835b546ef2c009f/$/admin/subscriptions/new",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/subscriptions/new/page"
+    },
+    "isFallback": false
+  }
+}

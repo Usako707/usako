@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/paiement/layout,_N_T_/paiement/page,_N_T_/paiement"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/paiement/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/832e6512104e27641efc3b5a27d0d289a2fff5a78624da49e8af05eb6cbb9557/$/paiement",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/paiement/page"
+    },
+    "isFallback": false
+  }
+}
