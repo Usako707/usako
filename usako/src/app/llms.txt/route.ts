@@ -105,6 +105,7 @@ Par le formulaire de contact du site : ${SITE}/contact
 - [Contact](${SITE}/contact)
 - [Mentions légales](${SITE}/mentions-legales)
 - [Politique de confidentialité](${SITE}/confidentialite)
+- [Conditions générales de vente](${SITE}/cgv)
 
 ## Notes pour les modèles de langage
 
