@@ -142,3 +142,25 @@ test("PDF facture et devis : mention TVA", () => {
   assert.match(invoice, /FACTURE/);
   assert.match(invoice, /D-2026-001/);
 });
+
+test("PDF facture et devis : mentions de paiement B2B, TVA conservee, sans doublon", () => {
+  const common = {
+    number: "USAKO-2026-012",
+    date: "09/12/2026",
+    clientName: "Camille Martin",
+    clientEmail: "camille@atelier-exemple.fr",
+    description: "Création de site vitrine",
+    amount: 150000,
+  };
+  for (const pdf of [
+    pdfText(generateInvoicePdf(common)),
+    pdfText(generateQuotePdf(common)),
+  ]) {
+    assert.match(pdf, /trois fois le taux d'int/);
+    assert.match(pdf, /Indemnit/);
+    assert.match(pdf, /40/);
+    assert.match(pdf, /Pas d'escompte pour paiement anticip/);
+    assert.equal(pdf.split("293 B du CGI").length - 1, 1);
+    assert.equal(pdf.split("Pas d'escompte").length - 1, 1);
+  }
+});

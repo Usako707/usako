@@ -15,6 +15,24 @@ export const OG_IMAGE = "/assets/og-usako.jpg";
 export const GA_MEASUREMENT_ID = "G-XTT29C25KT";
 export const COOKIE_CONSENT_KEY = "cookies-consent";
 export const COOKIE_CONSENT_EVENT = "cookies-consent-change";
+
+// Vrai pour un prefixe et ses sous-pages, sans confondre avec une autre page
+// qui commencerait pareil ("/administratif" n'est pas "/admin").
+function sousChemin(pathname: string, prefixe: string): boolean {
+  return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
+}
+
+// Administration, page de connexion comprise : outil interne, jamais de
+// bandeau cookies ni de Google Analytics.
+export function estPageAdmin(pathname: string): boolean {
+  return sousChemin(pathname, "/admin");
+}
+
+// Pages internes (administration et paiement) : jamais mesurees par Google
+// Analytics.
+export function estPageSansMesure(pathname: string): boolean {
+  return estPageAdmin(pathname) || sousChemin(pathname, "/paiement");
+}
 export const SITE_SIRET = "989 210 521 00013";
 
 export const HOME_TITLE =

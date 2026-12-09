@@ -18,6 +18,20 @@ export function isOfferCode(value: unknown): value is OfferCode {
 
 export const TVA_MENTION = "TVA non applicable, art. 293 B du CGI";
 
+/**
+ * Mentions obligatoires sur les factures entre professionnels (clients
+ * entreprises) : taux des penalites de retard et indemnite forfaitaire pour
+ * frais de recouvrement (articles L441-10 et D441-5 du Code de commerce),
+ * conditions d'escompte (article L441-9 du Code de commerce). Trois fois le
+ * taux d'interet legal est le taux par defaut prevu par la loi quand les
+ * conditions generales n'en fixent pas d'autre.
+ */
+export const PAYMENT_MENTIONS = [
+  "En cas de retard de paiement, pénalités exigibles au taux de trois fois le taux d'intérêt légal (art. L441-10 du Code de commerce).",
+  "Indemnité forfaitaire pour frais de recouvrement : 40 € (art. L441-10 et D441-5 du Code de commerce).",
+  "Pas d'escompte pour paiement anticipé.",
+] as const;
+
 /** 123456 centimes : "1 234,56 €" (espaces insecables comme en francais). */
 export function formatEuros(cents: number): string {
   return `${new Intl.NumberFormat("fr-FR", {

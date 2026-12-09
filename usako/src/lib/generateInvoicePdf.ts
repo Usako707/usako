@@ -1,5 +1,10 @@
 import { jsPDF } from "jspdf";
-import { TVA_MENTION, formatEurosPdf, type QuoteLine } from "./billing";
+import {
+  PAYMENT_MENTIONS,
+  TVA_MENTION,
+  formatEurosPdf,
+  type QuoteLine,
+} from "./billing";
 
 type InvoiceData = {
   number: string;
@@ -179,17 +184,25 @@ function generateDocumentPdf(data: DocumentData): Buffer {
     doc.roundedRect(20, signTop + 5, 90, 28, 2, 2, "S");
   }
 
-  // Footer
+  // Pied de page, construit du bas vers le haut : coordonnees, mention TVA,
+  // puis les mentions de paiement pour les clients professionnels (factures
+  // et devis).
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  doc.setTextColor(160, 160, 160);
-  doc.text(`${TVA_MENTION}.`, pageWidth / 2, 275, { align: "center" });
-  doc.text(
+  const footerLines = [
     "Usako - contact@usako.fr - SIRET 989 210 521 00013",
-    pageWidth / 2,
-    280,
-    { align: "center" },
-  );
+    `${TVA_MENTION}.`,
+    ...[...PAYMENT_MENTIONS].reverse(),
+  ];
+  const lineHeight = 4.2;
+  const footerBottom = 284;
+  footerLines.forEach((line, index) => {
+    doc.setTextColor(150, 150, 150);
+    doc.text(line, pageWidth / 2, footerBottom - index * lineHeight, {
+      align: "center",
+      maxWidth: pageWidth - 30,
+    });
+  });
 
   return Buffer.from(doc.output("arraybuffer"));
 }
