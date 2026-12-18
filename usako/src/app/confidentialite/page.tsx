@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "@/app/_components/CookieSettingsButton";
-import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { VioletPage } from "@/app/_components/VioletPage";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -12,36 +12,29 @@ export const metadata = pageMetadata({
 
 export default function ConfidentialitePage() {
   return (
-    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
-      <HomeHeader />
+    <VioletPage
+      eyebrow="Juridique"
+      title="Politique de confidentialité"
+      intro="Dernière mise à jour : décembre 2026"
+      withContactCta={false}
+    >
+      <section aria-label="Politique de confidentialité">
+        <article className="mx-auto max-w-3xl space-y-10 rounded-2xl border border-[#eadff5] bg-white p-8 shadow-sm shadow-[#2b165914] sm:p-10">
 
-      <article className="prose-invert mx-auto mt-14 max-w-3xl space-y-10">
-        <header>
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-300/80">
-            juridique
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
-            Politique de confidentialité
-          </h1>
-          <p className="mt-4 text-sm text-slate-300/80">
-            Dernière mise à jour : décembre 2026
-          </p>
-        </header>
-
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
             Responsable du traitement
           </h2>
-          <div className="text-sm leading-relaxed text-slate-300/85">
-            <p>Nom : <span className="text-white">Usako Bourdon</span></p>
+          <div className="text-sm leading-7 text-[#4a3f63] sm:text-base">
+            <p>Nom : <span className="font-semibold text-[#1e1236]">Usako Bourdon</span></p>
             <p>
               Email :{" "}
-              <span className="text-white">contact [at] usako.fr</span>
+              <span className="font-semibold text-[#1e1236]">contact [at] usako.fr</span>
               {" "}
               (ou via le{" "}
               <Link
                 href="/contact"
-                className="text-[#5ce1ff] underline underline-offset-2 transition hover:text-[#7fe7ff]"
+                className="font-semibold text-[#4c2a8a] underline underline-offset-4 transition hover:text-[#2b1659]"
               >
                 formulaire de contact
               </Link>
@@ -50,27 +43,27 @@ export default function ConfidentialitePage() {
           </div>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
             Données collectées
           </h2>
-          <div className="space-y-3 text-sm leading-relaxed text-slate-300/85">
+          <div className="space-y-3 text-sm leading-7 text-[#4a3f63] sm:text-base">
             <p>
               Les données personnelles collectées sont celles que vous
               fournissez volontairement :
             </p>
             <ul className="ml-4 space-y-1 list-disc">
               <li>
-                <span className="text-white">Formulaire de contact :</span> nom,
+                <span className="font-semibold text-[#1e1236]">Formulaire de contact :</span> nom,
                 adresse email, société (facultatif), message.
               </li>
               <li>
-                <span className="text-white">Paiement en ligne :</span> adresse
+                <span className="font-semibold text-[#1e1236]">Paiement en ligne :</span> adresse
                 email, nom et prénom (facultatif), société (facultatif), adresse
                 postale (facultatif).
               </li>
               <li>
-                <span className="text-white">Mesure d&apos;audience (uniquement si vous l&apos;acceptez) :</span>{" "}
+                <span className="font-semibold text-[#1e1236]">Mesure d&apos;audience (uniquement si vous l&apos;acceptez) :</span>{" "}
                 pages consultées, type d&apos;appareil et de navigateur,
                 provenance approximative (pays, ville) et durée de la visite,
                 associés à un identifiant propre à votre navigateur. Aucune
@@ -80,17 +73,17 @@ export default function ConfidentialitePage() {
             <p>
               Les données de paiement (numéro de carte, etc.) sont traitées
               exclusivement par notre prestataire{" "}
-              <span className="text-white">Stripe</span> et ne transitent
+              <span className="font-semibold text-[#1e1236]">Stripe</span> et ne transitent
               jamais par nos serveurs.
             </p>
           </div>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
             Finalité du traitement
           </h2>
-          <div className="space-y-3 text-sm leading-relaxed text-slate-300/85">
+          <div className="space-y-3 text-sm leading-7 text-[#4a3f63] sm:text-base">
             <ul className="ml-4 space-y-1 list-disc">
               <li>Répondre à votre demande de contact et vous proposer un devis.</li>
               <li>Traiter vos paiements et émettre les factures correspondantes.</li>
@@ -110,19 +103,19 @@ export default function ConfidentialitePage() {
           </div>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">Cookies</h2>
-          <div className="space-y-3 text-sm leading-relaxed text-slate-300/85">
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">Cookies</h2>
+          <div className="space-y-3 text-sm leading-7 text-[#4a3f63] sm:text-base">
             <p>
               Ce site enregistre votre choix concernant les cookies dans le
               stockage de votre navigateur. Aucun cookie publicitaire n&apos;est
               utilisé.
             </p>
             <p>
-              <span className="text-white">Google Analytics 4</span> (Google
+              <span className="font-semibold text-[#1e1236]">Google Analytics 4</span> (Google
               Ireland Limited, avec Google LLC aux États-Unis) mesure la
               fréquentation du site. Il n&apos;est chargé{" "}
-              <span className="text-white">
+              <span className="font-semibold text-[#1e1236]">
                 qu&apos;après votre accord
               </span>{" "}
               en cliquant sur « Accepter » dans le bandeau : tant que vous
@@ -148,7 +141,7 @@ export default function ConfidentialitePage() {
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#5ce1ff] underline underline-offset-2 transition hover:text-[#7fe7ff]"
+                className="font-semibold text-[#4c2a8a] underline underline-offset-4 transition hover:text-[#2b1659]"
               >
                 politique de confidentialité
               </a>
@@ -157,11 +150,11 @@ export default function ConfidentialitePage() {
           </div>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
             Durée de conservation
           </h2>
-          <div className="space-y-2 text-sm leading-relaxed text-slate-300/85">
+          <div className="space-y-2 text-sm leading-7 text-[#4a3f63] sm:text-base">
             <ul className="ml-4 space-y-1 list-disc">
               <li>Données de contact : 3 ans à compter du dernier échange.</li>
               <li>Données de facturation : 10 ans (obligation légale comptable).</li>
@@ -178,30 +171,31 @@ export default function ConfidentialitePage() {
           </div>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">Vos droits</h2>
-          <p className="text-sm leading-relaxed text-slate-300/85">
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">Vos droits</h2>
+          <p className="text-sm leading-7 text-[#4a3f63] sm:text-base">
             Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de
             rectification, de suppression et de portabilité de vos données, ainsi
             que d&apos;un droit d&apos;opposition et de limitation du traitement. Pour
             exercer ces droits, contactez-moi à l&apos;adresse indiquée ci-dessus.
           </p>
-          <p className="text-sm leading-relaxed text-slate-300/85">
+          <p className="text-sm leading-7 text-[#4a3f63] sm:text-base">
             Vous pouvez également introduire une réclamation auprès de la{" "}
-            <span className="text-white">CNIL</span> (Commission Nationale de
+            <span className="font-semibold text-[#1e1236]">CNIL</span> (Commission Nationale de
             l&apos;Informatique et des Libertés).
           </p>
         </section>
 
-        <div className="border-t border-white/10 pt-6">
+        <div className="border-t border-[#eadff5] pt-6">
           <Link
             href="/"
-            className="text-sm text-[#5ce1ff] underline underline-offset-2 transition hover:text-[#7fe7ff]"
+            className="text-sm font-semibold text-[#4c2a8a] underline underline-offset-4 transition hover:text-[#2b1659]"
           >
             Retour à l&apos;accueil
           </Link>
         </div>
       </article>
-    </div>
+      </section>
+    </VioletPage>
   );
 }
