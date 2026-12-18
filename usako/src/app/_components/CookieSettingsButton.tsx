@@ -15,7 +15,7 @@ export function CookieSettingsButton() {
     <button
       type="button"
       onClick={reinitialiser}
-      className="rounded-full border border-white/20 px-4 py-2 text-sm text-slate-200 transition hover:border-white/40 hover:text-white"
+      className="rounded-full border border-[#4c2a8a]/40 px-4 py-2 text-sm font-semibold text-[#4c2a8a] transition hover:border-[#4c2a8a] hover:bg-[#faf7ff]"
     >
       Modifier mon choix sur les cookies
     </button>

@@ -3,21 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { SITE_LOCALITY, SITE_NAME, SITE_REGION } from "@/lib/site";
+import {
+  SITE_LOCALITY,
+  SITE_NAME,
+  SITE_REGION,
+  estPageAdmin,
+} from "@/lib/site";
 
-const PAGES_VIOLETTES = [
-  "/",
-  "/offres",
-  "/realisations",
-  "/contact",
-  "/a-propos",
-  "/cgv",
-];
+// Seule l'administration garde l'ancien fond sombre. Toutes les pages
+// publiques, y compris la page 404, sont au style violet.
 
 export function Footer() {
   // Sur les pages au style violet, le pied de page prolonge le bandeau qui
   // le precede.
-  const surAccueil = PAGES_VIOLETTES.includes(usePathname());
+  const surAccueil = !estPageAdmin(usePathname());
 
   return (
     <footer

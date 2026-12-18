@@ -1,26 +1,30 @@
 import Link from "next/link";
-import { HomeHeader } from "@/app/_components/home/HomeHeader";
+
+import { VioletPage } from "@/app/_components/VioletPage";
 
 export default function NotFound() {
   return (
-    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
-      <HomeHeader />
-
-      <main className="mx-auto mt-24 max-w-lg text-center space-y-6">
-        <p className="text-8xl font-bold text-[#5ce1ff]">404</p>
-        <h1 className="text-2xl font-semibold text-white">
-          Page introuvable
-        </h1>
-        <p className="text-slate-300/80">
-          La page que vous cherchez n'existe pas ou a été déplacée.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-[#5ce1ff] px-5 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff]"
-        >
-          Retour à l'accueil
-        </Link>
-      </main>
-    </div>
+    <VioletPage
+      eyebrow="Erreur 404"
+      title="Page introuvable"
+      intro="La page que vous cherchez n'existe pas ou a été déplacée."
+      withContactCta={false}
+    >
+      <section aria-label="Page introuvable">
+        <div className="mx-auto max-w-lg space-y-6 rounded-2xl border border-[#eadff5] bg-white p-8 text-center shadow-sm shadow-[#2b165914] sm:p-10">
+          <p className="font-heading text-8xl font-bold text-[#4c2a8a]">404</p>
+          <p className="text-[#4a3f63]">
+            Revenez à l&apos;accueil pour retrouver nos offres et nos
+            réalisations.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full bg-[#4c2a8a] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#4c2a8a40] transition hover:bg-[#2b1659]"
+          >
+            Retour à l&apos;accueil
+          </Link>
+        </div>
+      </section>
+    </VioletPage>
   );
 }

@@ -10,7 +10,7 @@ import {
   useElements,
 } from "@stripe/react-stripe-js";
 import { Receipt } from "lucide-react";
-import { HomeHeader } from "@/app/_components/home/HomeHeader";
+import { VioletPage } from "@/app/_components/VioletPage";
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!,
@@ -57,15 +57,15 @@ function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
           layout: "tabs",
         }}
       />
-      {error && <p className="text-sm text-rose-400">{error}</p>}
+      {error && <p className="text-sm text-rose-600">{error}</p>}
       <button
         type="submit"
         disabled={!stripe || loading}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#5ce1ff] px-5 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55] disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#4c2a8a] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#4c2a8a40] transition hover:bg-[#2b1659] hover:shadow-lg hover:shadow-[#4c2a8a55] disabled:opacity-50"
       >
         {loading ? "Traitement..." : "Confirmer le paiement"}
       </button>
-      <p className="text-center text-xs text-slate-400/70">
+      <p className="text-center text-xs text-[#6b5f85]">
         Paiement sécurisé par Stripe. Vos données bancaires ne transitent jamais
         par notre serveur.
       </p>
@@ -173,46 +173,38 @@ export default function PaiementPage() {
   }
 
   return (
-    <div className="relative isolate px-4 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="halo left-[-6%] top-10 h-56 w-56 bg-[#5ce1ff33]" />
-      </div>
-
-      <HomeHeader />
-
-      <main className="mx-auto mt-14 max-w-lg space-y-10">
+    <VioletPage
+      eyebrow="Paiement"
+      title="Règlement de prestation"
+      intro="Indiquez le montant convenu et vos coordonnées de facturation. Vous recevrez votre facture par e-mail."
+      withContactCta={false}
+    >
+      <div className="mx-auto max-w-lg space-y-8">
         {success && (
-          <div className="rounded-2xl border border-[#5ce1ff55] bg-[#5ce1ff12] px-5 py-4 text-sm text-[#d9f7ff]">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-800">
             Merci, votre paiement est bien enregistré.
           </div>
         )}
 
         <div className="space-y-4 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#5ce1ff40] bg-[#5ce1ff14] text-[#5ce1ff]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#eadff5] bg-[#faf7ff] text-[#4c2a8a]">
             <Receipt className="h-7 w-7" />
           </div>
-          <h1 className="text-3xl font-semibold text-white">
-            Règlement de prestation
-          </h1>
-          <p className="text-slate-300/80">
-            Indiquez le montant convenu et vos coordonnées de facturation. Vous
-            recevrez votre facture par e-mail.
-          </p>
 
           {linkError && (
-            <p className="mx-auto mt-4 max-w-md rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            <p className="mx-auto mt-4 max-w-md rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {linkError}
             </p>
           )}
 
           {linkLabel && (
-            <div className="mx-auto mt-4 max-w-md rounded-2xl border border-[#5ce1ff33] bg-[#5ce1ff0d] px-4 py-3 text-left">
-              <p className="text-xs uppercase tracking-wide text-slate-400">
+            <div className="mx-auto mt-4 max-w-md rounded-2xl border border-[#eadff5] bg-[#faf7ff] px-4 py-3 text-left">
+              <p className="text-xs uppercase tracking-wide text-[#6b5f85]">
                 Prestation
               </p>
-              <p className="text-sm font-medium text-white">{linkLabel}</p>
+              <p className="text-sm font-medium text-[#1e1236]">{linkLabel}</p>
               {linkClientName && (
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#6b5f85]">
                   Pour {linkClientName}
                 </p>
               )}
@@ -220,7 +212,7 @@ export default function PaiementPage() {
           )}
         </div>
 
-        <div className="glass-card space-y-6 rounded-3xl border border-white/10 p-6 shadow-xl shadow-black/30 sm:p-8">
+        <div className="space-y-6 rounded-2xl border border-[#eadff5] bg-white p-6 shadow-sm shadow-[#2b165914] sm:p-8">
           {!clientSecret && !success && (
             <>
               {linkFixedAmount === null && (
@@ -235,8 +227,8 @@ export default function PaiementPage() {
                     }}
                     className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
                       amount === String(preset)
-                        ? "border-[#5ce1ff] bg-[#5ce1ff14] text-[#5ce1ff]"
-                        : "border-white/10 text-slate-300 hover:border-[#5ce1ff55] hover:text-white"
+                        ? "border-[#4c2a8a] bg-[#f3ecfb] text-[#4c2a8a]"
+                        : "border-[#eadff5] text-[#4a3f63] hover:border-[#4c2a8a]/50 hover:text-[#2b1659]"
                     }`}
                   >
                     {preset} €
@@ -246,7 +238,7 @@ export default function PaiementPage() {
               )}
 
               <div className="space-y-2">
-                <label className="text-sm text-slate-300">
+                <label className="text-sm font-medium text-[#1e1236]">
                   {linkFixedAmount === null
                     ? "Ou saisissez un montant libre"
                     : "Montant a regler"}
@@ -263,16 +255,16 @@ export default function PaiementPage() {
                       setAmount(e.target.value);
                       setError(null);
                     }}
-                    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 pr-10 text-lg text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                    className="w-full rounded-2xl border border-[#d9cbea] bg-[#fdfbff] px-4 py-3 pr-10 text-lg text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#4c2a8a] focus:outline-none focus:ring-2 focus:ring-[#4c2a8a33]"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6b5f85]">
                     €
                   </span>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm text-slate-300">
+                <label className="text-sm font-medium text-[#1e1236]">
                   Votre email * (pour le reçu)
                 </label>
                 <input
@@ -283,17 +275,17 @@ export default function PaiementPage() {
                     setEmail(e.target.value);
                     setError(null);
                   }}
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                  className="w-full rounded-2xl border border-[#d9cbea] bg-[#fdfbff] px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#4c2a8a] focus:outline-none focus:ring-2 focus:ring-[#4c2a8a33]"
                 />
               </div>
 
-              <p className="text-xs text-slate-400/70">
+              <p className="text-xs text-[#6b5f85]">
                 Facultatif, pour recevoir une facture détaillée :
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="text-sm text-slate-300">
+                  <label className="text-sm font-medium text-[#1e1236]">
                     Nom & prénom
                   </label>
                   <input
@@ -301,11 +293,11 @@ export default function PaiementPage() {
                     placeholder="Jean Dupont"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                    className="w-full rounded-2xl border border-[#d9cbea] bg-[#fdfbff] px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#4c2a8a] focus:outline-none focus:ring-2 focus:ring-[#4c2a8a33]"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm text-slate-300">
+                  <label className="text-sm font-medium text-[#1e1236]">
                     Société
                   </label>
                   <input
@@ -313,13 +305,13 @@ export default function PaiementPage() {
                     placeholder="Nom de l'entreprise"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                    className="w-full rounded-2xl border border-[#d9cbea] bg-[#fdfbff] px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#4c2a8a] focus:outline-none focus:ring-2 focus:ring-[#4c2a8a33]"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm text-slate-300">
+                <label className="text-sm font-medium text-[#1e1236]">
                   Adresse
                 </label>
                 <input
@@ -327,23 +319,23 @@ export default function PaiementPage() {
                   placeholder="12 rue des Lilas, 75001 Paris"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#5ce1ff66] focus:outline-none focus:ring-2 focus:ring-[#5ce1ff33]"
+                  className="w-full rounded-2xl border border-[#d9cbea] bg-[#fdfbff] px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#4c2a8a] focus:outline-none focus:ring-2 focus:ring-[#4c2a8a33]"
                 />
               </div>
 
               <div
                 className="cf-turnstile flex justify-center"
                 data-sitekey={TURNSTILE_SITE_KEY}
-                data-theme="dark"
+                data-theme="light"
               />
 
-              {error && <p className="text-sm text-rose-400">{error}</p>}
+              {error && <p className="text-sm text-rose-600">{error}</p>}
 
               <button
                 type="button"
                 onClick={handleNext}
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#5ce1ff] px-5 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-[#5ce1ff40] transition hover:bg-[#7fe7ff] hover:shadow-lg hover:shadow-[#5ce1ff55] disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#4c2a8a] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#4c2a8a40] transition hover:bg-[#2b1659] hover:shadow-lg hover:shadow-[#4c2a8a55] disabled:opacity-50"
               >
                 {loading ? "Chargement..." : "Continuer"}
               </button>
@@ -361,12 +353,13 @@ export default function PaiementPage() {
               options={{
                 clientSecret,
                 appearance: {
-                  theme: "night",
+                  theme: "stripe",
                   variables: {
-                    colorPrimary: "#5ce1ff",
-                    colorBackground: "#0b1424",
-                    colorText: "#e2e8f0",
-                    colorTextSecondary: "#94a3b8",
+                    colorPrimary: "#4c2a8a",
+                    colorBackground: "#ffffff",
+                    colorText: "#1e1236",
+                    colorTextSecondary: "#4a3f63",
+                    colorDanger: "#e11d48",
                     borderRadius: "16px",
                     fontFamily: "var(--font-space-grotesk), system-ui, sans-serif",
                   },
@@ -378,11 +371,11 @@ export default function PaiementPage() {
                   <button
                     type="button"
                     onClick={() => setClientSecret(null)}
-                    className="text-[#5ce1ff] transition hover:text-[#7fe7ff]"
+                    className="font-semibold text-[#4c2a8a] transition hover:text-[#2b1659]"
                   >
                     &larr; Modifier le montant
                   </button>
-                  <span className="text-xl font-semibold text-white">
+                  <span className="text-xl font-semibold text-[#1e1236]">
                     {amount} €
                   </span>
                 </div>
@@ -392,12 +385,12 @@ export default function PaiementPage() {
           )}
 
           {success && (
-            <p className="text-center text-slate-300/80">
+            <p className="text-center text-[#4a3f63]">
               Le paiement a été confirmé. Merci du fond du coeur !
             </p>
           )}
         </div>
-      </main>
-    </div>
+      </div>
+    </VioletPage>
   );
 }
