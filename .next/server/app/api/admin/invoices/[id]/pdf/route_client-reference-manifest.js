@@ -1,0 +1,1 @@
+globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/api/admin/invoices/[id]/pdf/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"/home/runner/work/usako/usako/usako/src/app/api/admin/invoices/[id]/pdf/route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};

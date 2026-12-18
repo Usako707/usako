@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "functions": {
+    "/_middleware": {
+      "runtime": "nodejs",
+      "matchers": [
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/admin(?:\\/((?:[^\\/#\\?]+?)(?:\\/(?:[^\\/#\\?]+?))*))?(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/admin/:path*"
+        }
+      ]
+    },
+    "/api/admin/clients": {},
+    "/api/admin/clients/[id]": {},
+    "/api/admin/invoices": {},
+    "/api/admin/invoices/[id]/pdf": {},
+    "/api/admin/login": {},
+    "/api/admin/password": {},
+    "/api/admin/payment-links": {},
+    "/api/admin/projects": {},
+    "/api/admin/projects/[id]": {},
+    "/api/admin/quotes": {},
+    "/api/admin/quotes/[id]": {},
+    "/api/admin/quotes/[id]/invoice": {},
+    "/api/admin/quotes/[id]/pdf": {},
+    "/api/admin/session": {},
+    "/api/admin/subscriptions": {},
+    "/api/admin/subscriptions/[id]": {},
+    "/api/admin/subscriptions/[id]/pay": {},
+    "/api/admin/subscriptions/[id]/reminder": {},
+    "/api/admin/upload": {},
+    "/api/admin/works": {},
+    "/api/checkout": {},
+    "/api/checkout/confirm": {},
+    "/api/contact": {},
+    "/api/payment-link": {},
+    "/assets/uploads/[file]": {},
+    "/llms.txt": {}
+  }
+}

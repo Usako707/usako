@@ -1,0 +1,45 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/quotes/layout,_N_T_/admin/quotes/new/layout,_N_T_/admin/quotes/new/page,_N_T_/admin/quotes/new"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/admin/quotes/new/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/70eab1847a40e8a6573a3b6f36e9066d547f449cf6d3a6db57ef80353be6c8d6/$/admin/quotes/new",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/quotes/new/page"
+    },
+    "isFallback": false
+  }
+}
