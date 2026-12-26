@@ -9,12 +9,31 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
+import Link from "next/link";
 import { Receipt } from "lucide-react";
 import { VioletPage } from "@/app/_components/VioletPage";
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!,
 );
+
+// Rappel visible des CGV, avant de continuer et avant de confirmer le paiement.
+function CgvNotice() {
+  return (
+    <p className="text-center text-xs leading-5 text-[#6b5f85]">
+      En réglant cette prestation, vous acceptez les{" "}
+      <Link
+        href="/cgv"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-[#4c2a8a] underline underline-offset-4 transition hover:text-[#2b1659]"
+      >
+        conditions générales de vente
+      </Link>
+      .
+    </p>
+  );
+}
 
 function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
   const stripe = useStripe();
@@ -65,6 +84,7 @@ function CheckoutForm({ onSuccess }: { onSuccess: () => void }) {
       >
         {loading ? "Traitement..." : "Confirmer le paiement"}
       </button>
+      <CgvNotice />
       <p className="text-center text-xs text-[#6b5f85]">
         Paiement sécurisé par Stripe. Vos données bancaires ne transitent jamais
         par notre serveur.
@@ -82,6 +102,9 @@ export default function PaiementPage() {
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
   const [address, setAddress] = useState("");
+  // Numero de devis ou de facture, facultatif : transmis a /api/checkout, qui
+  // l'enregistre dans les metadonnees du paiement Stripe.
+  const [documentRef, setDocumentRef] = useState("");
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -157,6 +180,7 @@ export default function PaiementPage() {
         fullName,
         company,
         address,
+        documentRef: documentRef.trim() || undefined,
         ref: linkRef || undefined,
         turnstileToken,
       }),
@@ -323,6 +347,24 @@ export default function PaiementPage() {
                 />
               </div>
 
+              <div className="space-y-2">
+                <label
+                  htmlFor="document-ref"
+                  className="text-sm font-medium text-[#1e1236]"
+                >
+                  Numéro de devis ou de facture (facultatif)
+                </label>
+                <input
+                  id="document-ref"
+                  type="text"
+                  maxLength={60}
+                  placeholder="Par exemple D-2026-012 ou USAKO-2026-034"
+                  value={documentRef}
+                  onChange={(e) => setDocumentRef(e.target.value)}
+                  className="w-full rounded-2xl border border-[#d9cbea] bg-[#fdfbff] px-4 py-3 text-base text-[#1e1236] placeholder:text-[#8a7fa3] focus:border-[#4c2a8a] focus:outline-none focus:ring-2 focus:ring-[#4c2a8a33]"
+                />
+              </div>
+
               <div
                 className="cf-turnstile flex justify-center"
                 data-sitekey={TURNSTILE_SITE_KEY}
@@ -330,6 +372,8 @@ export default function PaiementPage() {
               />
 
               {error && <p className="text-sm text-rose-600">{error}</p>}
+
+              <CgvNotice />
 
               <button
                 type="button"

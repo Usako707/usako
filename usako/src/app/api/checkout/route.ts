@@ -77,6 +77,7 @@ export async function POST(request: NextRequest) {
     fullName?: string;
     company?: string;
     address?: string;
+    documentRef?: string;
     turnstileToken?: string;
     ref?: string;
   };
@@ -86,6 +87,8 @@ export async function POST(request: NextRequest) {
   const fullName = trim(body.fullName);
   const company = trim(body.company);
   const address = trim(body.address, MAX_FIELD_LENGTH * 2);
+  // Reference libre saisie par le client (numero de devis ou de facture).
+  const documentRef = trim(body.documentRef, 60);
 
   // Lien de paiement a usage unique : la description de la facture vient de la
   // base, jamais de la requete. Sans cela, n'importe qui pourrait faire emettre
@@ -173,6 +176,7 @@ export async function POST(request: NextRequest) {
       address,
       // Repris par /api/checkout/confirm pour marquer le lien consomme.
       paymentLinkToken: ref,
+      ...(documentRef ? { documentReference: documentRef } : {}),
     },
   });
 

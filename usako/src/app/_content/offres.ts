@@ -70,7 +70,7 @@ export const etapes: OffresStep[] = [
   },
   {
     title: "Mise en ligne et prise en main",
-    text: "Je mets le site en ligne et je vous aide à le prendre en main. Le solde est réglé à la livraison.",
+    text: "Vous validez le site de test, puis vous réglez le solde sous 15 jours. Je mets le site en ligne une fois le solde payé et je vous aide à le prendre en main.",
   },
 ];
 

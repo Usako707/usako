@@ -283,6 +283,7 @@ export default function OffresPage() {
         </ul>
         <p className="mt-6 text-center text-sm text-[#4a3f63]">
           Au-delà des heures incluses, la facturation est de 70 € de l&apos;heure.
+          Les heures non utilisées à la fin des 3 mois ne sont pas reportées.
         </p>
       </section>
 

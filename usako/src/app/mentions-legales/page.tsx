@@ -25,7 +25,7 @@ export default function MentionsLegalesPage() {
             Éditeur du site
           </h2>
           <div className="text-sm leading-7 text-[#4a3f63] sm:text-base">
-            <p>Nom : <span className="font-semibold text-[#1e1236]">Usako Bourdon</span></p>
+            <p>Nom : <span className="font-semibold text-[#1e1236]">Usako Bourdon EI</span></p>
             <p>Statut : Micro-entrepreneur</p>
             <p>SIRET : <span className="font-semibold text-[#1e1236]">989 210 521 00013</span></p>
             <p>Adresse : <span className="font-semibold text-[#1e1236]">80 allée des Éperons, 74330 Sillingy, France</span></p>
