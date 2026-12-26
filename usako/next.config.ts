@@ -44,6 +44,16 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // Rubrique /articles en test : pas d'indexation, en plus de la balise
+      // meta robots posee par src/app/articles/layout.tsx.
+      {
+        source: "/articles",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/articles/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
   async redirects() {
