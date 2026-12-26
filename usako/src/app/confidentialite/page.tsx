@@ -55,12 +55,14 @@ export default function ConfidentialitePage() {
             <ul className="ml-4 space-y-1 list-disc">
               <li>
                 <span className="font-semibold text-[#1e1236]">Formulaire de contact :</span> nom,
-                adresse email, société (facultatif), message.
+                adresse email, société (facultatif), budget
+                (facultatif), délais souhaités (facultatif), message.
               </li>
               <li>
                 <span className="font-semibold text-[#1e1236]">Paiement en ligne :</span> adresse
                 email, nom et prénom (facultatif), société (facultatif), adresse
-                postale (facultatif).
+                postale (facultatif), numéro de devis ou de facture
+                (facultatif).
               </li>
               <li>
                 <span className="font-semibold text-[#1e1236]">Mesure d&apos;audience (uniquement si vous l&apos;acceptez) :</span>{" "}
@@ -68,6 +70,13 @@ export default function ConfidentialitePage() {
                 provenance approximative (pays, ville) et durée de la visite,
                 associés à un identifiant propre à votre navigateur. Aucune
                 donnée de ce type n&apos;est collectée si vous refusez.
+              </li>
+              <li>
+                <span className="font-semibold text-[#1e1236]">Sécurité des formulaires :</span>{" "}
+                le formulaire de contact et la page de paiement utilisent
+                Cloudflare Turnstile pour empêcher les envois automatisés. Ce
+                service reçoit des informations techniques, dont votre adresse
+                IP et des données sur votre navigateur.
               </li>
             </ul>
             <p>
@@ -94,11 +103,67 @@ export default function ConfidentialitePage() {
                 Analytics, avec votre consentement).
               </li>
             </ul>
+          </div>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
+            Bases légales
+          </h2>
+          <div className="space-y-3 text-sm leading-7 text-[#4a3f63] sm:text-base">
+            <ul className="ml-4 space-y-1 list-disc">
+              <li>
+                <span className="font-semibold text-[#1e1236]">Demandes de contact et devis :</span>{" "}
+                les mesures précontractuelles prises à votre demande (article
+                6.1.b du RGPD).
+              </li>
+              <li>
+                <span className="font-semibold text-[#1e1236]">Paiements, factures et suivi de projet :</span>{" "}
+                l&apos;exécution du contrat (article 6.1.b du RGPD) et, pour la
+                conservation des factures, une obligation légale (article 6.1.c
+                du RGPD).
+              </li>
+              <li>
+                <span className="font-semibold text-[#1e1236]">Mesure d&apos;audience :</span> votre
+                consentement (article 6.1.a du RGPD), que vous pouvez retirer à
+                tout moment.
+              </li>
+              <li>
+                <span className="font-semibold text-[#1e1236]">Sécurité des formulaires :</span>{" "}
+                l&apos;intérêt légitime à protéger le site contre les envois
+                automatisés et les abus (article 6.1.f du RGPD).
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-heading text-xl font-semibold text-[#1e1236]">
+            Destinataires et hébergement
+          </h2>
+          <div className="space-y-3 text-sm leading-7 text-[#4a3f63] sm:text-base">
             <p>
-              Vos données sont stockées dans une base de données sécurisée et
-              ne sont ni vendues, ni transmises à des tiers, à l&apos;exception de
-              Stripe pour le traitement des paiements et de Google pour la
-              mesure d&apos;audience, si vous l&apos;acceptez.
+              Le site et sa base de données sont hébergés par{" "}
+              <span className="font-semibold text-[#1e1236]">Infomaniak Network SA</span>, Rue
+              Eugène-Marziano 25, 1227 Genève, Suisse. Les messages envoyés
+              depuis le formulaire de contact arrivent par courriel dans la
+              boîte de contact d&apos;Usako. Vos données ne sont ni vendues, ni
+              transmises à des tiers, à l&apos;exception des prestataires
+              suivants, qui interviennent pour le fonctionnement du site :
+            </p>
+            <ul className="ml-4 space-y-1 list-disc">
+              <li>Infomaniak, pour l&apos;hébergement du site et de la base de données ;</li>
+              <li>Stripe, pour le traitement des paiements ;</li>
+              <li>Cloudflare, pour la protection des formulaires contre les robots (Turnstile) ;</li>
+              <li>Google, pour la mesure d&apos;audience, uniquement si vous l&apos;acceptez.</li>
+            </ul>
+            <p>
+              La Suisse bénéficie d&apos;une décision d&apos;adéquation de la
+              Commission européenne. Lorsque Google ou Stripe traitent des
+              données en dehors de l&apos;Union européenne, ce transfert est
+              encadré par les garanties prévues par le RGPD, comme le cadre de
+              protection des données UE-États-Unis ou les clauses contractuelles
+              types de la Commission européenne.
             </p>
           </div>
         </section>

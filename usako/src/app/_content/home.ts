@@ -47,7 +47,7 @@ export const plans: HomePlan[] = [
       "Page unique optimisée pour la conversion",
       "Design moderne et sur mesure",
       "SEO complet + responsive mobile",
-      "Code source livré, il vous appartient",
+      "Code source livré, il vous appartient une fois le projet payé",
       "30 jours de corrections offertes",
     ],
     audience:
