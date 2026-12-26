@@ -15,7 +15,7 @@ import { ContactForm } from "./ContactForm";
 export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact et devis site web à Annecy et en Haute-Savoie | Usako",
   description:
     "Parlons de votre site internet à Annecy, Sillingy, en Haute-Savoie, ou à distance ailleurs en France. Réponse sous 24-48 h, uniquement par message.",
   path: "/contact",
